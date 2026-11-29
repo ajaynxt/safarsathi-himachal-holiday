@@ -1,250 +1,56 @@
 import React, { useState } from 'react';
-import { MapPin, ArrowRight, Clock, Navigation, ShieldCheck, Car, MessageCircle } from 'lucide-react';
+import { Car, MessageCircle } from 'lucide-react';
 import { COMPANY_INFO } from '../data/travelData';
 
-interface RouteItem {
-  id: string;
-  from: string;
-  to: string;
-  distance: string;
-  duration: string;
-  highway: string;
-  popularVehicles: string;
-  tags: string[];
-}
-
-const POPULAR_ROUTES: RouteItem[] = [
-  {
-    id: 'chd-shimla',
-    from: 'Chandigarh / Airport',
-    to: 'Shimla (Mall Road / ISBT)',
-    distance: '115 km',
-    duration: '3.5 Hours',
-    highway: 'Himalayan Expressway (NH 5)',
-    popularVehicles: 'White Swift Dzire / Etios / Innova Crysta',
-    tags: ['Most Popular', 'Scenic Expressway', 'Zero Toll Hassle']
-  },
-  {
-    id: 'delhi-shimla',
-    from: 'Delhi NCR / IGI Airport',
-    to: 'Shimla Hill Station',
-    distance: '345 km',
-    duration: '7.5 Hours',
-    highway: 'Grand Trunk Road & NH 5',
-    popularVehicles: 'White Toyota Etios / Innova Crysta / Ertiga',
-    tags: ['Doorstep Delhi Pickup', 'Smooth 4-Lane Drive', 'All State Taxes Paid']
-  },
-  {
-    id: 'chd-manali',
-    from: 'Chandigarh Railway / Airport',
-    to: 'Manali & Solang Valley',
-    distance: '305 km',
-    duration: '7 Hours',
-    highway: 'Kiratpur-Nerchowk 4-Lane & NH 21',
-    popularVehicles: 'White Toyota Innova Crysta / Ertiga / Dzire',
-    tags: ['New 4-Lane Highway', 'Pandoh Dam View', 'Fast Route']
-  },
-  {
-    id: 'delhi-manali',
-    from: 'Delhi NCR / Airport',
-    to: 'Manali & Old Manali',
-    distance: '535 km',
-    duration: '11 Hours / Overnight',
-    highway: 'NH 44 & Kiratpur 4-Lane Express',
-    popularVehicles: 'White Innova Crysta / Tempo Traveller / Volvo',
-    tags: ['Overnight Travel', 'Comfortable Recliners', 'Driver Night Allowance Included']
-  },
-  {
-    id: 'kalka-shimla',
-    from: 'Kalka Railway Station',
-    to: 'Shimla Hills / Kufri',
-    distance: '85 km',
-    duration: '2.5 Hours',
-    highway: 'Himalayan Hill Road (NH 5)',
-    popularVehicles: 'White Dzire / Etios / Innova',
-    tags: ['Toy Train Connecting Pickup', 'Fast Mountain Transfer']
-  },
-  {
-    id: 'shimla-manali',
-    from: 'Shimla (Mall Road / Hotel)',
-    to: 'Manali via Kullu Valley',
-    distance: '240 km',
-    duration: '6.5 Hours',
-    highway: 'River Beas Valley Highway',
-    popularVehicles: 'White Innova Crysta / Ertiga / Etios',
-    tags: ['Beas River View', 'Kullu Shawl Factory Stop', 'Inter-Hill Transfer']
-  },
-  {
-    id: 'manali-atal-sissu',
-    from: 'Manali Town',
-    to: 'Atal Tunnel & Sissu (Lahaul)',
-    distance: '45 km (One-Way)',
-    duration: 'Full Day Sightseeing',
-    highway: 'Rohtang Pass Bypass Tunnel',
-    popularVehicles: 'White Innova Crysta 4x4 / Ertiga',
-    tags: ['Snow Point Tour', 'Pahadi Snow Driver', 'High Altitude Permit Assist']
-  },
-  {
-    id: 'amritsar-dharamshala',
-    from: 'Amritsar (Golden Temple / Airport)',
-    to: 'Dharamshala & McLeodganj',
-    distance: '205 km',
-    duration: '4.5 Hours',
-    highway: 'Pathankot - Kangra Highway',
-    popularVehicles: 'White Innova Crysta / Dzire / Ertiga',
-    tags: ['Spiritual & Hill Circuit', 'Clean AC Fleet']
-  }
-];
-
-interface PopularRoutesProps {
-  onBookRoute: (routeName: string) => void;
-}
+const cities = ['Shimla', 'Chandigarh', 'Manali'];
+const routes = cities.flatMap(from => cities.filter(to => to !== from).map(to => ({from, to})));
+const vehicles = ['Dzire / Etios (Sedan)', 'Maruti Ertiga', 'Toyota Innova Crysta', 'Tempo Traveller'];
+interface PopularRoutesProps { onBookRoute: (routeName: string) => void; }
 
 export const PopularRoutes: React.FC<PopularRoutesProps> = ({ onBookRoute }) => {
-  const [selectedPickup, setSelectedPickup] = useState<string>('All');
-
-  const pickupLocations = ['All', 'Delhi NCR', 'Chandigarh', 'Shimla', 'Manali', 'Kalka', 'Amritsar'];
-
-  const filteredRoutes = POPULAR_ROUTES.filter((r) => {
-    if (selectedPickup === 'All') return true;
-    return r.from.toLowerCase().includes(selectedPickup.toLowerCase()) || r.to.toLowerCase().includes(selectedPickup.toLowerCase());
-  });
-
+  const [from, setFrom] = useState('Shimla');
+  const [to, setTo] = useState('Chandigarh');
+  const [trip, setTrip] = useState('One way');
+  const [vehicle, setVehicle] = useState(vehicles[0]);
+  const [date, setDate] = useState('');
+  const [returnDate, setReturnDate] = useState('');
+  const [pickup, setPickup] = useState('');
+  const [drop, setDrop] = useState('');
+  const now = new Date();
+  const minDate = now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
+  const field = 'mt-1 block w-full rounded-xl border border-slate-300 bg-white px-3 py-3 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500';
+  const detail = [trip, from+' to '+to, vehicle, 'Date: '+(date||'To confirm'), ...(trip==='Round trip'?['Return: '+(returnDate||'To confirm')]:[]), 'Pickup: '+(pickup||'To confirm'), 'Drop: '+(drop||'To confirm')].join(' | ');
+  const submit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    (window as Window & {safarLeadIntent?: (method: string)=>void}).safarLeadIntent?.('whatsapp_form');
+    window.open(COMPANY_INFO.whatsappUrl('Hello Safar Sathi, I need a taxi booking quotation.\n'+detail+'\nPlease confirm the total fare, tolls, parking, taxes and driver charges before booking.'),'_blank','noopener,noreferrer');
+  };
   return (
-    <section id="routes" className="py-16 sm:py-24 bg-gradient-to-b from-slate-50 to-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-50 text-brand-orange text-xs font-bold uppercase tracking-wider mb-3">
-            <Navigation className="w-3.5 h-3.5" />
-            <span>Popular travel routes</span>
-          </div>
-          <h2 className="text-2xl sm:text-4xl font-extrabold text-brand-navy tracking-tight">
-            Plan your road journey
-          </h2>
-          <p className="mt-3 text-sm sm:text-base text-slate-600">
-            Distances and journey times are indicative and can change with traffic, weather and road conditions. Confirm the final route, vehicle and fare with the team.
-          </p>
-
-          {/* Filter Chips */}
-          <div className="flex flex-wrap items-center justify-center gap-2 mt-6">
-            {pickupLocations.map((loc) => (
-              <button
-                key={loc}
-                onClick={() => setSelectedPickup(loc)}
-                className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
-                  selectedPickup === loc
-                    ? 'bg-brand-orange text-white shadow-md'
-                    : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-100'
-                }`}
-              >
-                {loc === 'All' ? 'All Routes' : loc}
-              </button>
-            ))}
-          </div>
+    <div id="routes" className="mb-10 scroll-mt-32 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
+      <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-brand-orange"><Car className="h-5 w-5"/> Taxi booking</p>
+      <h3 className="mt-2 text-2xl font-extrabold text-brand-navy sm:text-3xl">Find your taxi fare</h3>
+      <p className="mt-2 text-sm text-slate-600">Shimla, Chandigarh and Manali only. One-way transfers, round trips and local sightseeing.</p>
+      <form onSubmit={submit} className="mt-6">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <label className="text-sm font-semibold text-slate-700">Trip type<select className={field} value={trip} onChange={e=>{const v=e.target.value;setTrip(v);if(v==='Local sightseeing')setTo(from);else if(to===from)setTo(cities.find(x=>x!==from)||'Chandigarh');setDrop('');}}>{['One way','Round trip','Local sightseeing'].map(x=><option key={x}>{x}</option>)}</select></label>
+          <label className="text-sm font-semibold text-slate-700">Pickup city<select className={field} value={from} onChange={e=>{const v=e.target.value;setFrom(v);setPickup('');setDrop('');if(trip==='Local sightseeing')setTo(v);else if(v===to)setTo(cities.find(x=>x!==v)||'Chandigarh');}}>{cities.map(x=><option key={x}>{x}</option>)}</select></label>
+          <label className="text-sm font-semibold text-slate-700">Drop city<select className={field} value={to} disabled={trip==='Local sightseeing'} onChange={e=>{setTo(e.target.value);setDrop('');}}>{cities.filter(x=>trip==='Local sightseeing'?x===from:x!==from).map(x=><option key={x}>{x}</option>)}</select></label>
+          <label className="text-sm font-semibold text-slate-700">Vehicle<select className={field} value={vehicle} onChange={e=>setVehicle(e.target.value)}>{vehicles.map(x=><option key={x}>{x}</option>)}</select></label>
+          <label className="text-sm font-semibold text-slate-700">Travel date<input type="date" required min={minDate} className={field} value={date} onChange={e=>{setDate(e.target.value);if(returnDate<e.target.value)setReturnDate('');}}/></label>
+          {trip==='Round trip' && <label className="text-sm font-semibold text-slate-700">Return date<input type="date" required min={date||minDate} className={field} value={returnDate} onChange={e=>setReturnDate(e.target.value)}/></label>}
+          <label className="text-sm font-semibold text-slate-700">Pickup point<input className={field} value={pickup} onChange={e=>setPickup(e.target.value)} placeholder="Railway station, ISBT, hotel..." /></label>
+          <label className="text-sm font-semibold text-slate-700">Drop point<input className={field} value={drop} onChange={e=>setDrop(e.target.value)} placeholder="Hotel, bus stand, airport..." /></label>
         </div>
-
-        {/* Routes Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-          {filteredRoutes.map((route) => (
-            <div
-              key={route.id}
-              className="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group hover:-translate-y-1"
-            >
-              <div>
-                {/* From / To Visual Route */}
-                <div className="space-y-2 mb-4">
-                  <div className="flex items-start gap-2">
-                    <div className="w-3 h-3 rounded-full bg-emerald-500 ring-4 ring-emerald-100 mt-1 flex-shrink-0" />
-                    <div>
-                      <span className="text-[10px] uppercase font-bold text-slate-400 block tracking-wider">Pickup From</span>
-                      <span className="text-sm font-extrabold text-slate-900 leading-tight">{route.from}</span>
-                    </div>
-                  </div>
-
-                  <div className="ml-1.5 pl-3 border-l-2 border-dashed border-slate-200 py-1">
-                    <span className="text-[11px] text-slate-400 font-semibold">{route.highway}</span>
-                  </div>
-
-                  <div className="flex items-start gap-2">
-                    <MapPin className="w-3.5 h-3.5 text-brand-orange mt-0.5 flex-shrink-0" />
-                    <div>
-                      <span className="text-[10px] uppercase font-bold text-slate-400 block tracking-wider">Drop / Destination</span>
-                      <span className="text-sm font-extrabold text-brand-orange leading-tight">{route.to}</span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Distance & Time Pills */}
-                <div className="grid grid-cols-2 gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-100 mb-4 text-xs font-bold text-slate-700">
-                  <div className="flex items-center gap-1.5">
-                    <Navigation className="w-3.5 h-3.5 text-brand-navy" />
-                    <span>{route.distance}</span>
-                  </div>
-                  <div className="flex items-center gap-1.5">
-                    <Clock className="w-3.5 h-3.5 text-brand-orange" />
-                    <span>{route.duration}</span>
-                  </div>
-                </div>
-
-                {/* Recommended Vehicle */}
-                <div className="mb-4">
-                  <span className="text-[10px] uppercase font-bold text-slate-400 block mb-1">Vehicle options to enquire about</span>
-                  <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-800">
-                    <Car className="w-3.5 h-3.5 text-emerald-600 flex-shrink-0" />
-                    <span className="line-clamp-1">{route.popularVehicles}</span>
-                  </div>
-                </div>
-
-
-              </div>
-
-              {/* Action Buttons */}
-              <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-                <a
-                  href={COMPANY_INFO.whatsappUrl(`Hello SafarSathi, please send me cab fare quotation for route: ${route.from} to ${route.to}.`)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-2.5 rounded-xl border border-green-600/30 text-green-700 bg-green-50 hover:bg-green-600 hover:text-white transition-colors"
-                  title="Ask for a quote"
-                >
-                  <MessageCircle className="w-4 h-4" />
-                </a>
-
-                <button
-                  onClick={() => onBookRoute(`${route.from} to ${route.to} Cab`)}
-                  className="w-full py-2.5 px-3 rounded-xl bg-brand-navy hover:bg-slate-900 text-white text-xs font-bold transition-all flex items-center justify-center gap-1.5 shadow-sm group-hover:bg-brand-orange"
-                >
-                  <span>Enquire about route</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            </div>
-          ))}
+        <div className="mt-6 flex flex-col gap-4 rounded-xl bg-slate-50 p-4 sm:flex-row sm:items-center sm:justify-between">
+          <div><p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Booking price</p><p className="text-xl font-extrabold text-brand-navy">Request fare</p><p className="text-xs text-slate-600">Final fare confirmed by the team before booking.</p></div>
+          <button type="submit" className="flex items-center justify-center gap-2 rounded-xl bg-emerald-700 px-5 py-3 text-sm font-bold text-white hover:bg-emerald-800"><MessageCircle className="h-4 w-4"/> Get price on WhatsApp</button>
         </div>
-
-        {/* Route Trust Banner */}
-        <div className="mt-12 bg-white rounded-2xl border border-slate-200 p-6 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
-          <div className="flex items-center gap-3">
-            <div className="p-3 bg-emerald-50 text-emerald-600 rounded-xl">
-              <ShieldCheck className="w-6 h-6" />
-            </div>
-            <div>
-              <h4 className="font-bold text-slate-900 text-sm sm:text-base">Need a different pickup or multi-city route?</h4>
-              <p className="text-xs text-slate-500">Share your pickup city and destination to enquire about possible arrangements and the applicable fare.</p>
-            </div>
-          </div>
-          <a
-            href={COMPANY_INFO.whatsappUrl("Hello SafarSathi, I have a custom route query for Himachal. Please connect with a travel manager.")}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow whitespace-nowrap flex items-center gap-2"
-          >
-            <MessageCircle className="w-4 h-4" />
-            <span>Custom Route Inquiry</span>
-          </a>
-        </div>
+      </form>
+      <h4 className="mt-7 text-sm font-bold text-brand-navy">Popular one-way routes</h4>
+      <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+        {routes.map(r=><button key={r.from+r.to} type="button" className="rounded-xl border border-slate-200 px-3 py-3 text-left text-sm font-semibold text-brand-navy hover:border-amber-500" onClick={()=>{setFrom(r.from);setTo(r.to);setTrip('One way');setPickup('');setDrop('');document.getElementById('routes')?.scrollIntoView({block:'start'});}}>{r.from} → {r.to}<span className="block mt-1 text-xs font-normal text-slate-500">Select route · Get fare</span></button>)}
       </div>
-    </section>
+      <button type="button" className="mt-4 text-sm font-semibold underline text-brand-navy" onClick={()=>onBookRoute(detail)}>Prefer the enquiry form?</button>
+    </div>
   );
 };
