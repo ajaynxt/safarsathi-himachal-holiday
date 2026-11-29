@@ -14,7 +14,11 @@
 
 ## Services
 - Tour package planning and enquiries for Himachal Pradesh and destinations across India
-- Private cab and intercity travel enquiries
+- Private taxi and cab booking service areas: Shimla, Chandigarh and Manali only. One-way transfers between these three cities, round trips and local sightseeing. Current round-trip base rates: Dzire/Etios ₹18/km, Ertiga ₹20/km, Innova Crysta ₹28/km, Tempo Traveller ₹32/km. Final quote and extras confirmed before booking.
+- [Taxi fares and booking](https://safarsathi.in/himachal-taxi-service/)
+- [Shimla taxi service](https://safarsathi.in/shimla-taxi-service/)
+- [Chandigarh taxi service](https://safarsathi.in/chandigarh-taxi-service/)
+- [Manali taxi service](https://safarsathi.in/manali-taxi-service/)
 - Vehicle categories to enquire about: sedan cars, MUV/SUV vehicles, tempo travellers and Volvo bus options. Confirm specific vehicle and availability for the requested dates and route.
 - Custom itinerary discussions based on destination, dates, pickup/drop points and group size
 
@@ -28,7 +32,7 @@
 - [Uttarakhand](https://safarsathi.in/destinations/#uttarakhand): Hill towns, Himalayan viewpoints, forests and pilgrimage destinations. Mountain drives can take longer than expected, so route planning matters.
 - [Goa](https://safarsathi.in/destinations/#goa): North and South Goa offer different coastal experiences, from lively beach areas to quieter stretches and heritage sites.
 - [North East India](https://safarsathi.in/destinations/#north-east-india): A diverse region spanning several states, with long intercity journeys and some state-specific entry requirements. Plan one region at a time.
-- [Delhi and NCR](https://safarsathi.in/destinations/#delhi-ncr): A common starting point for journeys towards Shimla, Manali and other North Indian destinations. Pickup details and departure timing help make a realistic plan.
+- [Delhi and NCR](https://safarsathi.in/destinations/#delhi-ncr): A destination for general tour enquiries; standalone taxi booking is limited to Shimla, Chandigarh and Manali.
 
 ## Booking notes
 - A website or WhatsApp enquiry is not a confirmed booking.

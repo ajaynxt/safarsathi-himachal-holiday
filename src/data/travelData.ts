@@ -261,7 +261,7 @@ export const VEHICLE_FLEET: Vehicle[] = [
     seating: "4 Passengers + 1 Driver",
     luggage: "3 Large Bags (Spacious Boot)",
     ac: true,
-    idealFor: "Outstation transfers from Delhi / Chandigarh to Himachal",
+    idealFor: "Private transfers between Chandigarh, Shimla and Manali",
     image: 'https://www.lakshtaxi.in/assets/images/TOYOTA%20ETIOS.webp',
     features: ["White Commercial Plate", "Extra large luggage boot space", "Smooth hill suspension", "Pahadi chauffeur in uniform", "High reliability on hill climbs"]
   },
@@ -327,7 +327,7 @@ export const VEHICLE_FLEET: Vehicle[] = [
     seating: "45 Semi-Sleeper AC Seats",
     luggage: "Under-chassis massive baggage bay",
     ac: true,
-    idealFor: "Overnight transfers from Delhi / Chandigarh to Shimla & Manali",
+    idealFor: "Group travel enquiries; routes and availability confirmed separately",
     image: 'https://buscdn.cardekho.com/in/volvo/9400-b11r/volvo-9400-b11r.jpg',
     features: ["Indian Multi-Axle Luxury Volvo Coach", "Air suspension for bump-free sleep", "Blanket, water bottle & charging sockets", "Live GPS tracking", "Daily fixed departures"]
   }
