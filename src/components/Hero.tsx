@@ -230,11 +230,13 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking, onSearchPackages }) =
                   <Car className="h-4 w-4 shrink-0 text-amber-600" />
                   <select id="hero-cab-route" value={cabRoute} onChange={(e) => setCabRoute(e.target.value)} className="w-full min-w-0 appearance-none rounded-sm bg-transparent text-sm font-bold text-slate-800 outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-600">
                     <option value="Chandigarh to Shimla / Manali">Chandigarh to Shimla / Manali</option>
-                    <option value="Delhi to Shimla / Manali">Delhi to Shimla / Manali</option>
-                    <option value="Kalka to Shimla (Toy Train / Station)">Kalka to Shimla</option>
-                    <option value="Manali Local Sightseeing & Rohtang">Manali Local &amp; Solang/Atal Tunnel</option>
-                    <option value="Shimla Local & Kufri Sightseeing">Shimla Local &amp; Kufri</option>
-                    <option value="Complete Himachal 5-7 Days Cab">Complete Himachal Tour Cab</option>
+                    <option value="Manali local sightseeing">Manali Local</option>
+                    <option value="Shimla local sightseeing">Shimla Local</option>
+                    <option value="Shimla to Chandigarh">Shimla to Chandigarh</option>
+                    <option value="Shimla to Manali">Shimla to Manali</option>
+                    <option value="Manali to Shimla">Manali to Shimla</option>
+                    <option value="Manali to Chandigarh">Manali to Chandigarh</option>
+                    <option value="Chandigarh local sightseeing">Chandigarh Local</option>
                   </select>
                   <ChevronDown className="h-3.5 w-3.5 shrink-0 text-slate-400" />
                 </div>
