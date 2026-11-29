@@ -7,14 +7,13 @@ interface HeroProps {
   onSearchPackages?: (destination: string) => void;
 }
 
-const assetBase = import.meta.env.BASE_URL;
-
-const heroImages = [
-  { src: `${assetBase}images/destinations/manali.jpg`, alt: 'Snow-covered Himalayan peaks and valley near Manali' },
-  { src: `${assetBase}images/destinations/shimla.jpg`, alt: 'Mountain scenery and pine-covered slopes around Shimla' },
-  { src: `${assetBase}images/destinations/spiti.jpg`, alt: 'High-altitude mountain landscape in Spiti Valley' },
-  { src: `${assetBase}images/destinations/ladakh.jpg`, alt: 'Wide Himalayan mountain landscape in Ladakh' },
-  { src: `${assetBase}images/destinations/shimla_night.jpg`, alt: 'Shimla hillside illuminated after sunset' },
+const heroImages: {src: string; alt: string; label: string; position: string; credit?: string; source?: string}[] = [
+  { src: '/images/destinations/manali.jpg', alt: 'Himalayan peaks and valley near Manali', label: 'Manali · Himachal Pradesh', position: '50% 40%' },
+  { src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Solang_Valley%2C_Manali.jpg/1280px-Solang_Valley%2C_Manali.jpg', alt: 'Snowy Solang Valley in winter', label: 'Solang Valley · Winter', position: '50% 45%', credit: 'Vikas Choudhary', source: 'https://commons.wikimedia.org/wiki/File:Solang_Valley,_Manali.jpg' },
+  { src: '/images/destinations/shimla.jpg', alt: 'Mountain scenery around Shimla', label: 'Shimla · Himachal Pradesh', position: '50% 42%' },
+  { src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Solang_valley_in_manali.jpg/1280px-Solang_valley_in_manali.jpg', alt: 'Snow-clad mountains and ropeway in Solang Valley', label: 'Solang Valley · Mountain views', position: '50% 40%', credit: 'TulikaPriyadarshini', source: 'https://commons.wikimedia.org/wiki/File:Solang_valley_in_manali.jpg' },
+  { src: '/images/destinations/spiti.jpg', alt: 'High-altitude landscape in Spiti Valley', label: 'Spiti Valley · Himachal Pradesh', position: '50% 45%' },
+  { src: '/images/destinations/shimla_night.jpg', alt: 'Shimla hillside illuminated after sunset', label: 'Shimla · Evening views', position: '50% 45%' },
 ];
 
 export const Hero: React.FC<HeroProps> = ({ onOpenBooking, onSearchPackages }) => {
@@ -30,6 +29,11 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking, onSearchPackages }) =
     () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
   );
   const [heroImageIndex, setHeroImageIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [failedImages, setFailedImages] = useState<string[]>([]);
+  const currentPhoto = heroImages[heroImageIndex];
+  const useFallback = failedImages.includes(currentPhoto.src);
+  const photo = useFallback ? heroImages[0] : currentPhoto;
 
 
   useEffect(() => {
@@ -41,12 +45,12 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking, onSearchPackages }) =
   }, []);
 
   useEffect(() => {
-    if (prefersReducedMotion) return;
+    if (prefersReducedMotion || paused) return;
     const rotation = window.setInterval(() => {
       setHeroImageIndex((current) => (current + 1) % heroImages.length);
     }, 7000);
     return () => window.clearInterval(rotation);
-  }, [prefersReducedMotion]);
+  }, [prefersReducedMotion, paused]);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -66,17 +70,32 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking, onSearchPackages }) =
       <section className="relative isolate flex h-[calc(100svh-4.5rem)] min-h-[620px] max-h-[860px] items-end overflow-hidden bg-slate-950 pb-28 pt-20 sm:min-h-[680px] sm:pb-32 lg:min-h-[720px]">
         <div className="absolute inset-0 -z-20">
           <img
-            key={heroImages[heroImageIndex].src}
-            {...responsiveImage(heroImages[heroImageIndex].src, '100vw', 960)}
-            alt={heroImages[heroImageIndex].alt}
+            key={photo.src}
+            {...responsiveImage(photo.src, '100vw', 1280)}
+            alt={photo.alt}
+            onError={() => { if (photo.src !== heroImages[0].src) setFailedImages(previous => previous.includes(photo.src) ? previous : [...previous, photo.src]); }}
+            style={{objectPosition: photo.position}}
             fetchPriority={heroImageIndex === 0 ? "high" : "auto"}
             loading="eager"
             decoding="async"
-            className="h-full w-full object-cover object-center"
+            className="h-full w-full object-cover"
           />
         </div>
-        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-slate-950/15 via-slate-950/25 to-slate-950/85" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-slate-950/35 via-slate-950/5 to-slate-950/20" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-slate-950/5 via-slate-950/15 to-slate-950/85" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-slate-950/20 via-transparent to-slate-950/10" />
+
+        <div className="absolute inset-x-4 top-5 z-10 flex flex-wrap items-start justify-between gap-3 sm:inset-x-8">
+          <div className="rounded-lg bg-slate-950/60 px-3 py-2 text-xs text-white">
+            <p className="font-semibold">{photo.label}</p>
+            {photo.credit && <p className="mt-1 text-[10px]"><a className="underline" href={photo.source} target="_blank" rel="noopener noreferrer">{photo.credit}</a> · <a className="underline" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · cropped to fit</p>}
+          </div>
+          <div className="flex items-center gap-2 rounded-full bg-slate-950/60 p-1.5">
+            <button type="button" aria-label="Previous destination photo" onClick={() => setHeroImageIndex(i => (i + heroImages.length - 1) % heroImages.length)} className="grid h-9 w-9 place-items-center rounded-full text-xl text-white hover:bg-white/20">‹</button>
+            <span className="text-xs font-semibold text-white">{heroImageIndex + 1} / {heroImages.length}</span>
+            <button type="button" aria-label="Next destination photo" onClick={() => setHeroImageIndex(i => (i + 1) % heroImages.length)} className="grid h-9 w-9 place-items-center rounded-full text-xl text-white hover:bg-white/20">›</button>
+            {!prefersReducedMotion && <button type="button" onClick={() => setPaused(v => !v)} aria-label={paused ? 'Resume slideshow' : 'Pause slideshow'} className="grid h-9 w-9 place-items-center rounded-full text-sm font-bold text-white hover:bg-white/20">{paused ? '▶' : 'Ⅱ'}</button>}
+          </div>
+        </div>
 
         <div className="mx-auto w-full max-w-7xl px-4 text-center sm:px-6 lg:px-8">
           <div className="mx-auto max-w-4xl text-white">
