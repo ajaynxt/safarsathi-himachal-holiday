@@ -5,7 +5,7 @@ import { COMPANY_INFO } from '../data/travelData';
 const cities = ['Shimla', 'Chandigarh', 'Manali'];
 const routes = cities.flatMap(from => cities.filter(to => to !== from).map(to => ({from, to})));
 const vehicles = ['Dzire / Etios (Sedan)', 'Maruti Ertiga', 'Toyota Innova Crysta', 'Tempo Traveller'];
-const kmRates = [15,17,28,30];
+const kmRates = [18,20,28,30];
 const routeRates: Record<string, number[]> = {
   'Shimla-Chandigarh': [2500,3500,5000],
   'Chandigarh-Shimla': [2800,3800,5500],
