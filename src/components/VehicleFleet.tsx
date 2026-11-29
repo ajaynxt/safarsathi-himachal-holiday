@@ -9,7 +9,7 @@ const vehicleKmRates: Partial<Record<string, number>> = {
   'toyota-etios': 18,
   'maruti-ertiga': 20,
   'toyota-innova-crysta': 28,
-  'tempo-traveller': 30,
+  'tempo-traveller': 32,
 };
 
 interface VehicleFleetProps {
