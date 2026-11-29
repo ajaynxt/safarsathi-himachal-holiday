@@ -40,11 +40,11 @@ export const PopularDestinations: React.FC<PopularDestinationsProps> = ({ onSele
           {destinations.map((dest) => {
             const isAvailable = availableTrips.has(dest.id);
             return (
-            <div key={dest.id} role={isAvailable ? "button" : undefined} tabIndex={isAvailable ? 0 : -1} onClick={() => { if (isAvailable) onSelectDestination(dest.name); }} onKeyDown={(event) => { if (isAvailable && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); onSelectDestination(dest.name); } }} aria-disabled={!isAvailable} className={`group text-left bg-white rounded-2xl border border-stone-200/90 shadow-sm transition-all duration-300 overflow-hidden ${isAvailable ? 'hover:shadow-xl hover:border-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-500 cursor-pointer' : 'opacity-90'}`}>
+            <article key={dest.id} aria-labelledby={`destination-${dest.id}`} className={`group bg-white rounded-2xl border border-stone-200/90 shadow-sm transition-all duration-300 overflow-hidden ${isAvailable ? 'hover:shadow-xl hover:border-amber-400' : 'opacity-90'}`}>
               <div className="relative h-44 sm:h-48 overflow-hidden bg-slate-200">
                 <img {...responsiveImage(dest.image, '(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 25vw', 640)} alt={`${dest.name} – ${dest.highlight}`} loading="lazy" decoding="async" referrerPolicy="no-referrer" className="h-full w-full object-cover saturate-110 contrast-105 transition-transform duration-700 group-hover:scale-105" />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent" />
-                <span className="absolute bottom-3 left-4 text-white text-lg font-bold drop-shadow-lg">{dest.name}</span>
+                <h3 id={`destination-${dest.id}`} className="absolute bottom-3 left-4 text-white text-lg font-bold drop-shadow-lg">{dest.name}</h3>
                 {!isAvailable && <span className="absolute right-3 top-3 rounded-full bg-slate-950/85 px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-wider text-white shadow">Coming Soon</span>}
               </div>
               <div className="p-4 sm:p-5">
@@ -52,11 +52,11 @@ export const PopularDestinations: React.FC<PopularDestinationsProps> = ({ onSele
                 <p className="mt-2 text-xs text-slate-600 leading-relaxed min-h-9">{dest.highlight}</p>
                 {dest.source && <a href={dest.source} target="_blank" rel="noreferrer" onClick={(event) => event.stopPropagation()} className="mt-2 inline-block text-[10px] text-slate-400 underline underline-offset-2"> {dest.credit} </a>}
                 {isAvailable ? <>
-                  <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-amber-700"><span>Enquire for a trip</span><ArrowUpRight className="w-4 h-4" /></div>
+                  <button type="button" onClick={() => onSelectDestination(dest.name)} aria-label={`Enquire about ${dest.name}`} className="mt-4 w-full border-t border-slate-100 pt-3 flex items-center justify-between text-left text-xs font-bold text-amber-700 transition-colors hover:text-amber-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-amber-500"><span>Enquire for a trip</span><ArrowUpRight className="w-4 h-4" /></button>
                   <a href={`/destinations/#${dest.guide}`} onClick={(event) => event.stopPropagation()} className="mt-2 inline-flex text-xs font-semibold text-slate-600 underline underline-offset-4 hover:text-amber-700">Explore destination guide</a>
                 </> : <div className="mt-4 border-t border-slate-100 pt-3 text-xs font-bold text-slate-400">Travel plans coming soon</div>}
               </div>
-            </div>
+            </article>
           );
           })}
         </div>
