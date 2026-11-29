@@ -193,5 +193,31 @@
     "gsc_status": "pending_property_access",
     "ga4_status": "pending_property_link",
     "report_file": "report_2026_11_28.md"
+  },
+  {
+    "date": "2026-11-29",
+    "timestamp": "2026-11-29T18:31:37.847188",
+    "audit_issues": {
+      "CRITICAL": 0,
+      "HIGH": 0,
+      "MEDIUM": 0,
+      "WARNING": 3
+    },
+    "gsc_status": "pending_property_access",
+    "ga4_status": "pending_property_link",
+    "report_file": "report_2026_11_29.md"
+  },
+  {
+    "date": "2026-11-29",
+    "timestamp": "2026-11-29T18:33:04.146028",
+    "audit_issues": {
+      "CRITICAL": 0,
+      "HIGH": 0,
+      "MEDIUM": 0,
+      "WARNING": 0
+    },
+    "gsc_status": "pending_property_access",
+    "ga4_status": "pending_property_link",
+    "report_file": "report_2026_11_29.md"
   }
 ]
