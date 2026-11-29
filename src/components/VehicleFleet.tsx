@@ -1,3 +1,4 @@
+import { PopularRoutes } from './PopularRoutes';
 import { responsiveImage } from '../data/responsiveImage';
 import React, { useMemo, useState } from 'react';
 import { Users, Briefcase, Snowflake, MessageCircle, ArrowUpRight, CarFront } from 'lucide-react';
@@ -26,10 +27,10 @@ export const VehicleFleet: React.FC<VehicleFleetProps> = ({ onBookCab }) => {
               Travel your way
             </div>
             <h2 className="text-3xl font-extrabold leading-tight tracking-tight text-brand-navy sm:text-4xl lg:text-5xl">
-              The right ride for<br className="hidden sm:block" /> every kind of journey.
+              Taxi &amp; Cab Booking
             </h2>
             <p className="mt-4 max-w-xl text-sm leading-6 text-slate-600 sm:text-base">
-              From comfortable city transfers to group travel, explore vehicle options for your route.
+              Taxi services in Shimla, Chandigarh and Manali. Select your route and vehicle.
               Final vehicle and availability are confirmed with your enquiry.
             </p>
           </div>
@@ -39,6 +40,7 @@ export const VehicleFleet: React.FC<VehicleFleetProps> = ({ onBookCab }) => {
           </div>
         </div>
 
+        <PopularRoutes onBookRoute={onBookCab} />
         <div className="mb-7 flex gap-2 overflow-x-auto pb-2" role="group" aria-label="Filter vehicle categories">
           {categories.map((category) => (
             <button
