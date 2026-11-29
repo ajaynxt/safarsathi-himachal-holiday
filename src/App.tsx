@@ -9,7 +9,6 @@ import { PopularDestinations } from './components/PopularDestinations';
 import { TripPlans } from './components/TripPlans';
 import { HoneymoonPackages } from './components/HoneymoonPackages';
 import { VehicleFleet } from './components/VehicleFleet';
-import { PopularRoutes } from './components/PopularRoutes';
 import { HotelShowcase } from './components/HotelShowcase';
 import { BentoExperience } from './components/BentoExperience';
 import { WhyChooseUs } from './components/WhyChooseUs';
@@ -158,7 +157,6 @@ export function App() {
         <HoneymoonPackages onEnquire={(itemName) => handleOpenBooking('package', itemName)} />
         <TripPlans onBookTrip={(tripName) => handleOpenBooking('package', tripName)} />
         <VehicleFleet onBookCab={(carName) => handleOpenBooking('cab', carName)} />
-        <PopularRoutes onBookRoute={(routeName) => handleOpenBooking('cab', routeName)} />
         <HotelShowcase onBookHotel={(hotelName) => handleOpenBooking('hotel', hotelName)} />
         <BentoExperience onOpenBooking={handleOpenBooking} />
         <WhyChooseUs />
