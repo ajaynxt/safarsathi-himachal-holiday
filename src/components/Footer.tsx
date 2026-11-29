@@ -2,6 +2,7 @@ import { responsiveImage } from '../data/responsiveImage';
 import React from 'react';
 import { Phone, Mail, MapPin, MessageCircle } from 'lucide-react';
 import { InstagramIcon } from './InstagramIcon';
+import { HeroPhotoCredits } from './Hero';
 import { COMPANY_INFO, VEHICLE_FLEET } from '../data/travelData';
 
 export const Footer: React.FC = () => (
@@ -41,6 +42,7 @@ export const Footer: React.FC = () => (
         </div>
       </div>
 
+      <HeroPhotoCredits />
       <div className="mt-12 flex flex-col gap-3 border-t border-slate-800 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
         <p>© {new Date().getFullYear()} Safar Sathi. All rights reserved.</p>
         <p>Website by <a href="https://ajaynxt.com" target="_blank" rel="noopener noreferrer" className="font-bold text-amber-300 hover:text-white">AJAYNXT</a></p>
