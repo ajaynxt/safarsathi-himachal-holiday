@@ -4,6 +4,14 @@ import React, { useMemo, useState } from 'react';
 import { Users, Briefcase, Snowflake, MessageCircle, ArrowUpRight, CarFront } from 'lucide-react';
 import { VEHICLE_FLEET, COMPANY_INFO } from '../data/travelData';
 
+const vehicleKmRates: Partial<Record<string, number>> = {
+  'swift-dzire': 18,
+  'toyota-etios': 18,
+  'maruti-ertiga': 20,
+  'toyota-innova-crysta': 28,
+  'tempo-traveller': 30,
+};
+
 interface VehicleFleetProps {
   onBookCab: (vehicleName: string) => void;
 }
@@ -102,12 +110,17 @@ export const VehicleFleet: React.FC<VehicleFleetProps> = ({ onBookCab }) => {
 
                 <div className="mt-5 flex items-center justify-between gap-3 border-t border-slate-100 pt-4">
                   <div>
-                    <span className="block text-[9px] font-bold uppercase tracking-[0.16em] text-slate-400">Trip fare</span>
-                    <span className="text-sm font-extrabold text-brand-navy">Get a quote</span>
+                    {vehicleKmRates[vehicle.id] !== undefined ? <>
+                      <span className="block text-[10px] font-semibold text-slate-500">Round-trip rate</span>
+                      <span className="text-xl font-extrabold text-emerald-700">₹{vehicleKmRates[vehicle.id]}<span className="text-xs">/km</span></span>
+                    </> : <>
+                      <span className="block text-[9px] font-bold uppercase tracking-[0.16em] text-slate-400">Trip fare</span>
+                      <span className="text-sm font-extrabold text-brand-navy">Get a quote</span>
+                    </>}
                   </div>
                   <div className="flex items-center gap-2">
                     <a
-                      href={COMPANY_INFO.whatsappUrl(`Hello Safar Sathi, I would like to enquire about the ${vehicle.name} for my trip.`)}
+                      href={COMPANY_INFO.whatsappUrl(`Hello Safar Sathi, I would like to enquire about the ${vehicle.name} for my trip.${vehicleKmRates[vehicle.id] !== undefined ? ' Displayed round-trip rate: ₹'+vehicleKmRates[vehicle.id]+'/km. Please confirm final fare.' : ''}`)}
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`Enquire about ${vehicle.name} on WhatsApp`}
