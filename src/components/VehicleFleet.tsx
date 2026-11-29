@@ -48,6 +48,7 @@ export const VehicleFleet: React.FC<VehicleFleetProps> = ({ onBookCab }) => {
           </div>
         </div>
 
+        <div className="mb-5 flex flex-wrap gap-2" aria-label="Taxi service areas"><a href="/shimla-taxi-service/" className="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-brand-navy hover:border-amber-500">Shimla taxi service</a><a href="/chandigarh-taxi-service/" className="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-brand-navy hover:border-amber-500">Chandigarh taxi service</a><a href="/manali-taxi-service/" className="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-brand-navy hover:border-amber-500">Manali taxi service</a></div>
         <PopularRoutes onBookRoute={onBookCab} />
         <div className="mb-7 flex gap-2 overflow-x-auto pb-2" role="group" aria-label="Filter vehicle categories">
           {categories.map((category) => (
