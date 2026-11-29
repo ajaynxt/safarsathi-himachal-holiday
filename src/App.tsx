@@ -34,6 +34,7 @@ const featuredOffers = [
 
 function FeaturedOffers() {
   const [filter, setFilter] = useState('All');
+  const [roomDecoration, setRoomDecoration] = useState(false);
   const filters = ['All', 'Honeymoon', 'Couple', 'Solo travel'];
   return (
     <section id="featured-offers" aria-labelledby="featured-offers-title" className="bg-[#fbf8f4] py-14 sm:py-20">
@@ -46,8 +47,9 @@ function FeaturedOffers() {
         </div>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {featuredOffers.filter(offer => filter === 'All' || offer.category === filter || (filter === 'Honeymoon' && offer.title === 'Shimla Manali Couple Tour')).map(offer => {
+            const hasDecoration = offer.title === 'Shimla Manali Couple Tour';
             const rate = offer.price === null ? 'Request quotation' : '₹' + offer.price.toLocaleString('en-IN') + ' / ' + offer.unit;
-            const message = ['Hello Safar Sathi, I am interested in this package:', offer.title, offer.duration, offer.guests, ...offer.highlights, 'Rate: ' + rate, 'Please confirm availability, final price, exact inclusions and booking terms.'].join('\n');
+            const message = ['Hello Safar Sathi, I am interested in this package:', offer.title, offer.duration, offer.guests, ...offer.highlights, 'Rate: ' + rate, ...(hasDecoration ? [roomDecoration ? 'Optional room decoration for 1 day: requested (from ₹2,000 extra); estimated total from ₹34,500' : 'Optional room decoration: not selected'] : []), 'Please confirm availability, final price, exact inclusions and booking terms.'].join('\n');
             return (
               <article key={offer.title} className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-[#e9dfd5] bg-white shadow-sm">
                 <div className="relative aspect-[16/10] overflow-hidden bg-slate-100">
@@ -60,8 +62,17 @@ function FeaturedOffers() {
                   <ul className="my-4 space-y-2 text-sm leading-5 text-slate-600">
                     {offer.highlights.map(detail => <li key={detail} className="flex gap-2"><span aria-hidden="true" className="font-bold text-emerald-700">✓</span><span>{detail}</span></li>)}
                   </ul>
+                  {hasDecoration && <div className="mb-4 rounded-xl border border-rose-200 bg-rose-50 p-3">
+                    <p className="text-[10px] font-bold uppercase tracking-widest text-rose-800">Optional honeymoon add-on</p>
+                    <label className="mt-2 flex cursor-pointer items-start gap-3 text-sm font-semibold text-slate-800">
+                      <input type="checkbox" checked={roomDecoration} onChange={e => setRoomDecoration(e.target.checked)} className="mt-1 h-4 w-4 shrink-0 accent-rose-700" />
+                      <span>Room decoration (1 day)<span className="block text-rose-800">From ₹2,000 extra</span></span>
+                    </label>
+                    <p className="mt-2 text-xs text-slate-600">Not included in the base package. Final decoration quote depends on your requirements.</p>
+                  </div>}
                   <div className="mt-auto border-t border-slate-100 pt-4">
                     <p className="text-xl font-extrabold text-emerald-800">{rate}</p>
+                    {hasDecoration && roomDecoration && <p role="status" className="mt-2 text-sm font-bold text-rose-800">Estimated total with decoration: from ₹34,500 / couple</p>}
                     <p className="mt-1 text-xs text-slate-500">Subject to dates, availability and final quotation.</p>
                     <a href={COMPANY_INFO.whatsappUrl(message)} target="_blank" rel="noopener noreferrer" className="mt-4 flex w-full items-center justify-center rounded-xl bg-emerald-700 px-4 py-3 text-sm font-bold text-white hover:bg-emerald-800">Enquire on WhatsApp</a>
                   </div>
