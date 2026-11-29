@@ -7,7 +7,7 @@ interface HeroProps {
   onSearchPackages?: (destination: string) => void;
 }
 
-type HeroPhoto = {src: string; alt: string; label: string; position: string; credit?: string; source?: string; fallbackIndex?: number};
+type HeroPhoto = {src: string; alt: string; label: string; position: string; credit?: string; source?: string; license?: 'by' | 'cc0' | 'by-sa'; fallbackIndex?: number};
 const heroImages: HeroPhoto[] = [
   { src: '/images/destinations/manali.jpg', alt: 'Himalayan peaks and valley near Manali', label: 'Manali · Himachal Pradesh', position: '50% 40%' },
   { src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Great_Mountains_of_Manali.jpg/1280px-Great_Mountains_of_Manali.jpg', alt: 'Snow-covered mountains of Solang Valley, Manali', label: 'Solang Valley · Snowy peaks', position: '50% 40%', credit: 'Ekshwanku Mehmi', source: 'https://commons.wikimedia.org/wiki/File:Great_Mountains_of_Manali.jpg', fallbackIndex: 0 },
@@ -17,6 +17,11 @@ const heroImages: HeroPhoto[] = [
   { src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Spiti_river_and_valley.jpg/1280px-Spiti_river_and_valley.jpg', alt: 'Spiti River winding through the mountain valley near Kaza', label: 'Spiti Valley · River panorama', position: '50% 50%', credit: 'Rupak Sarkar', source: 'https://commons.wikimedia.org/wiki/File:Spiti_river_and_valley.jpg', fallbackIndex: 4 },
   { src: '/images/destinations/ladakh.jpg', alt: 'Wide mountain landscape in Ladakh', label: 'Ladakh · Mountain landscapes', position: '50% 42%' },
   { src: '/images/destinations/shimla_night.jpg', alt: 'Shimla hillside illuminated after sunset', label: 'Shimla · Evening views', position: '50% 45%' },
+  { src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Pangong_Lake_-_Panorama.jpg/1280px-Pangong_Lake_-_Panorama.jpg', alt: 'Panoramic view of Pangong Lake in Ladakh', label: 'Ladakh · Pangong Lake', position: '50% 50%', credit: 'Mimansha Dublish', source: 'https://commons.wikimedia.org/wiki/File:Pangong_Lake_-_Panorama.jpg', license: 'by-sa', fallbackIndex: 6 },
+  { src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Kashmir_Dal_lake.jpg/1280px-Kashmir_Dal_lake.jpg', alt: 'Shikara on the calm waters of Dal Lake', label: 'Kashmir · Dal Lake', position: '50% 50%', credit: 'Suhan Sudhakar', source: 'https://commons.wikimedia.org/wiki/File:Kashmir_Dal_lake.jpg', license: 'cc0', fallbackIndex: 0 },
+  { src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Lush_green_meadows_of_Gulmarg%2C_J%26K%2C_India.jpg/1280px-Lush_green_meadows_of_Gulmarg%2C_J%26K%2C_India.jpg', alt: 'Green meadows in Gulmarg', label: 'Kashmir · Gulmarg', position: '50% 45%', credit: 'Mr. Debapriya Hore', source: 'https://commons.wikimedia.org/wiki/File:Lush_green_meadows_of_Gulmarg,_J%26K,_India.jpg', license: 'cc0', fallbackIndex: 0 },
+  { src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Shimla%2C_India%2C_Panoramic_view_of_Shimla_hills.jpg/1280px-Shimla%2C_India%2C_Panoramic_view_of_Shimla_hills.jpg', alt: 'Wide panoramic view of the hills of Shimla', label: 'Shimla · Panoramic hills', position: '50% 45%', credit: '© Vyacheslav Argenberg / vascoplanet.com', source: 'https://commons.wikimedia.org/wiki/File:Shimla,_India,_Panoramic_view_of_Shimla_hills.jpg', license: 'by', fallbackIndex: 2 },
+
 ];
 
 export const Hero: React.FC<HeroProps> = ({ onOpenBooking, onSearchPackages }) => {
@@ -32,9 +37,10 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking, onSearchPackages }) =
     () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
   );
   const [heroImageIndex, setHeroImageIndex] = useState(0);
+  const slideOrder = [0,8,9,11,10,1,2,3,4,5,6,7];
   const [paused, setPaused] = useState(false);
   const [failedImages, setFailedImages] = useState<string[]>([]);
-  const currentPhoto = heroImages[heroImageIndex];
+  const currentPhoto = heroImages[slideOrder[heroImageIndex]];
   const useFallback = failedImages.includes(currentPhoto.src);
   const photo = useFallback ? heroImages[currentPhoto.fallbackIndex ?? 0] : currentPhoto;
 
@@ -90,7 +96,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking, onSearchPackages }) =
         <div className="absolute inset-x-4 top-24 z-10 flex flex-wrap items-start justify-between gap-3 sm:inset-x-8">
           <div className="rounded-lg bg-slate-950/60 px-3 py-2 text-xs text-white">
             <p className="font-semibold">{photo.label}</p>
-            {photo.credit && <p className="mt-1 text-[10px]"><a className="underline" href={photo.source} target="_blank" rel="noopener noreferrer">{photo.credit}</a> · <a className="underline" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · cropped to fit</p>}
+            {photo.credit && <p className="mt-1 text-[10px]"><a className="underline" href={photo.source} target="_blank" rel="noopener noreferrer">{photo.credit}</a> · <a className="underline" href={photo.license === 'cc0' ? 'https://creativecommons.org/publicdomain/zero/1.0/' : photo.license === 'by' ? 'https://creativecommons.org/licenses/by/4.0/' : 'https://creativecommons.org/licenses/by-sa/4.0/'} target="_blank" rel="noopener noreferrer">{photo.license === 'cc0' ? 'CC0 1.0' : photo.license === 'by' ? 'CC BY 4.0' : 'CC BY-SA 4.0'}</a> · cropped to fit</p>}
           </div>
           <div className="flex items-center gap-2 rounded-full bg-slate-950/60 p-1.5">
             <button type="button" aria-label="Previous destination photo" onClick={() => setHeroImageIndex(i => (i + heroImages.length - 1) % heroImages.length)} className="grid h-9 w-9 place-items-center rounded-full text-xl text-white hover:bg-white/20">‹</button>
