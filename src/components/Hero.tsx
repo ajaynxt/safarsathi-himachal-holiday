@@ -7,12 +7,15 @@ interface HeroProps {
   onSearchPackages?: (destination: string) => void;
 }
 
-const heroImages: {src: string; alt: string; label: string; position: string; credit?: string; source?: string}[] = [
+type HeroPhoto = {src: string; alt: string; label: string; position: string; credit?: string; source?: string; fallbackIndex?: number};
+const heroImages: HeroPhoto[] = [
   { src: '/images/destinations/manali.jpg', alt: 'Himalayan peaks and valley near Manali', label: 'Manali · Himachal Pradesh', position: '50% 40%' },
-  { src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Solang_Valley%2C_Manali.jpg/1280px-Solang_Valley%2C_Manali.jpg', alt: 'Snowy Solang Valley in winter', label: 'Solang Valley · Winter', position: '50% 45%', credit: 'Vikas Choudhary', source: 'https://commons.wikimedia.org/wiki/File:Solang_Valley,_Manali.jpg' },
+  { src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Great_Mountains_of_Manali.jpg/1280px-Great_Mountains_of_Manali.jpg', alt: 'Snow-covered mountains of Solang Valley, Manali', label: 'Solang Valley · Snowy peaks', position: '50% 40%', credit: 'Ekshwanku Mehmi', source: 'https://commons.wikimedia.org/wiki/File:Great_Mountains_of_Manali.jpg', fallbackIndex: 0 },
   { src: '/images/destinations/shimla.jpg', alt: 'Mountain scenery around Shimla', label: 'Shimla · Himachal Pradesh', position: '50% 42%' },
-  { src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Solang_valley_in_manali.jpg/1280px-Solang_valley_in_manali.jpg', alt: 'Snow-clad mountains and ropeway in Solang Valley', label: 'Solang Valley · Mountain views', position: '50% 40%', credit: 'TulikaPriyadarshini', source: 'https://commons.wikimedia.org/wiki/File:Solang_valley_in_manali.jpg' },
+  { src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Panoramic_view_from_hill_in_Shimla.jpg/1280px-Panoramic_view_from_hill_in_Shimla.jpg', alt: 'Panoramic view from a hill in Shimla', label: 'Shimla · Hill views', position: '50% 45%', credit: 'Virusism', source: 'https://commons.wikimedia.org/wiki/File:Panoramic_view_from_hill_in_Shimla.jpg', fallbackIndex: 2 },
   { src: '/images/destinations/spiti.jpg', alt: 'High-altitude landscape in Spiti Valley', label: 'Spiti Valley · Himachal Pradesh', position: '50% 45%' },
+  { src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Spiti_river_and_valley.jpg/1280px-Spiti_river_and_valley.jpg', alt: 'Spiti River winding through the mountain valley near Kaza', label: 'Spiti Valley · River panorama', position: '50% 50%', credit: 'Rupak Sarkar', source: 'https://commons.wikimedia.org/wiki/File:Spiti_river_and_valley.jpg', fallbackIndex: 4 },
+  { src: '/images/destinations/ladakh.jpg', alt: 'Wide mountain landscape in Ladakh', label: 'Ladakh · Mountain landscapes', position: '50% 42%' },
   { src: '/images/destinations/shimla_night.jpg', alt: 'Shimla hillside illuminated after sunset', label: 'Shimla · Evening views', position: '50% 45%' },
 ];
 
@@ -33,7 +36,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking, onSearchPackages }) =
   const [failedImages, setFailedImages] = useState<string[]>([]);
   const currentPhoto = heroImages[heroImageIndex];
   const useFallback = failedImages.includes(currentPhoto.src);
-  const photo = useFallback ? heroImages[0] : currentPhoto;
+  const photo = useFallback ? heroImages[currentPhoto.fallbackIndex ?? 0] : currentPhoto;
 
 
   useEffect(() => {
@@ -81,10 +84,10 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking, onSearchPackages }) =
             className="h-full w-full object-cover"
           />
         </div>
-        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-slate-950/5 via-slate-950/15 to-slate-950/85" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-slate-950/20 via-transparent to-slate-950/10" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-slate-950/10 via-transparent to-slate-950/80" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-slate-950/10 via-transparent to-slate-950/10" />
 
-        <div className="absolute inset-x-4 top-5 z-10 flex flex-wrap items-start justify-between gap-3 sm:inset-x-8">
+        <div className="absolute inset-x-4 top-24 z-10 flex flex-wrap items-start justify-between gap-3 sm:inset-x-8">
           <div className="rounded-lg bg-slate-950/60 px-3 py-2 text-xs text-white">
             <p className="font-semibold">{photo.label}</p>
             {photo.credit && <p className="mt-1 text-[10px]"><a className="underline" href={photo.source} target="_blank" rel="noopener noreferrer">{photo.credit}</a> · <a className="underline" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · cropped to fit</p>}
