@@ -24,7 +24,7 @@ import { IntroLoader } from './components/IntroLoader';
 
 
 const featuredOffers = [
-  { title: 'Shimla Manali Couple Tour', category: 'Couple', duration: '5 Nights / 6 Days', guests: '2 Adults', image: '/images/destinations/shimla.jpg', alt: 'Shimla hill town', highlights: ['Shimla and Manali', 'Custom itinerary and inclusions on request'], price: null, unit: 'couple' },
+  { title: 'Shimla Manali Couple Tour', category: 'Couple', duration: '5 Nights / 6 Days', guests: '2 Adults', image: '/images/destinations/manali.jpg', alt: 'Manali mountain landscape in Himachal Pradesh', highlights: ['5 nights hotel accommodation', 'Taxi service', 'Chandigarh pickup & drop', 'Breakfast & dinner', 'One candlelight dinner', 'One bonfire evening', 'Complimentary cake', 'Welcome drink'], price: 32500, unit: 'couple' },
   { title: 'Manali & Shimla Honeymoon', category: 'Honeymoon', duration: '5 Nights / 6 Days', guests: '2 Adults', image: '/images/destinations/manali.jpg', alt: 'Mountain scenery in Manali', highlights: ['4 nights Manali + 1 night Shimla', 'Ask for confirmed hotel and honeymoon inclusions'], price: null, unit: 'couple' },
   { title: 'Amritsar Honeymoon Escape', category: 'Honeymoon', duration: '1 Day', guests: '2 Adults', image: '/images/hotels/amritsar/amritsar_01.jpeg', alt: 'Amritsar hotel reference photo', highlights: ['Golden Temple, Attari Border & Jallianwala Bagh', 'Hotel, breakfast & dinner', 'Pickup: Amritsar'], price: 12000, unit: 'couple' },
   { title: 'Shimla Romantic Getaway', category: 'Honeymoon', duration: '2 Nights / 3 Days', guests: '2 Adults', image: '/images/destinations/shimla_night.jpg', alt: 'Shimla at night', highlights: ['Breakfast, dinner & taxi', 'Pickup and drop: Shimla Railway Station, ISBT or MC Parking'], price: 9500, unit: 'couple' },
@@ -45,7 +45,7 @@ function FeaturedOffers() {
           {filters.map(option => <button key={option} type="button" aria-pressed={filter === option} onClick={() => setFilter(option)} className={`rounded-full border px-4 py-2 text-sm font-semibold ${filter === option ? 'border-[#421e29] bg-[#421e29] text-white' : 'border-slate-300 bg-white text-slate-700'}`}>{option}</button>)}
         </div>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {featuredOffers.filter(offer => filter === 'All' || offer.category === filter).map(offer => {
+          {featuredOffers.filter(offer => filter === 'All' || offer.category === filter || (filter === 'Honeymoon' && offer.title === 'Shimla Manali Couple Tour')).map(offer => {
             const rate = offer.price === null ? 'Request quotation' : '₹' + offer.price.toLocaleString('en-IN') + ' / ' + offer.unit;
             const message = ['Hello Safar Sathi, I am interested in this package:', offer.title, offer.duration, offer.guests, ...offer.highlights, 'Rate: ' + rate, 'Please confirm availability, final price, exact inclusions and booking terms.'].join('\n');
             return (
