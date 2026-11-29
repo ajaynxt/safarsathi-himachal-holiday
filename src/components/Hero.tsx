@@ -9,19 +9,10 @@ interface HeroProps {
 
 type HeroPhoto = {src: string; alt: string; label: string; position: string; credit?: string; source?: string; license?: 'by' | 'cc0' | 'by-sa'; fallbackIndex?: number};
 const heroImages: HeroPhoto[] = [
-  { src: '/images/destinations/manali.jpg', alt: 'Himalayan peaks and valley near Manali', label: 'Manali · Himachal Pradesh', position: '50% 40%' },
-  { src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Great_Mountains_of_Manali.jpg/1280px-Great_Mountains_of_Manali.jpg', alt: 'Snow-covered mountains of Solang Valley, Manali', label: 'Solang Valley · Snowy peaks', position: '50% 40%', credit: 'Ekshwanku Mehmi', source: 'https://commons.wikimedia.org/wiki/File:Great_Mountains_of_Manali.jpg', fallbackIndex: 0 },
-  { src: '/images/destinations/shimla.jpg', alt: 'Mountain scenery around Shimla', label: 'Shimla · Himachal Pradesh', position: '50% 42%' },
-  { src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Panoramic_view_from_hill_in_Shimla.jpg/1280px-Panoramic_view_from_hill_in_Shimla.jpg', alt: 'Panoramic view from a hill in Shimla', label: 'Shimla · Hill views', position: '50% 45%', credit: 'Virusism', source: 'https://commons.wikimedia.org/wiki/File:Panoramic_view_from_hill_in_Shimla.jpg', fallbackIndex: 2 },
-  { src: '/images/destinations/spiti.jpg', alt: 'High-altitude landscape in Spiti Valley', label: 'Spiti Valley · Himachal Pradesh', position: '50% 45%' },
-  { src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Spiti_river_and_valley.jpg/1280px-Spiti_river_and_valley.jpg', alt: 'Spiti River winding through the mountain valley near Kaza', label: 'Spiti Valley · River panorama', position: '50% 50%', credit: 'Rupak Sarkar', source: 'https://commons.wikimedia.org/wiki/File:Spiti_river_and_valley.jpg', fallbackIndex: 4 },
-  { src: '/images/destinations/ladakh.jpg', alt: 'Wide mountain landscape in Ladakh', label: 'Ladakh · Mountain landscapes', position: '50% 42%' },
-  { src: '/images/destinations/shimla_night.jpg', alt: 'Shimla hillside illuminated after sunset', label: 'Shimla · Evening views', position: '50% 45%' },
-  { src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Pangong_Lake_-_Panorama.jpg/1280px-Pangong_Lake_-_Panorama.jpg', alt: 'Panoramic view of Pangong Lake in Ladakh', label: 'Ladakh · Pangong Lake', position: '50% 50%', credit: 'Mimansha Dublish', source: 'https://commons.wikimedia.org/wiki/File:Pangong_Lake_-_Panorama.jpg', license: 'by-sa', fallbackIndex: 6 },
-  { src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Kashmir_Dal_lake.jpg/1280px-Kashmir_Dal_lake.jpg', alt: 'Shikara on the calm waters of Dal Lake', label: 'Kashmir · Dal Lake', position: '50% 50%', credit: 'Suhan Sudhakar', source: 'https://commons.wikimedia.org/wiki/File:Kashmir_Dal_lake.jpg', license: 'cc0', fallbackIndex: 0 },
-  { src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Lush_green_meadows_of_Gulmarg%2C_J%26K%2C_India.jpg/1280px-Lush_green_meadows_of_Gulmarg%2C_J%26K%2C_India.jpg', alt: 'Green meadows in Gulmarg', label: 'Kashmir · Gulmarg', position: '50% 45%', credit: 'Mr. Debapriya Hore', source: 'https://commons.wikimedia.org/wiki/File:Lush_green_meadows_of_Gulmarg,_J%26K,_India.jpg', license: 'cc0', fallbackIndex: 0 },
-  { src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Shimla%2C_India%2C_Panoramic_view_of_Shimla_hills.jpg/1280px-Shimla%2C_India%2C_Panoramic_view_of_Shimla_hills.jpg', alt: 'Wide panoramic view of the hills of Shimla', label: 'Shimla · Panoramic hills', position: '50% 45%', credit: '© Vyacheslav Argenberg / vascoplanet.com', source: 'https://commons.wikimedia.org/wiki/File:Shimla,_India,_Panoramic_view_of_Shimla_hills.jpg', license: 'by', fallbackIndex: 2 },
-
+  { src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Pangong_lake_scenic.jpg/1280px-Pangong_lake_scenic.jpg', alt: 'Blue Pangong Lake and mountain landscape in Ladakh', label: 'Ladakh · Pangong Lake', position: '50% 50%', credit: 'Harry 27', source: 'https://commons.wikimedia.org/wiki/File:Pangong_lake_scenic.jpg', license: 'by-sa' },
+  { src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Sunset_at_Dal_Lake%2C_Srinagar.jpg/1280px-Sunset_at_Dal_Lake%2C_Srinagar.jpg', alt: 'Sunset over Dal Lake in Srinagar', label: 'Kashmir · Dal Lake', position: '50% 50%', credit: 'Pradeepkjoshi', source: 'https://commons.wikimedia.org/wiki/File:Sunset_at_Dal_Lake,_Srinagar.jpg', license: 'by-sa' },
+  { src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Shimla%2C_India%2C_Panoramic_view_of_Shimla_hills.jpg/1280px-Shimla%2C_India%2C_Panoramic_view_of_Shimla_hills.jpg', alt: 'Wide panoramic view of the hills of Shimla', label: 'Shimla · Panoramic hills', position: '50% 45%', credit: '© Vyacheslav Argenberg / vascoplanet.com', source: 'https://commons.wikimedia.org/wiki/File:Shimla,_India,_Panoramic_view_of_Shimla_hills.jpg', license: 'by' },
+  { src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Lush_green_meadows_of_Gulmarg%2C_J%26K%2C_India.jpg/1280px-Lush_green_meadows_of_Gulmarg%2C_J%26K%2C_India.jpg', alt: 'Green meadows in Gulmarg', label: 'Kashmir · Gulmarg', position: '50% 45%', credit: 'Mr. Debapriya Hore', source: 'https://commons.wikimedia.org/wiki/File:Lush_green_meadows_of_Gulmarg,_J%26K,_India.jpg', license: 'cc0' },
 ];
 
 export const Hero: React.FC<HeroProps> = ({ onOpenBooking, onSearchPackages }) => {
@@ -37,12 +28,11 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking, onSearchPackages }) =
     () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
   );
   const [heroImageIndex, setHeroImageIndex] = useState(0);
-  const slideOrder = [0,8,9,11,10,1,2,3,4,5,6,7];
   const [paused, setPaused] = useState(false);
   const [failedImages, setFailedImages] = useState<string[]>([]);
-  const currentPhoto = heroImages[slideOrder[heroImageIndex]];
-  const useFallback = failedImages.includes(currentPhoto.src);
-  const photo = useFallback ? heroImages[currentPhoto.fallbackIndex ?? 0] : currentPhoto;
+  const availablePhotos = heroImages.filter(image => !failedImages.includes(image.src));
+  const slideCount = availablePhotos.length;
+  const photo = availablePhotos[heroImageIndex % Math.max(1, slideCount)] ?? heroImages[0];
 
 
   useEffect(() => {
@@ -54,12 +44,12 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking, onSearchPackages }) =
   }, []);
 
   useEffect(() => {
-    if (prefersReducedMotion || paused) return;
+    if (prefersReducedMotion || paused || slideCount < 2) return;
     const rotation = window.setInterval(() => {
-      setHeroImageIndex((current) => (current + 1) % heroImages.length);
+      setHeroImageIndex((current) => (current + 1) % slideCount);
     }, 7000);
     return () => window.clearInterval(rotation);
-  }, [prefersReducedMotion, paused]);
+  }, [prefersReducedMotion, paused, slideCount]);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -78,33 +68,33 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking, onSearchPackages }) =
     <>
       <section className="relative isolate flex h-[calc(100svh-4.5rem)] min-h-[620px] max-h-[860px] items-end overflow-hidden bg-slate-950 pb-28 pt-20 sm:min-h-[680px] sm:pb-32 lg:min-h-[720px]">
         <div className="absolute inset-0 -z-20">
-          <img
+          {slideCount > 0 && <img
             key={photo.src}
             {...responsiveImage(photo.src, '100vw', 1280)}
             alt={photo.alt}
-            onError={() => { if (photo.src !== heroImages[0].src) setFailedImages(previous => previous.includes(photo.src) ? previous : [...previous, photo.src]); }}
+            onError={() => setFailedImages(previous => previous.includes(photo.src) ? previous : [...previous, photo.src])}
             style={{objectPosition: photo.position}}
             fetchPriority={heroImageIndex === 0 ? "high" : "auto"}
             loading="eager"
             decoding="async"
             className="h-full w-full object-cover"
-          />
+          />}
         </div>
         <div className="absolute inset-0 -z-10 bg-gradient-to-b from-slate-950/10 via-transparent to-slate-950/80" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-slate-950/10 via-transparent to-slate-950/10" />
 
-        <div className="absolute inset-x-4 top-24 z-10 flex flex-wrap items-start justify-between gap-3 sm:inset-x-8">
+        {slideCount > 0 && <div className="absolute inset-x-4 top-24 z-10 flex flex-wrap items-start justify-between gap-3 sm:inset-x-8">
           <div className="rounded-lg bg-slate-950/60 px-3 py-2 text-xs text-white">
             <p className="font-semibold">{photo.label}</p>
             {photo.credit && <p className="mt-1 text-[10px]"><a className="underline" href={photo.source} target="_blank" rel="noopener noreferrer">{photo.credit}</a> · <a className="underline" href={photo.license === 'cc0' ? 'https://creativecommons.org/publicdomain/zero/1.0/' : photo.license === 'by' ? 'https://creativecommons.org/licenses/by/4.0/' : 'https://creativecommons.org/licenses/by-sa/4.0/'} target="_blank" rel="noopener noreferrer">{photo.license === 'cc0' ? 'CC0 1.0' : photo.license === 'by' ? 'CC BY 4.0' : 'CC BY-SA 4.0'}</a> · cropped to fit</p>}
           </div>
           <div className="flex items-center gap-2 rounded-full bg-slate-950/60 p-1.5">
-            <button type="button" aria-label="Previous destination photo" onClick={() => setHeroImageIndex(i => (i + heroImages.length - 1) % heroImages.length)} className="grid h-9 w-9 place-items-center rounded-full text-xl text-white hover:bg-white/20">‹</button>
-            <span className="text-xs font-semibold text-white">{heroImageIndex + 1} / {heroImages.length}</span>
-            <button type="button" aria-label="Next destination photo" onClick={() => setHeroImageIndex(i => (i + 1) % heroImages.length)} className="grid h-9 w-9 place-items-center rounded-full text-xl text-white hover:bg-white/20">›</button>
+            <button type="button" aria-label="Previous destination photo" onClick={() => setHeroImageIndex(i => (i + slideCount - 1) % slideCount)} className="grid h-9 w-9 place-items-center rounded-full text-xl text-white hover:bg-white/20">‹</button>
+            <span className="text-xs font-semibold text-white">{(heroImageIndex % slideCount) + 1} / {slideCount}</span>
+            <button type="button" aria-label="Next destination photo" onClick={() => setHeroImageIndex(i => (i + 1) % slideCount)} className="grid h-9 w-9 place-items-center rounded-full text-xl text-white hover:bg-white/20">›</button>
             {!prefersReducedMotion && <button type="button" onClick={() => setPaused(v => !v)} aria-label={paused ? 'Resume slideshow' : 'Pause slideshow'} className="grid h-9 w-9 place-items-center rounded-full text-sm font-bold text-white hover:bg-white/20">{paused ? '▶' : 'Ⅱ'}</button>}
           </div>
-        </div>
+        </div>}
 
         <div className="mx-auto w-full max-w-7xl px-4 text-center sm:px-6 lg:px-8">
           <div className="mx-auto max-w-4xl text-white">
