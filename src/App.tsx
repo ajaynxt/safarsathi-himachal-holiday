@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
+import { responsiveImage } from './data/responsiveImage';
+import { COMPANY_INFO } from './data/travelData';
 import { TopBanner } from './components/TopBanner';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
@@ -20,6 +22,60 @@ import { BookingModal } from './components/BookingModal';
 import { StickyMobileBar } from './components/StickyMobileBar';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { IntroLoader } from './components/IntroLoader';
+
+
+const featuredOffers = [
+  { title: 'Shimla Manali Couple Tour', category: 'Couple', duration: '5 Nights / 6 Days', guests: '2 Adults', image: '/images/destinations/shimla.jpg', alt: 'Shimla hill town', highlights: ['Shimla and Manali', 'Custom itinerary and inclusions on request'], price: null, unit: 'couple' },
+  { title: 'Manali & Shimla Honeymoon', category: 'Honeymoon', duration: '5 Nights / 6 Days', guests: '2 Adults', image: '/images/destinations/manali.jpg', alt: 'Mountain scenery in Manali', highlights: ['4 nights Manali + 1 night Shimla', 'Ask for confirmed hotel and honeymoon inclusions'], price: null, unit: 'couple' },
+  { title: 'Amritsar Honeymoon Escape', category: 'Honeymoon', duration: '1 Day', guests: '2 Adults', image: '/images/hotels/amritsar/amritsar_01.jpeg', alt: 'Amritsar hotel reference photo', highlights: ['Golden Temple, Attari Border & Jallianwala Bagh', 'Hotel, breakfast & dinner', 'Pickup: Amritsar'], price: 12000, unit: 'couple' },
+  { title: 'Shimla Romantic Getaway', category: 'Honeymoon', duration: '2 Nights / 3 Days', guests: '2 Adults', image: '/images/destinations/shimla_night.jpg', alt: 'Shimla at night', highlights: ['Breakfast, dinner & taxi', 'Pickup and drop: Shimla Railway Station, ISBT or MC Parking'], price: 9500, unit: 'couple' },
+  { title: 'Shimla Solo Escape', category: 'Solo travel', duration: '2 Nights / 3 Days', guests: '1 Adult', image: '/images/destinations/shimla.jpg', alt: 'Scenic Shimla hillside', highlights: ['Sharing-basis hotel and taxi', 'Breakfast, dinner & local sightseeing', 'Pickup: Shimla Railway Station or ISBT'], price: 6000, unit: 'person' },
+  { title: 'Manali Solo Adventure', category: 'Solo travel', duration: '3 Nights / 4 Days', guests: '1 Adult', image: '/images/destinations/manali.jpg', alt: 'Manali mountain landscape', highlights: ['Sharing-basis hotel and taxi', 'Breakfast, dinner & local sightseeing', 'Pickup: Manali Bus Stand'], price: 9500, unit: 'person' },
+];
+
+function FeaturedOffers() {
+  const [filter, setFilter] = useState('All');
+  const filters = ['All', 'Honeymoon', 'Couple', 'Solo travel'];
+  return (
+    <section id="featured-offers" aria-labelledby="featured-offers-title" className="bg-[#fbf8f4] py-14 sm:py-20">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <p className="text-xs font-bold uppercase tracking-[.18em] text-[#80572c]">Safar Sathi travel offers</p>
+        <h2 id="featured-offers-title" className="mt-2 font-serif-title text-3xl font-bold text-[#421e29] sm:text-5xl">Find your perfect getaway</h2>
+        <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-600">Couple escapes and sharing-basis solo holidays. Choose your package and request availability and a confirmed quotation directly from our team.</p>
+        <div className="my-6 flex flex-wrap gap-2" role="group" aria-label="Filter travel offers">
+          {filters.map(option => <button key={option} type="button" aria-pressed={filter === option} onClick={() => setFilter(option)} className={`rounded-full border px-4 py-2 text-sm font-semibold ${filter === option ? 'border-[#421e29] bg-[#421e29] text-white' : 'border-slate-300 bg-white text-slate-700'}`}>{option}</button>)}
+        </div>
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {featuredOffers.filter(offer => filter === 'All' || offer.category === filter).map(offer => {
+            const rate = offer.price === null ? 'Request quotation' : '₹' + offer.price.toLocaleString('en-IN') + ' / ' + offer.unit;
+            const message = ['Hello Safar Sathi, I am interested in this package:', offer.title, offer.duration, offer.guests, ...offer.highlights, 'Rate: ' + rate, 'Please confirm availability, final price, exact inclusions and booking terms.'].join('\n');
+            return (
+              <article key={offer.title} className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-[#e9dfd5] bg-white shadow-sm">
+                <div className="relative aspect-[16/10] overflow-hidden bg-slate-100">
+                  <img {...responsiveImage(offer.image, '(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw', 640)} alt={offer.alt} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+                  <span className="absolute left-3 top-3 rounded-full bg-white px-3 py-1 text-xs font-bold text-[#421e29]">{offer.category}</span>
+                </div>
+                <div className="flex flex-1 flex-col p-5">
+                  <h3 className="text-xl font-bold text-[#421e29]">{offer.title}</h3>
+                  <p className="mt-2 text-sm font-semibold text-slate-600">{offer.duration} · {offer.guests}</p>
+                  <ul className="my-4 space-y-2 text-sm leading-5 text-slate-600">
+                    {offer.highlights.map(detail => <li key={detail} className="flex gap-2"><span aria-hidden="true" className="font-bold text-emerald-700">✓</span><span>{detail}</span></li>)}
+                  </ul>
+                  <div className="mt-auto border-t border-slate-100 pt-4">
+                    <p className="text-xl font-extrabold text-emerald-800">{rate}</p>
+                    <p className="mt-1 text-xs text-slate-500">Subject to dates, availability and final quotation.</p>
+                    <a href={COMPANY_INFO.whatsappUrl(message)} target="_blank" rel="noopener noreferrer" className="mt-4 flex w-full items-center justify-center rounded-xl bg-emerald-700 px-4 py-3 text-sm font-bold text-white hover:bg-emerald-800">Enquire on WhatsApp</a>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+        <p className="mt-5 text-xs leading-5 text-slate-500">Photos illustrate the destination or hotel type, not guaranteed properties. Confirm exact stays, transport, sightseeing, applicable taxes and any additional charges before booking.</p>
+      </div>
+    </section>
+  );
+}
 
 const INTRO_SESSION_KEY = 'safar-sathi-intro-seen';
 
@@ -97,6 +153,7 @@ export function App() {
           onSearchPackages={(dest) => handleOpenBooking('package', dest)}
         />
         <TrustBar />
+        <FeaturedOffers />
         <PopularDestinations onSelectDestination={handleDestinationSelect} />
         <HoneymoonPackages onEnquire={(itemName) => handleOpenBooking('package', itemName)} />
         <TripPlans onBookTrip={(tripName) => handleOpenBooking('package', tripName)} />
