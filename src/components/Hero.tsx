@@ -15,6 +15,19 @@ const heroImages: HeroPhoto[] = [
   { src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Lush_green_meadows_of_Gulmarg%2C_J%26K%2C_India.jpg/1280px-Lush_green_meadows_of_Gulmarg%2C_J%26K%2C_India.jpg', alt: 'Green meadows in Gulmarg', label: 'Kashmir · Gulmarg', position: '50% 45%', credit: 'Mr. Debapriya Hore', source: 'https://commons.wikimedia.org/wiki/File:Lush_green_meadows_of_Gulmarg,_J%26K,_India.jpg', license: 'cc0' },
 ];
 
+export const HeroPhotoCredits = () => (
+  <details className="mt-5 text-xs leading-5 text-slate-400">
+    <summary className="w-fit cursor-pointer font-semibold hover:text-white">Photo credits</summary>
+    <ul className="mt-3 space-y-2">
+      {heroImages.filter(photo => photo.credit).map(photo => (
+        <li key={photo.src}>
+          {photo.label} — <a className="underline" href={photo.source} target="_blank" rel="noopener noreferrer">{photo.credit}</a> · <a className="underline" href={photo.license === 'cc0' ? 'https://creativecommons.org/publicdomain/zero/1.0/' : photo.license === 'by' ? 'https://creativecommons.org/licenses/by/4.0/' : 'https://creativecommons.org/licenses/by-sa/4.0/'} target="_blank" rel="noopener noreferrer">{photo.license === 'cc0' ? 'CC0 1.0' : photo.license === 'by' ? 'CC BY 4.0' : 'CC BY-SA 4.0'}</a> · cropped to fit
+        </li>
+      ))}
+    </ul>
+  </details>
+);
+
 export const Hero: React.FC<HeroProps> = ({ onOpenBooking, onSearchPackages }) => {
   const [activeTab, setActiveTab] = useState<'package' | 'hotel' | 'cab'>('package');
   const [destination, setDestination] = useState('Shimla & Manali (Himachal)');
@@ -84,10 +97,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking, onSearchPackages }) =
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-slate-950/10 via-transparent to-slate-950/10" />
 
         {slideCount > 0 && <div className="absolute inset-x-4 top-24 z-10 flex flex-wrap items-start justify-between gap-3 sm:inset-x-8">
-          <div className="rounded-lg bg-slate-950/60 px-3 py-2 text-xs text-white">
-            <p className="font-semibold">{photo.label}</p>
-            {photo.credit && <p className="mt-1 text-[10px]"><a className="underline" href={photo.source} target="_blank" rel="noopener noreferrer">{photo.credit}</a> · <a className="underline" href={photo.license === 'cc0' ? 'https://creativecommons.org/publicdomain/zero/1.0/' : photo.license === 'by' ? 'https://creativecommons.org/licenses/by/4.0/' : 'https://creativecommons.org/licenses/by-sa/4.0/'} target="_blank" rel="noopener noreferrer">{photo.license === 'cc0' ? 'CC0 1.0' : photo.license === 'by' ? 'CC BY 4.0' : 'CC BY-SA 4.0'}</a> · cropped to fit</p>}
-          </div>
+          <div className="rounded-lg bg-slate-950/50 px-3 py-2 text-xs font-semibold text-white">{photo.label}</div>
           <div className="flex items-center gap-2 rounded-full bg-slate-950/60 p-1.5">
             <button type="button" aria-label="Previous destination photo" onClick={() => setHeroImageIndex(i => (i + slideCount - 1) % slideCount)} className="grid h-9 w-9 place-items-center rounded-full text-xl text-white hover:bg-white/20">‹</button>
             <span className="text-xs font-semibold text-white">{(heroImageIndex % slideCount) + 1} / {slideCount}</span>
