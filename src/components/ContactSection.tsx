@@ -161,9 +161,11 @@ export const ContactSection: React.FC = () => {
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">Your Full Name *</label>
+                  <label htmlFor="contact-name" className="block text-xs font-bold text-slate-700 mb-1">Your Full Name *</label>
                   <input
+                    id="contact-name"
                     type="text"
+                    autoComplete="name"
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
@@ -173,9 +175,11 @@ export const ContactSection: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">Mobile / WhatsApp Number *</label>
+                  <label htmlFor="contact-phone" className="block text-xs font-bold text-slate-700 mb-1">Mobile / WhatsApp Number *</label>
                   <input
+                    id="contact-phone"
                     type="tel"
+                    autoComplete="tel"
                     required
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
@@ -187,8 +191,9 @@ export const ContactSection: React.FC = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">Destination / Circuit</label>
+                  <label htmlFor="contact-destination" className="block text-xs font-bold text-slate-700 mb-1">Destination / Circuit</label>
                   <select
+                    id="contact-destination"
                     value={destination}
                     onChange={(e) => setDestination(e.target.value)}
                     className="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-orange"
@@ -204,8 +209,9 @@ export const ContactSection: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">Travel Dates / Month</label>
+                  <label htmlFor="contact-dates" className="block text-xs font-bold text-slate-700 mb-1">Travel Dates / Month</label>
                   <input
+                    id="contact-dates"
                     type="text"
                     value={dates}
                     onChange={(e) => setDates(e.target.value)}
@@ -215,8 +221,9 @@ export const ContactSection: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">Total Travelers</label>
+                  <label htmlFor="contact-guests" className="block text-xs font-bold text-slate-700 mb-1">Total Travelers</label>
                   <select
+                    id="contact-guests"
                     value={guests}
                     onChange={(e) => setGuests(e.target.value)}
                     className="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-orange"
