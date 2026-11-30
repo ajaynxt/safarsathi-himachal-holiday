@@ -268,8 +268,9 @@ Please check availability and send confirmed quotation.`;
               {bookingType === 'ticket' ? (
                 <div className="space-y-3">
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">Ticket Type *</label>
+                    <label htmlFor="booking-ticket-mode" className="block text-xs font-bold text-slate-700 mb-1">Ticket Type *</label>
                     <select
+                      id="booking-ticket-mode"
                       value={ticketMode}
                       onChange={(e) => setTicketMode(e.target.value)}
                       className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-orange font-medium"
@@ -281,8 +282,9 @@ Please check availability and send confirmed quotation.`;
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">From *</label>
+                      <label htmlFor="booking-ticket-from" className="block text-xs font-bold text-slate-700 mb-1">From *</label>
                       <input
+                        id="booking-ticket-from"
                         type="text"
                         required
                         value={ticketFrom}
@@ -292,8 +294,9 @@ Please check availability and send confirmed quotation.`;
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">To *</label>
+                      <label htmlFor="booking-ticket-to" className="block text-xs font-bold text-slate-700 mb-1">To *</label>
                       <input
+                        id="booking-ticket-to"
                         type="text"
                         required
                         value={ticketTo}
@@ -306,10 +309,11 @@ Please check availability and send confirmed quotation.`;
                 </div>
               ) : (
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label htmlFor="booking-destination" className="block text-xs font-bold text-slate-700 mb-1">
                     {bookingType === 'package' ? 'Tour / Destination' : bookingType === 'cab' ? 'Vehicle / Route' : bookingType === 'hotel' ? 'Hotel / City' : 'Volvo Bus Route'}
                   </label>
                   <input
+                    id="booking-destination"
                     type="text"
                     required
                     value={destination}
@@ -323,12 +327,14 @@ Please check availability and send confirmed quotation.`;
               {/* Name & Phone */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1 flex items-center gap-1">
+                  <label htmlFor="booking-name" className="block text-xs font-bold text-slate-700 mb-1 flex items-center gap-1">
                     <User className="w-3.5 h-3.5 text-brand-orange" />
                     Full Name *
                   </label>
                   <input
+                    id="booking-name"
                     type="text"
+                    autoComplete="name"
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
@@ -338,12 +344,14 @@ Please check availability and send confirmed quotation.`;
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1 flex items-center gap-1">
+                  <label htmlFor="booking-phone" className="block text-xs font-bold text-slate-700 mb-1 flex items-center gap-1">
                     <Phone className="w-3.5 h-3.5 text-brand-orange" />
                     WhatsApp / Mobile *
                   </label>
                   <input
+                    id="booking-phone"
                     type="tel"
+                    autoComplete="tel"
                     required
                     inputMode="tel"
                     pattern="[0-9+()\\s-]{7,20}"
@@ -359,11 +367,12 @@ Please check availability and send confirmed quotation.`;
               {/* Dates & Travelers */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1 flex items-center gap-1">
+                  <label htmlFor="booking-date" className="block text-xs font-bold text-slate-700 mb-1 flex items-center gap-1">
                     <Calendar className="w-3.5 h-3.5 text-brand-orange" />
                     Travel Date
                   </label>
                   <input
+                    id="booking-date"
                     type={bookingType === 'ticket' ? 'date' : 'text'}
                     required={bookingType === 'ticket'}
                     min={bookingType === 'ticket' ? new Date().toISOString().split('T')[0] : undefined}
@@ -375,11 +384,12 @@ Please check availability and send confirmed quotation.`;
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1 flex items-center gap-1">
+                  <label htmlFor="booking-travelers" className="block text-xs font-bold text-slate-700 mb-1 flex items-center gap-1">
                     <Users className="w-3.5 h-3.5 text-brand-orange" />
                     Total Travelers
                   </label>
                   <select
+                    id="booking-travelers"
                     value={bookingType === 'ticket' ? ticketPassengers : guests}
                     onChange={(e) => bookingType === 'ticket' ? setTicketPassengers(e.target.value) : setGuests(e.target.value)}
                     className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-orange font-medium"
@@ -408,8 +418,9 @@ Please check availability and send confirmed quotation.`;
               {/* Show only the preference relevant to the selected service */}
               {bookingType === 'cab' && (
               <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">Vehicle Preference</label>
+                  <label htmlFor="booking-cab-preference" className="block text-xs font-bold text-slate-700 mb-1">Vehicle Preference</label>
                   <select
+                    id="booking-cab-preference"
                     value={cabPreference}
                     onChange={(e) => setCabPreference(e.target.value)}
                     className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-orange"
@@ -428,8 +439,9 @@ Please check availability and send confirmed quotation.`;
               {bookingType === 'hotel' && (
               <div>
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">Hotel Category</label>
+                  <label htmlFor="booking-hotel-category" className="block text-xs font-bold text-slate-700 mb-1">Hotel Category</label>
                   <select
+                    id="booking-hotel-category"
                     value={hotelCategory}
                     onChange={(e) => setHotelCategory(e.target.value)}
                     className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-orange"
