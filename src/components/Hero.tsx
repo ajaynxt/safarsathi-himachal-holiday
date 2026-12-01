@@ -99,10 +99,10 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking, onSearchPackages }) =
         {slideCount > 0 && <div className="absolute inset-x-4 top-24 z-10 flex flex-wrap items-start justify-between gap-3 sm:inset-x-8">
           <div className="rounded-lg bg-slate-950/50 px-3 py-2 text-xs font-semibold text-white">{photo.label}</div>
           <div className="flex items-center gap-2 rounded-full bg-slate-950/60 p-1.5">
-            <button type="button" aria-label="Previous destination photo" onClick={() => setHeroImageIndex(i => (i + slideCount - 1) % slideCount)} className="grid h-9 w-9 place-items-center rounded-full text-xl text-white hover:bg-white/20">‹</button>
+            <button type="button" aria-label="Previous destination photo" onClick={() => setHeroImageIndex(i => (i + slideCount - 1) % slideCount)} className="grid h-9 w-9 place-items-center rounded-full text-xl text-white hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950">‹</button>
             <span className="text-xs font-semibold text-white">{(heroImageIndex % slideCount) + 1} / {slideCount}</span>
-            <button type="button" aria-label="Next destination photo" onClick={() => setHeroImageIndex(i => (i + 1) % slideCount)} className="grid h-9 w-9 place-items-center rounded-full text-xl text-white hover:bg-white/20">›</button>
-            {!prefersReducedMotion && <button type="button" onClick={() => setPaused(v => !v)} aria-label={paused ? 'Resume slideshow' : 'Pause slideshow'} className="grid h-9 w-9 place-items-center rounded-full text-sm font-bold text-white hover:bg-white/20">{paused ? '▶' : 'Ⅱ'}</button>}
+            <button type="button" aria-label="Next destination photo" onClick={() => setHeroImageIndex(i => (i + 1) % slideCount)} className="grid h-9 w-9 place-items-center rounded-full text-xl text-white hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950">›</button>
+            {!prefersReducedMotion && <button type="button" onClick={() => setPaused(v => !v)} aria-label={paused ? 'Resume slideshow' : 'Pause slideshow'} className="grid h-9 w-9 place-items-center rounded-full text-sm font-bold text-white hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950">{paused ? '▶' : 'Ⅱ'}</button>}
           </div>
         </div>}
 
@@ -137,7 +137,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking, onSearchPackages }) =
             type="button"
             onClick={() => setActiveTab('package')}
             aria-pressed={activeTab === 'package'}
-            className={`inline-flex min-w-[88px] flex-1 items-center justify-center gap-1.5 rounded-full px-2 py-2 text-[11px] font-bold leading-tight transition-all sm:flex-none sm:px-3.5 sm:py-1.5 sm:text-xs ${
+            className={`inline-flex min-w-[88px] flex-1 items-center justify-center gap-1.5 rounded-full px-2 py-2 text-[11px] font-bold leading-tight transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 sm:flex-none sm:px-3.5 sm:py-1.5 sm:text-xs ${
               activeTab === 'package'
                 ? 'bg-amber-400 text-slate-950 shadow-md'
                 : 'bg-slate-900/70 text-white/90 backdrop-blur-md hover:bg-slate-800'
@@ -149,7 +149,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking, onSearchPackages }) =
             type="button"
             onClick={() => setActiveTab('hotel')}
             aria-pressed={activeTab === 'hotel'}
-            className={`inline-flex min-w-[88px] flex-1 items-center justify-center gap-1.5 rounded-full px-2 py-2 text-[11px] font-bold leading-tight transition-all sm:flex-none sm:px-3.5 sm:py-1.5 sm:text-xs ${
+            className={`inline-flex min-w-[88px] flex-1 items-center justify-center gap-1.5 rounded-full px-2 py-2 text-[11px] font-bold leading-tight transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 sm:flex-none sm:px-3.5 sm:py-1.5 sm:text-xs ${
               activeTab === 'hotel'
                 ? 'bg-amber-400 text-slate-950 shadow-md'
                 : 'bg-slate-900/70 text-white/90 backdrop-blur-md hover:bg-slate-800'
@@ -161,7 +161,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking, onSearchPackages }) =
             type="button"
             onClick={() => setActiveTab('cab')}
             aria-pressed={activeTab === 'cab'}
-            className={`inline-flex min-w-[88px] flex-1 items-center justify-center gap-1.5 rounded-full px-2 py-2 text-[11px] font-bold leading-tight transition-all sm:flex-none sm:px-3.5 sm:py-1.5 sm:text-xs ${
+            className={`inline-flex min-w-[88px] flex-1 items-center justify-center gap-1.5 rounded-full px-2 py-2 text-[11px] font-bold leading-tight transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 sm:flex-none sm:px-3.5 sm:py-1.5 sm:text-xs ${
               activeTab === 'cab'
                 ? 'bg-amber-400 text-slate-950 shadow-md'
                 : 'bg-slate-900/70 text-white/90 backdrop-blur-md hover:bg-slate-800'
@@ -226,7 +226,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking, onSearchPackages }) =
               </div>
 
               <div className="pt-1 sm:pl-2 sm:pt-0">
-                <button type="submit" className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-amber-500 px-6 py-3.5 text-sm font-extrabold text-slate-950 shadow-lg shadow-amber-900/15 transition hover:bg-amber-400 active:scale-[.98] sm:w-auto">
+                <button type="submit" className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-amber-500 px-6 py-3.5 text-sm font-extrabold text-slate-950 shadow-lg shadow-amber-900/15 transition hover:bg-amber-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 active:scale-[.98] sm:w-auto">
                   <Search className="h-4 w-4" /> Find Hotels
                 </button>
               </div>
@@ -281,7 +281,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking, onSearchPackages }) =
               </div>
 
               <div className="pt-1 sm:pl-2 sm:pt-0">
-                <button type="submit" className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-amber-500 px-6 py-3.5 text-sm font-extrabold text-slate-950 shadow-lg shadow-amber-900/15 transition hover:bg-amber-400 active:scale-[.98] sm:w-auto">
+                <button type="submit" className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-amber-500 px-6 py-3.5 text-sm font-extrabold text-slate-950 shadow-lg shadow-amber-900/15 transition hover:bg-amber-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 active:scale-[.98] sm:w-auto">
                   <Search className="h-4 w-4" /> Find Cabs
                 </button>
               </div>
@@ -339,7 +339,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking, onSearchPackages }) =
               </div>
 
               <div className="pt-1 sm:pl-2 sm:pt-0">
-                <button type="submit" className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-amber-500 px-6 py-3.5 text-sm font-extrabold text-slate-950 shadow-lg shadow-amber-900/15 transition hover:bg-amber-400 active:scale-[.98] sm:w-auto">
+                <button type="submit" className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-amber-500 px-6 py-3.5 text-sm font-extrabold text-slate-950 shadow-lg shadow-amber-900/15 transition hover:bg-amber-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 active:scale-[.98] sm:w-auto">
                   <Search className="h-4 w-4" /> Find my trip
                 </button>
               </div>
