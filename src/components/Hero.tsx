@@ -59,25 +59,28 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking, onSearchPackages }) =
   useEffect(() => {
     if (prefersReducedMotion || paused || slideCount < 2) return;
 
-    // Keep the slideshow still while the tab is in the background.
-    // This avoids unnecessary image swaps and lets visitors return to the
-    // same destination photo they were viewing.
-    if (document.visibilityState === 'hidden') return;
-
-    const rotation = window.setInterval(() => {
-      setHeroImageIndex((current) => (current + 1) % slideCount);
-    }, 7000);
-
-    const handleVisibilityChange = () => {
-      if (document.visibilityState === 'hidden') {
+    let rotation: number | undefined;
+    const stopRotation = () => {
+      if (rotation !== undefined) {
         window.clearInterval(rotation);
+        rotation = undefined;
+      }
+    };
+    const syncRotation = () => {
+      stopRotation();
+      if (document.visibilityState === 'visible') {
+        rotation = window.setInterval(() => {
+          setHeroImageIndex((current) => (current + 1) % slideCount);
+        }, 7000);
       }
     };
 
-    document.addEventListener('visibilitychange', handleVisibilityChange);
+    // Pause image changes in background tabs, then resume when visitors return.
+    syncRotation();
+    document.addEventListener('visibilitychange', syncRotation);
     return () => {
-      window.clearInterval(rotation);
-      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      stopRotation();
+      document.removeEventListener('visibilitychange', syncRotation);
     };
   }, [prefersReducedMotion, paused, slideCount]);
 
