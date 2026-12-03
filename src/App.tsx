@@ -176,6 +176,17 @@ export function App() {
         <ReviewsSection />
         <FaqSection />
         <AdventureBanner />
+        <section aria-labelledby="travel-booking-guide" className="bg-[#fbf8f4] py-10 sm:py-14">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <h2 id="travel-booking-guide" className="font-serif-title text-2xl font-bold text-[#421e29] sm:text-3xl">Plan your Himachal holiday and taxi booking</h2>
+            <div className="mt-5 grid gap-4 md:grid-cols-3">
+              <article className="rounded-xl border border-[#e9dfd5] bg-white p-5"><h3 className="text-lg font-bold text-[#421e29]">Shimla and Manali holidays</h3><p className="mt-2 text-sm leading-6 text-slate-600">Compare couple holidays, family trips and custom itineraries with hotel options, sightseeing and private transport. Tell us your arrival point, travel dates, guest count and preferred stay category so we can prepare a route and quotation.</p><a href="/shimla-manali-tour/" className="mt-3 inline-block text-sm font-semibold text-[#80572c] underline">Explore Shimla–Manali tours ↗</a></article>
+              <article className="rounded-xl border border-[#e9dfd5] bg-white p-5"><h3 className="text-lg font-bold text-[#421e29]">Private taxi bookings in Himachal</h3><p className="mt-2 text-sm leading-6 text-slate-600">Request a cab for local sightseeing, Chandigarh pickup and drop or an agreed outstation itinerary. Compare vehicle capacity and route fares before booking. The final fare depends on route, distance, vehicle, dates and applicable charges.</p><a href="/himachal-taxi-service/" className="mt-3 inline-block text-sm font-semibold text-[#80572c] underline">Compare taxi services ↗</a></article>
+              <article className="rounded-xl border border-[#e9dfd5] bg-white p-5"><h3 className="text-lg font-bold text-[#421e29]">Hotels and tailored travel plans</h3><p className="mt-2 text-sm leading-6 text-slate-600">Browse hotel options in Shimla, Manali, Amritsar and Srinagar. Confirm room availability, meal plans, transport, optional activities and exclusions in writing. For family, solo or honeymoon trips, share your budget and preferences before confirming a booking.</p><a href="/hotels/" className="mt-3 inline-block text-sm font-semibold text-[#80572c] underline">Explore hotels ↗</a></article>
+            </div>
+            <p className="mt-4 flex flex-wrap gap-4 text-sm font-semibold text-[#80572c]"><a href="/shimla-taxi-service/" className="underline">Shimla taxi</a><a href="/manali-taxi-service/" className="underline">Manali taxi</a><a href="/chandigarh-taxi-service/" className="underline">Chandigarh taxi</a></p>
+          </div>
+        </section>
         <ContactSection />
       </main>
       <Footer />
