@@ -1,6 +1,15 @@
 <!doctype html>
 <html lang="en-IN" class="scroll-smooth">
   <head>
+<script>
+/* Keep the homepage address clean before analytics and app initialization. */
+(function(){
+  if ((location.hostname === "safarsathi.in" || location.hostname === "www.safarsathi.in") && /^\/(?:index\.html|home(?:\.html)?\/?|index\.html\/?)$/i.test(location.pathname)) {
+    try { history.replaceState(history.state, "", "/" + location.search + location.hash); }
+    catch (_) { location.replace("/" + location.search + location.hash); }
+  }
+})();
+</script>
     
     
     <meta charset="UTF-8" />
