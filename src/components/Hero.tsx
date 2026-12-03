@@ -203,7 +203,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking, onSearchPackages }) =
                 <div className="mt-1 flex items-center gap-2">
                   <Building2 className="h-4 w-4 shrink-0 text-amber-600" />
                   <select id="hero-hotel-city" value={hotelCity} onChange={(e) => setHotelCity(e.target.value)} className="w-full min-w-0 appearance-none rounded-sm bg-transparent text-sm font-bold text-slate-800 outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-600">
-                    <option value="Shimla (39 Real Photos Available)">Shimla (Near Mall Road)</option>
+                    <option value="Shimla (Near Mall Road)">Shimla (Near Mall Road)</option>
                     <option value="Manali (22 Real Photos Available)">Manali (Riverside Cottages)</option>
                     <option value="Kasol (Parvati Valley)">Kasol (Alpine Retreat)</option>
                     <option value="Amritsar (Near Golden Temple)">Amritsar (Heritage Boutique)</option>
