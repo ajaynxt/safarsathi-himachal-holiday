@@ -204,12 +204,12 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking, onSearchPackages }) =
                   <Building2 className="h-4 w-4 shrink-0 text-amber-600" />
                   <select id="hero-hotel-city" value={hotelCity} onChange={(e) => setHotelCity(e.target.value)} className="w-full min-w-0 appearance-none rounded-sm bg-transparent text-sm font-bold text-slate-800 outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-600">
                     <option value="Shimla (Near Mall Road)">Shimla (Near Mall Road)</option>
-                    <option value="Manali (22 Real Photos Available)">Manali (Riverside Cottages)</option>
-                    <option value="Kasol (Parvati Valley)">Kasol (Alpine Retreat)</option>
-                    <option value="Amritsar (Near Golden Temple)">Amritsar (Heritage Boutique)</option>
-                    <option value="Srinagar (Dal Lake Houseboat & Resort)">Srinagar (Dal Lake &amp; Houseboat)</option>
+                    <option value="Manali (Riverside Cottages)">Manali (Riverside Cottages)</option>
+                    <option value="Kasol (Alpine Retreat)">Kasol (Alpine Retreat)</option>
+                    <option value="Amritsar (Heritage Boutique)">Amritsar (Heritage Boutique)</option>
+                    <option value="Srinagar (Dal Lake & Houseboat)">Srinagar (Dal Lake &amp; Houseboat)</option>
                     <option value="Dharamshala & McLeodganj">Dharamshala &amp; McLeodganj</option>
-                    <option value="Dalhousie Hill Stays">Dalhousie</option>
+                    <option value="Dalhousie">Dalhousie</option>
                   </select>
                   <ChevronDown className="h-3.5 w-3.5 shrink-0 text-slate-400" />
                 </div>
