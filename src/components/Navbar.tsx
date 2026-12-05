@@ -12,6 +12,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
+  const closeMobileMenu = () => {
+    setMobileMenuOpen(false);
+    menuButtonRef.current?.focus();
+  };
+
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
@@ -182,56 +187,56 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
           <nav className="flex flex-col space-y-3 font-semibold text-sm">
             <a 
               href="#" 
-              onClick={() => setMobileMenuOpen(false)}
+              onClick={closeMobileMenu}
               className="text-white hover:text-amber-400 py-1"
             >
               Home
             </a>
             <a 
               href="#destinations" 
-              onClick={() => setMobileMenuOpen(false)}
+              onClick={closeMobileMenu}
               className="text-white hover:text-amber-400 py-1"
             >
               Popular Destinations (Shimla, Manali, Spiti, Ladakh)
             </a>
             <a 
               href="#packages" 
-              onClick={() => setMobileMenuOpen(false)}
+              onClick={closeMobileMenu}
               className="text-white hover:text-amber-400 py-1"
             >
               Trip Plans
             </a>
             <a
               href="#honeymoon"
-              onClick={() => setMobileMenuOpen(false)}
+              onClick={closeMobileMenu}
               className="text-white hover:text-amber-400 py-1"
             >
               Honeymoon Packages
             </a>
             <a 
               href="#cabs" 
-              onClick={() => setMobileMenuOpen(false)}
+              onClick={closeMobileMenu}
               className="text-white hover:text-amber-400 py-1"
             >
               White Taxi Fleet
             </a>
             <a 
               href="#hotels" 
-              onClick={() => setMobileMenuOpen(false)}
+              onClick={closeMobileMenu}
               className="text-white hover:text-amber-400 py-1"
             >
               Verified Hotels &amp; Stays
             </a>
             <a 
               href="#why-us" 
-              onClick={() => setMobileMenuOpen(false)}
+              onClick={closeMobileMenu}
               className="text-white hover:text-amber-400 py-1"
             >
               About Us
             </a>
             <a 
               href="#contact" 
-              onClick={() => setMobileMenuOpen(false)}
+              onClick={closeMobileMenu}
               className="text-white hover:text-amber-400 py-1"
             >
               Contact &amp; 24x7 Online Desk
