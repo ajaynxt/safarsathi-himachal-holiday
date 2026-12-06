@@ -39,6 +39,18 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
     return () => document.removeEventListener('keydown', handleMenuKeyDown);
   }, [mobileMenuOpen]);
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+
+    // Keep the page behind the mobile drawer stationary while its own links remain scrollable.
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [mobileMenuOpen]);
+
   const handleEnquireClick = () => {
     setMobileMenuOpen(false);
     onOpenBooking('package', 'Custom India Tour Enquiry');
