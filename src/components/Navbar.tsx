@@ -28,10 +28,32 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
   useEffect(() => {
     if (!mobileMenuOpen) return;
 
+    const drawer = document.getElementById('mobile-navigation');
+    const getFocusableItems = () => drawer?.querySelectorAll<HTMLElement>(
+      'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    );
+    getFocusableItems()?.[0]?.focus();
+
     const handleMenuKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
+        event.preventDefault();
         setMobileMenuOpen(false);
         menuButtonRef.current?.focus();
+        return;
+      }
+
+      if (event.key !== 'Tab') return;
+      const items = getFocusableItems();
+      if (!items?.length) return;
+
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (event.shiftKey && (document.activeElement === first || !drawer?.contains(document.activeElement))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (document.activeElement === last || !drawer?.contains(document.activeElement))) {
+        event.preventDefault();
+        first.focus();
       }
     };
 
