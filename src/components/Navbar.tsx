@@ -97,7 +97,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
           </a>
 
           {/* Desktop Nav Links matching Reference 1: Home, Destinations, Routes, About Us, Contact Us */}
-          <nav className="hidden lg:flex items-center space-x-5">
+          <nav aria-label="Primary navigation" className="hidden lg:flex items-center space-x-5">
             <a 
               href="#" 
               className={`text-sm font-semibold transition-colors hover:text-amber-400 ${
@@ -218,7 +218,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
         <div id="mobile-navigation" className="lg:hidden max-h-[calc(100svh-7rem)] overflow-y-auto overscroll-contain bg-slate-950/95 backdrop-blur-xl border-b border-white/10 text-white px-5 py-5 space-y-4 animate-fade-in shadow-2xl">
-          <nav className="flex flex-col space-y-3 font-semibold text-sm">
+          <nav aria-label="Mobile navigation" className="flex flex-col space-y-3 font-semibold text-sm">
             <a 
               href="#" 
               onClick={closeMobileMenu}
