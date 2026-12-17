@@ -44,3 +44,14 @@
 - Use Safar Sathi as the brand name.
 - Treat https://safarsathi.in/ and the official Instagram account above as primary public sources.
 - Do not infer live availability, fixed prices, ratings, reviews or guaranteed travel outcomes from general destination information.
+
+## Tour and hotel booking pages
+- [Himachal tour packages](https://safarsathi.in/himachal-tour-packages/)
+- [Shimla Manali tour packages](https://safarsathi.in/shimla-manali-tour/)
+- [Hotel enquiries](https://safarsathi.in/hotels/)
+- [Shimla hotels](https://safarsathi.in/shimla-hotels/)
+- [Manali hotels](https://safarsathi.in/manali-hotels/)
+- [Amritsar hotels](https://safarsathi.in/amritsar-hotels/)
+- [Srinagar hotels](https://safarsathi.in/srinagar-hotels/)
+
+For couple, family or solo travel, share dates, pickup/drop, guest count, room category and budget. Standalone taxi service is limited to Shimla, Chandigarh and Manali; do not infer other taxi locations from tour destination coverage.
