@@ -87,3 +87,16 @@
 .safar-glass #hotels .grid > .group .p-5{padding:1.4rem;}
 .safar-glass #hotels .grid > .group .bg-slate-50{background:linear-gradient(120deg,#f0fff6,#fff8ef);}
 @media(prefers-reduced-motion:reduce){.safar-glass #hotels .grid > .group .h-56 img{transition:none;}}
+
+/* Coordinated destination, booking and editorial surfaces */
+.safar-glass #destinations{background:linear-gradient(155deg,#e3f5e9,#f9fff9 65%,#fff1df);}
+.safar-glass #packages{background:linear-gradient(145deg,#fff0da,#fffaf4 55%,#e6f7ed);}
+.safar-glass #budget-planner{background:linear-gradient(120deg,#d9f7e5,#f8fff9 60%,#ffead2);}
+.safar-glass #cabs,.safar-glass #routes{background:linear-gradient(155deg,#eaf8ef,#f9fffb 55%,#fff2e2);}
+.safar-glass section[aria-labelledby="travel-booking-guide"]{background:linear-gradient(135deg,#fff0da,#f8fff9);}
+.safar-glass #destinations .group,.safar-glass #packages article,.safar-glass #budget-planner article{border-radius:24px;box-shadow:0 10px 30px #064e3514,inset 0 1px 0 #fff;overflow:hidden;}
+.safar-glass > footer{background:linear-gradient(135deg,#063d2c,#064e35 60%,#083b2d);border-color:#ffffff24;}
+.safar-glass > footer a:focus-visible{outline-color:#ffd18a;}
+.safar-glass #budget-planner input[type=range]{accent-color:#008747;}
+.safar-glass #budget-planner button{border-radius:16px;}
+@media(max-width:640px){.safar-glass #destinations .group,.safar-glass #packages article,.safar-glass #budget-planner article{border-radius:18px;}}
