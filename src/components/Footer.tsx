@@ -33,11 +33,12 @@ export const Footer: React.FC = () => (
           <h4 className="mb-4 text-sm font-bold uppercase tracking-wider text-white">Contact Safar Sathi</h4>
           <div className="space-y-3 text-sm">
             <p className="flex items-start gap-2"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" /><span>{COMPANY_INFO.address}</span></p>
-            <p className="flex items-center gap-2"><Phone className="h-4 w-4 shrink-0 text-amber-400" /><a href={`tel:${COMPANY_INFO.phone}`} className="hover:text-white">{COMPANY_INFO.phoneDisplay}</a></p>
+            <p className="flex items-center gap-2"><Phone className="h-4 w-4 shrink-0 text-amber-400" /><a href={`tel:${COMPANY_INFO.phone}`} className="hover:text-white">Cab, taxi &amp; tour booking: {COMPANY_INFO.phoneDisplay}</a></p>
             <p className="flex items-center gap-2"><Phone className="h-4 w-4 shrink-0 text-amber-400" /><a href={`tel:${COMPANY_INFO.additionalPhone}`} className="hover:text-white">Additional support – Ajay: {COMPANY_INFO.additionalPhoneDisplay}</a></p>
-            <p className="flex items-center gap-2"><Phone className="h-4 w-4 shrink-0 text-amber-400" /><a href="tel:+917807456070" className="hover:text-white">Tour planning: +91 78074 56070</a></p>
+            <p className="flex items-center gap-2"><Phone className="h-4 w-4 shrink-0 text-amber-400" /><a href="tel:+917807456070" className="hover:text-white">Tour planning &amp; packages: +91 78074 56070</a></p>
             <p className="flex items-center gap-2"><Mail className="h-4 w-4 shrink-0 text-amber-400" /><a href={`mailto:${COMPANY_INFO.email}`} className="break-all hover:text-white">{COMPANY_INFO.email}</a></p>
             <p className="flex items-center gap-2"><InstagramIcon className="h-4 w-4 shrink-0 text-pink-400" /><a href={COMPANY_INFO.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-white">{COMPANY_INFO.instagramHandle}</a></p>
+            <p className="flex flex-wrap gap-3"><a href="https://www.google.com/maps/search/?api=1&amp;query=Safar+Sathi+Tours+%26+Travels+The+Mall+Victory+Tunnel+Shimla" target="_blank" rel="noopener noreferrer" className="font-semibold text-emerald-300">Find us on Google Maps</a><a href="https://www.google.com/search?kgmid=%2Fg%2F11z_dcw05f&amp;q=SAFAR%20SATHI%20TOURS%20%26%20TRAVELS" target="_blank" rel="noopener noreferrer" className="font-semibold text-amber-300">Google Business &amp; Reviews</a></p>
             <p className="pt-2"><a href={COMPANY_INFO.whatsappUrl('Hello Safar Sathi, I have a travel enquiry.')} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-bold text-emerald-400 hover:text-emerald-300"><MessageCircle className="h-4 w-4" /> Chat on WhatsApp</a></p>
           </div>
         </div>
