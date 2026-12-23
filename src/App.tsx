@@ -154,7 +154,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white">
+    <div className="safar-glass min-h-screen flex flex-col bg-white">
       {showIntro && <IntroLoader onComplete={handleIntroComplete} />}
       <style>{"@keyframes safarEditorialEnter{from{translate:0 15px;opacity:.78}to{translate:0 0;opacity:1}}\n@keyframes safarMountainDrift{from{scale:1}to{scale:1.035}}\n@media(prefers-reduced-motion:no-preference){.safar-editorial-enter{animation:safarEditorialEnter .68s cubic-bezier(.2,.75,.2,1) var(--safar-motion-delay,0ms) both}main>section:first-child>div:first-child>img{animation:safarMountainDrift 7s ease-out both}}\n@media(prefers-reduced-motion:reduce){.safar-editorial-enter,main>section:first-child>div:first-child>img{animation:none!important}}\n"}</style>
       <TopBanner />
