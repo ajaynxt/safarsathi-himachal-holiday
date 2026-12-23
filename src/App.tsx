@@ -31,6 +31,33 @@ const featuredOffers = [
   { title: 'Manali Solo Adventure', category: 'Solo travel', duration: '3 Nights / 4 Days', guests: '1 Adult', image: 'https://images.pexels.com/photos/32112820/pexels-photo-32112820.jpeg?auto=compress&cs=tinysrgb&w=1000', fallbackImage: '/images/destinations/manali.jpg', fallbackAlt: 'Manali mountain landscape', alt: 'Traveller with a backpack enjoying the mountains in Manali, India', source: 'https://www.pexels.com/photo/serene-mountain-view-in-manali-india-32112820/', photoLocation: 'Manali', highlights: ['Sharing-basis hotel and taxi', 'Breakfast, dinner & local sightseeing', 'Pickup: Manali Bus Stand'], price: 9500, unit: 'person' },
 ];
 
+
+function BudgetPlanner({onEnquire}: {onEnquire:(name:string)=>void}) {
+  const [budget,setBudget]=useState(35000);
+  const [party,setParty]=useState('2 Adults');
+  const matches=featuredOffers.filter(o=>o.guests===party && o.price!==null && o.price<=budget);
+  return <section id="budget-planner" className="bg-[#e4efe8] px-4 py-12 sm:py-16">
+    <div className="mx-auto max-w-6xl rounded-[28px] border border-white bg-white/80 p-5 shadow-lg backdrop-blur-md sm:p-9">
+      <p className="text-xs font-bold uppercase tracking-widest text-[#146348]">Your trip, your budget</p>
+      <h2 className="mt-2 text-3xl font-bold text-[#123d35]">Find a holiday within your budget</h2>
+      <div className="mt-6 grid gap-5 md:grid-cols-2">
+        <div className="space-y-4">
+          <label className="block font-semibold" htmlFor="budget-party">Travellers</label>
+          <select id="budget-party" className="w-full rounded-xl border border-slate-300 bg-white p-3" value={party} onChange={e=>setParty(e.target.value)}><option>2 Adults</option><option>1 Adult</option></select>
+          <label className="block font-semibold" htmlFor="trip-budget">Total budget: ₹{budget.toLocaleString('en-IN')}</label>
+          <input id="trip-budget" type="range" min={5000} max={100000} step={500} value={budget} onChange={e=>setBudget(Number(e.target.value))} className="w-full accent-[#146348]" />
+          <p className="text-sm text-slate-600">Compare listed package prices. Final rates, dates, availability and extras require confirmation.</p>
+        </div>
+        <div aria-live="polite" className="space-y-3">
+          {matches.length===0 && <p className="text-slate-700">No listed offer matches this budget. Request a custom quotation.</p>}
+          {matches.map(o=><div key={o.title} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white bg-[#f5f8f6] p-4"><div><h3 className="font-bold text-[#123d35]">{o.title}</h3><p className="text-sm text-slate-600">{o.duration}</p><p className="font-bold text-[#146348]">₹{o.price?.toLocaleString('en-IN')} / {o.unit}</p></div><button type="button" onClick={()=>onEnquire(o.title+' | Budget ₹'+budget+' | '+party)} className="rounded-full bg-[#f47b20] px-4 py-2 text-sm font-bold text-slate-950">Enquire</button></div>)}
+          <button type="button" onClick={()=>onEnquire('Custom holiday | Budget ₹'+budget+' | '+party)} className="w-full rounded-full bg-[#146348] px-5 py-3 font-bold text-white">Request custom trip</button>
+        </div>
+      </div>
+    </div>
+  </section>;
+}
+
 function FeaturedOffers() {
   const [filter, setFilter] = useState('All');
   const [roomDecoration, setRoomDecoration] = useState(false);
@@ -154,7 +181,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white">
+    <div className="safar-glass min-h-screen flex flex-col bg-white">
       {showIntro && <IntroLoader onComplete={handleIntroComplete} />}
       <style>{"@keyframes safarEditorialEnter{from{translate:0 15px;opacity:.78}to{translate:0 0;opacity:1}}\n@keyframes safarMountainDrift{from{scale:1}to{scale:1.035}}\n@media(prefers-reduced-motion:no-preference){.safar-editorial-enter{animation:safarEditorialEnter .68s cubic-bezier(.2,.75,.2,1) var(--safar-motion-delay,0ms) both}main>section:first-child>div:first-child>img{animation:safarMountainDrift 7s ease-out both}}\n@media(prefers-reduced-motion:reduce){.safar-editorial-enter,main>section:first-child>div:first-child>img{animation:none!important}}\n"}</style>
       <TopBanner />
@@ -165,6 +192,7 @@ export function App() {
           onSearchPackages={(dest) => handleOpenBooking('package', dest)}
         />
         <TrustBar />
+        <BudgetPlanner onEnquire={(name) => handleOpenBooking('package', name)} />
         <FeaturedOffers />
         <PopularDestinations onSelectDestination={handleDestinationSelect} />
         <HoneymoonPackages onEnquire={(itemName) => handleOpenBooking('package', itemName)} />
