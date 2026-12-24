@@ -18,6 +18,7 @@ export function startReveals() {
   const todo = REVEALS.flatMap(([s, k]) => $$(s).filter(below).map(el => [el, k] as const)), heads = $$('.sec h2,.cta h2,.mag h2').filter(below);
   todo.forEach(([el, k]) => { el.dataset.rv = k; el.classList.add('rv', `rv-${k}`); wait.push(el); });
   heads.forEach(h => {
+    $$('.nw', h).forEach(n => n.replaceWith(n.textContent!)); h.normalize();
     let i = 0; const walk = document.createTreeWalker(h, NodeFilter.SHOW_TEXT), nodes: Text[] = []; while (walk.nextNode()) nodes.push(walk.currentNode as Text);
     nodes.forEach(t => t.replaceWith(...t.data.split(/(\s+)/).filter(Boolean).map(w => { if (!w.trim()) return document.createTextNode(w); const o = document.createElement('span'), s = document.createElement('span'); o.className = 'w'; s.textContent = w; s.style.setProperty('--w', String(Math.min(i++, 12))); o.append(s); return o; })));
     h.classList.add('words'); wait.push(h);
@@ -28,7 +29,7 @@ export function startReveals() {
 // One scroll reader for the progress line, photo depth and the moving line of names.
 export function startScroll() {
   const bar = document.createElement('i'); bar.className = 'progress'; bar.setAttribute('aria-hidden', 'true'); document.body.append(bar);
-  const seen = new Set<HTMLElement>(), deep = $$('.hero-bg,.cta>img,.photo-band img,.contact-sec>img,.drift,.days-road');
+  const seen = new Set<HTMLElement>(), deep = $$('.hero-bg,.cta>img,.photo-band img,.contact-sec>img,.drift,.days-road,.snow-scene');
   const io = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? seen.add(e.target as HTMLElement) : seen.delete(e.target as HTMLElement)); tick(); }, { rootMargin: '10%' });
   deep.forEach(d => io.observe(d)); let on = false;
   const run = () => {
@@ -37,7 +38,8 @@ export function startScroll() {
     bar.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
     boxes.forEach(([el, b]) => {
       const mid = (b.top + b.height / 2 - vh / 2) / (vh / 2 + b.height / 2);
-      if (el.classList.contains('hero-bg')) el.style.translate = `0 ${Math.max(0, -b.top) * .16}px`;
+      if (el.classList.contains('snow-scene')) el.style.setProperty('--d', mid.toFixed(3));
+      else if (el.classList.contains('hero-bg')) el.style.translate = `0 ${Math.max(0, -b.top) * .16}px`;
       else if (el.classList.contains('drift')) el.style.setProperty('--x', `${(mid * 14).toFixed(2)}%`);
       else if (el.classList.contains('days-road')) el.style.setProperty('--p', String(Math.max(0, Math.min(1, (vh * .62 - b.top) / b.height)).toFixed(3)));
       else el.style.translate = `0 ${(mid * -5).toFixed(2)}%`;

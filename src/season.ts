@@ -5,7 +5,7 @@ const small = matchMedia('(max-width:760px),(pointer:coarse)').matches;
 const set = small ? SEASON.mobile : SEASON.desktop;
 const DPR = Math.min(devicePixelRatio || 1, set.sharpness);
 type P = { x: number; y: number; z: number; v: number; s: number; r: number; w: number; px: number; c: number };
-type Scene = { host: HTMLElement; cv: HTMLCanvasElement; g: CanvasRenderingContext2D; w: number; h: number; ps: P[]; level: number; wind: number; live: boolean };
+type Scene = { host: HTMLElement; cv: HTMLCanvasElement; g: CanvasRenderingContext2D; w: number; h: number; ps: P[]; level: number; wind: number; live: boolean; kind: Particle; art: HTMLCanvasElement[][] };
 const rnd = (a: number, b: number) => a + Math.random() * (b - a);
 const sprite = (w: number, h: number, draw: (g: CanvasRenderingContext2D) => void) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d')!); return c; };
 
@@ -32,13 +32,13 @@ export function startSeason(now: Now) {
   const scenes: Scene[] = []; let on = !saved(), raf = 0, last = 0, cut = 1, slow = 0, seen = 0, sy = scrollY;
   const mouse = { x: -1, y: -1 };
 
-  const fill = (s: Scene) => {
+  const fill = (s: Scene) => { const { kind } = s;
     s.w = s.host.clientWidth; s.h = s.host.clientHeight; s.cv.width = s.w * DPR; s.cv.height = s.h * DPR;
     const n = Math.round(Math.min(set.max, s.w * s.h / (small ? 7500 : 7200)) * s.level * SEASON.intensity * cut * (kind === 'snow' || kind === 'rain' ? 1 : kind === 'mote' ? .45 : .2));
     // z is depth: most particles are far away, a few pass close to the lens.
     s.ps = Array.from({ length: n }, (_, i) => { const z = i % 14 === 0 ? 2 : i % 3 === 0 ? 1 : 0; return { x: rnd(0, s.w), y: rnd(-20, s.h), z, v: [rnd(16, 30), rnd(34, 58), rnd(75, 110)][z], s: [rnd(2, 3.6), rnd(4, 6.5), rnd(13, 24)][z], r: rnd(0, 6.28), w: rnd(.4, 1.3), px: 0, c: Math.random() * 9 | 0 }; });
   };
-  const draw = (s: Scene, t: number, dt: number, dy: number, box: DOMRect) => {
+  const draw = (s: Scene, t: number, dt: number, dy: number, box: DOMRect) => { const { kind, art } = s;
     const { g } = s; g.setTransform(DPR, 0, 0, DPR, 0, 0); g.clearRect(0, 0, s.w, s.h);
     const gust = (Math.sin(t / 5200) * .6 + Math.sin(t / 1900) * .25 + .55) * s.wind * SEASON.windSpeed;
     const mx = mouse.x - box.left, my = mouse.y - box.top;
@@ -75,11 +75,11 @@ export function startSeason(now: Now) {
   // Visitors who ask for less motion get the colours, never the movement.
   if (reduced || weak || !set.enabled) return;
   document.querySelectorAll<HTMLElement>('[data-place]').forEach(host => {
-    const rule = SEASON.places[host.dataset.place!]; const level = (rule?.level[now.season] ?? 0) * Number(host.dataset.fx || 1); if (!level) return;
+    const rule = SEASON.places[host.dataset.place!]; const own = host.dataset.kind as Particle | undefined; const level = (own ? 1 : rule?.level[now.season] ?? 0) * Number(host.dataset.fx || 1); if (!level) return;
     const cv = document.createElement('canvas'), g = cv.getContext('2d'); if (!g) return;
     const fx = document.createElement('div'); fx.className = 'fx'; fx.setAttribute('aria-hidden', 'true'); fx.append(cv);
-    if (now.season === 'winter' || now.season === 'monsoon') fx.append(Object.assign(document.createElement('i'), { className: 'mist' }));
-    host.append(fx); const s: Scene = { host, cv, g, w: 0, h: 0, ps: [], level, wind: def.wind * (rule.wind ?? 1), live: false }; fill(s); scenes.push(s); io.observe(host);
+    if (!own && (now.season === 'winter' || now.season === 'monsoon')) fx.append(Object.assign(document.createElement('i'), { className: 'mist' }));
+    host.append(fx); const s: Scene = { host, cv, g, w: 0, h: 0, ps: [], level, wind: def.wind * (rule.wind ?? 1), live: false, kind: own ?? kind, art: own ? sprites(own, '') : art }; fill(s); scenes.push(s); io.observe(host);
   });
   if (!scenes.length) return;
   label();
