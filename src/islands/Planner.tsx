@@ -155,7 +155,7 @@ export function Planner() {
     </div>
 
     <aside className="ticket" aria-label="Your trip summary">
-      <h3>Your trip</h3>
+      <h2>Your trip</h2>
       {p.packageName && <p className="ticket-pkg">Based on {p.packageName} <button type="button" onClick={() => set({ packageName: '' })}>Clear</button></p>}
       {p.stops.length ? <ol className="ticket-route">{p.stops.map(s => <li key={s.place}>{s.place}<span>{s.nights ? `${s.nights}N` : 'visit'}</span></li>)}</ol> : <p className="ticket-empty">Add a destination to see your route here.</p>}
       <dl>

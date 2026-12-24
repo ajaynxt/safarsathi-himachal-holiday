@@ -41,7 +41,7 @@ export const BLOG_META: Record<string, Meta> = {
 };
 Object.assign(META, BLOG_META);
 
-const Card = ({ p, big }: { p: Post; big?: boolean }) => { const H = big ? 'h2' : 'h3'; return <article className={big ? 'post post-big' : 'post'} data-group="posts" data-tags={p.category} data-text={`${p.title} ${p.description} ${p.keyword} ${p.secondary.join(' ')}`.toLowerCase()}>
+const Card = ({ p, big, top }: { p: Post; big?: boolean; /** The card sits right under the page heading. */ top?: boolean }) => { const H = big || top ? 'h2' : 'h3'; return <article className={big ? 'post post-big' : 'post'} data-group="posts" data-tags={p.category} data-text={`${p.title} ${p.description} ${p.keyword} ${p.secondary.join(' ')}`.toLowerCase()}>
   <a href={p.url} aria-hidden="true" tabIndex={-1} className="post-pic"><Img src={p.image} alt="" eager={big} sizes={big ? '(max-width:900px) 100vw, 56vw' : '(max-width:700px) 80vw, 400px'} /></a>
   <div><p className="post-kind">{p.category}, {p.minutes} min read</p><H><a href={p.url}>{p.title}</a></H><p>{p.description}</p></div></article>; };
 
@@ -54,7 +54,7 @@ export function BlogHome() {
     <section className="sec mint"><div className="wrap"><div className="head"><h2>Browse by topic</h2></div><ul className="combo-list">{TOPICS.map(c => <li key={c}><a href={topicUrl(c)}><b>{c}</b><span>{POSTS.filter(p => p.category === c).length} guides</span></a></li>)}</ul></div></section>
     <section className="sec pine"><div className="wrap split-text"><div><h2>Ready to turn it into a trip?</h2><p>Send your dates and budget. We reply with a day-wise plan and a written quotation.</p></div><div className="actions"><WA msg="Hello Safar Sathi, I read your blog and want to plan a Himachal trip." className="btn btn-main">Ask on WhatsApp</WA><a className="btn btn-glass" href="/plan-my-trip/">Use the trip planner</a></div></div></section></>;
 }
-export const Topic = ({ c }: { c: string }) => <><section className="hero-blog hero-topic"><div className="wrap"><Crumbs items={[['Blog', '/blog/'], [c]]} /><h1>{c}: Himachal Guides</h1><p className="lead">{TOPIC_TEXT[c]}</p></div></section><section className="sec ivory"><div className="wrap"><div className="posts">{POSTS.filter(p => p.category === c).map(p => <Card key={p.slug} p={p} />)}</div><div className="actions"><a className="btn btn-line" href="/blog/">See all guides</a></div></div></section></>;
+export const Topic = ({ c }: { c: string }) => <><section className="hero-blog hero-topic"><div className="wrap"><Crumbs items={[['Blog', '/blog/'], [c]]} /><h1>{c}: Himachal Guides</h1><p className="lead">{TOPIC_TEXT[c]}</p></div></section><section className="sec ivory"><div className="wrap"><div className="posts">{POSTS.filter(p => p.category === c).map(p => <Card top key={p.slug} p={p} />)}</div><div className="actions"><a className="btn btn-line" href="/blog/">See all guides</a></div></div></section></>;
 
 export function Article({ p }: { p: Post }) {
   const link = 'https://safarsathi.in' + p.url, e = encodeURIComponent; const names = (u: string) => META[u]?.crumb ?? META[u]?.name ?? u;

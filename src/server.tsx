@@ -1,6 +1,6 @@
 import { renderToString } from 'react-dom/server';
 import { BUSINESS, OFFERS, TAXI } from './data/site';
-import { META, PRICE_DATE, UPDATED } from './data/seo';
+import { META, PRICE_DATE } from './data/seo';
 import { resolveSeason, SEASON } from './data/season';
 import { BLOG_PAGES, POSTS } from './blog';
 import { HOW_TO, PAGES as SITE_PAGES } from './pages';
@@ -44,17 +44,16 @@ function extra(route: string, url: string): object[] {
   if (route === '/plan-my-trip/') return [{ '@type': 'HowTo', name: 'How to plan a Himachal trip in 5 steps', step: HOW_TO.map(([name, text], i) => ({ '@type': 'HowToStep', position: i + 1, name, text })) }];
   return [];
 }
-function tags(route: string, faqs: string[][]): string {
+function tags(route: string, faqs: string[][], date?: string): string {
   const m = META[route], url = SITE + (route === '/404.html' ? '/' : route), title = esc(m.t), desc = esc(m.d), img = `${SITE}${m.img}`;
   if (m.noindex) return `<title>${title}</title><meta name="description" content="${desc}"><meta name="robots" content="noindex,follow">${route === '/404.html' ? '' : `<link rel="canonical" href="${url}">`}`;
   const crumbs = [['Home', `${SITE}/`], ...(m.parent ? [[m.parent[0], SITE + m.parent[1]]] : []), ...(m.crumb ? [[m.crumb, url]] : [])];
   const kind = route === '/contact/' ? 'ContactPage' : route === '/about/' ? 'AboutPage' : 'WebPage';
-  const graph = [ORG, { '@type': kind, '@id': `${url}#webpage`, url, name: m.t, description: m.d, inLanguage: 'en-IN', dateModified: m.u ?? UPDATED, about: agency, primaryImageOfPage: img, ...(crumbs.length > 1 ? { breadcrumb: { '@id': `${url}#breadcrumb` } } : {}) },
+  const graph = [ORG, { '@type': kind, '@id': `${url}#webpage`, url, name: m.t, description: m.d, inLanguage: 'en-IN', ...(date ? { dateModified: date } : {}), about: agency, primaryImageOfPage: img, ...(crumbs.length > 1 ? { breadcrumb: { '@id': `${url}#breadcrumb` } } : {}) },
     ...(crumbs.length > 1 ? [{ '@type': 'BreadcrumbList', '@id': `${url}#breadcrumb`, itemListElement: crumbs.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) }] : []),
     ...(faqs.length ? [{ '@type': 'FAQPage', '@id': `${url}#faq`, mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] : []), ...extra(route, url)];
   return `<title>${title}</title><meta name="description" content="${desc}"><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1"><link rel="canonical" href="${url}"><meta property="og:type" content="${m.u && route !== '/blog/' && route.startsWith('/blog/') ? 'article' : 'website'}"><meta property="og:locale" content="en_IN"><meta property="og:site_name" content="Safar Sathi"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:url" content="${url}"><meta property="og:image" content="${img}"><meta property="og:image:alt" content="${esc(m.name)} by Safar Sathi, Shimla"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${title}"><meta name="twitter:description" content="${desc}"><meta name="twitter:image" content="${img}"><script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>`;
 }
-export const sitemap = () => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${ROUTES.filter(r => !META[r].noindex).map(r => ` <url><loc>${SITE}${r}</loc><lastmod>${META[r].u ?? UPDATED}</lastmod></url>`).join('\n')}\n</urlset>\n`;
 export function llms(): string {
   const row = (r: string) => `- [${META[r].t}](${SITE}${r}): ${META[r].d}`, pick = (f: (r: string) => boolean) => ROUTES.filter(r => !META[r].noindex && f(r)).map(row).join('\n');
   return `# Safar Sathi, Shimla
@@ -108,14 +107,14 @@ ${pick(r => r === '/' || /about|contact|plan-my-trip|terms|policy|privacy/.test(
 `;
 }
 
-export function render(route: string, { head, images }: { head: string; images: Record<string, { src: string; width: number }[]> }): string | null {
+export function render(route: string, { head, images, date }: { head: string; images: Record<string, { src: string; width: number }[]>; date?: string }): string | null {
   const page = PAGES[route]; if (!page) return null;
   setImages(images); shown.faqs = [];
   const set = page.hero ? srcset(page.hero) : '';
   const Body = page.body;
   const html = splitH1(renderToString(<><Nav /><main id="main"><Body /></main><Footer about={META[route].name} />{route !== '/404.html' && <><ActionBar plan={page.bar} about={META[route].name} />{!page.bar && <Sheet about={META[route].name} />}</>}</>).replaceAll(" srcSet=\"", " srcset=\"").replace(/<h2[^>]*>[^<]*<\/h2>/g, h => h.replace(/\b(\d+|one|day)-(night|day|way|by)\b/g, '<span class="nw">$&</span>')));
   return `<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">${route === '/' ? HOME_FIX : ''}
-${tags(route, shown.faqs)}
+${tags(route, shown.faqs, date)}
 <meta name="theme-color" content="#064E35">${BOOT}${PREFETCH}<link rel="icon" type="image/svg+xml" href="/images/logo.svg">${page.hero ? `<link rel="preload" as="image" href="${page.hero}"${set ? ` imagesrcset="${set}" imagesizes="${phoneSizes(page.heroSizes ?? '100vw')}"` : ''} fetchpriority="high">` : ''}${route === '/' || route === '/destinations/' ? '<link rel="preconnect" href="https://commons.wikimedia.org"><link rel="preconnect" href="https://upload.wikimedia.org">' : ''}${head}<link rel="stylesheet" href="/measurement.css"><script src="/measurement.js" defer></script></head><body class="${page.theme ?? ''}">${html}</body></html>`;
 }
 export { META } from './data/seo';

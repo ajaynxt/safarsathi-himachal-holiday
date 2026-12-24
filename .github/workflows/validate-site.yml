@@ -17,4 +17,4 @@ jobs:
       - run: node scripts/optimize-images.mjs
       - run: npm run build
       - run: node scripts/optimize-built-html.mjs
-      - run: node scripts/check-travel-pages.mjs
+      - run: npm run check

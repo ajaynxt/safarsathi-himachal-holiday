@@ -84,7 +84,7 @@ def generate_keyword_opportunities():
             "expected_impact": "Captures ₹25,000–₹45,000 per person bookings; fills Safar Sathi's biggest catalog gap."
         },
         {
-            "route": "/shimla-manali-honeymoon-package/",
+            "route": "/honeymoon-packages/",
             "title": "Shimla Manali Honeymoon Package | Romantic Mountain Stays | Safar Sathi",
             "description": "Plan a romantic Shimla Manali honeymoon with private cab transfers, scenic mountain views, candlelight dinner and custom itineraries. Get a clear quote.",
             "intent": "High-margin couple travel booking",

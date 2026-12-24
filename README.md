@@ -7,7 +7,8 @@ Source for https://safarsathi.in. Every page is written in React and TypeScript,
 - `npm ci` then `npm run dev`: work locally
 - `npm run build`: check types, build and write every page to `dist`
 - `npm run test:plan`: test the trip planner with every combination of services (needs Node 22)
-- `node scripts/check-travel-pages.mjs`: check links, headings, metadata, sitemap and photos after a build
+- `npm run check`: check the sitemap, links, headings, metadata and photos after a build
+- `npm run dates`: after a build, give today's date to pages whose text really changed
 
 For responsive photos, run `npm install --no-save sharp && node scripts/optimize-images.mjs` before the build. The deployment does this by itself.
 
@@ -45,6 +46,12 @@ GitHub Pages must have its source set to "GitHub Actions" (Settings > Pages). Un
 ### Add a travel guide
 
 Copy any file in `content/blog`, rename it (the file name becomes the address) and change the lines at the top. The blog list, topics, search, sitemap, structured data and related guides update by themselves. A guide dated in the future stays hidden until a build on or after that date. Keep a `## Sources` list and only write what someone has checked.
+
+### Sitemap
+
+Nobody edits the sitemap. Every build reads the finished pages and lists each one that search engines may index and whose canonical address is its own, so a new page is listed by itself. The check before publishing stops a deployment when a page is missing, listed twice, closed to search engines, on a wrong domain, almost a copy of another page, or has a broken link.
+
+Dates come from the text, not from the deployment. After changing the text of a page run `npm run build && npm run dates` and commit `src/data/page-dates.json`. If that is forgotten the page simply has no date, never a false one. Guides use the `updated` line in their own file.
 
 ### Prove what is live
 
