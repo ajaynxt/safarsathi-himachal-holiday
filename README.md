@@ -1,72 +1,32 @@
-# Safar Sathi — Official Travel Website
+# Safar Sathi website
 
-> **"Your Journey, Our Responsibility"**  
-> Premier Himalayan tour packages, sanitized private taxi fleets, Volvo bus services, and verified luxury mountain stays.
+Source for https://safarsathi.in. Every page is written in React and TypeScript, then saved as complete static HTML during the build. React runs in the browser only for the trip planner and the taxi fare finder.
 
----
+## Commands
 
-## 🌟 Overview
-**Safar Sathi** is a modern, high-converting tour and travels platform built with **React 18, TypeScript, Tailwind CSS, and Vite**. Operating as a **100% Online Pan-India Travel Booking Platform**, it is designed to provide transparent itineraries, instant WhatsApp booking quotes, verified drivers, and handpicked stays across the Himalayas and throughout India.
+- `npm ci` then `npm run dev`: work locally
+- `npm run build`: check types, build and write every page to `dist`
+- `npm run test:plan`: test the trip planner with every combination of services (needs Node 22)
+- `node scripts/check-travel-pages.mjs`: check links, headings, metadata, sitemap and photos after a build
 
----
+For responsive photos, run `npm install --no-save sharp && node scripts/optimize-images.mjs` before the build. The deployment does this by itself.
 
-## 🚀 Key Features
+## Where to change things
 
-- **Multi-Tab Smart Search & Booking Engine:**
-  - 🏔️ **Tour Packages:** Filter by Destination, Season, and Group Size.
-  - 🚖 **Taxi & Cabs:** Delhi, Chandigarh, Kalka, Shimla, Manali & Dharamshala outstation and local rentals (Dzire, Etios, Ertiga, Innova Crysta, Tempo Traveller).
-  - 🏨 **Hotel Stays:** Verified properties in Shimla, Manali, Kasol, Amritsar, and Srinagar with real photo galleries.
-  - 🚌 **Volvo Bus Services:** Daily luxury AC semi-sleeper overnight connections.
+| Change | File |
+|---|---|
+| Phone numbers, address, package prices, taxi rates, vehicles, hotel photos | `src/data/site.ts` |
+| Destinations and routes in the trip planner | `src/data/places.ts` |
+| Day-wise route ideas, homepage questions | `src/data/plans.ts`, `src/data/faqs.ts` |
+| Tour page text and Kashmir packages | `src/content/tours.json` |
+| Titles, descriptions and structured data | `src/content/heads.json`, `src/server.tsx` |
+| Page layouts | `src/pages.tsx`, shared parts in `src/ui.tsx` |
+| Colours, type, spacing, glass | `src/styles.css` (tokens at the top) |
 
-- **Detail-Centric Itineraries:**
-  - Day-by-Day sequential breakdown (stay, meals, road route).
-  - Transparent **Inclusions vs Exclusions** (No hidden green taxes or driver night allowances).
+Prices also appear in the text of a few FAQ answers in `src/pages.tsx`. Search for the old amount after a price change.
 
-- **Real Hotel Photo Gallery (Lightbox):**
-  - Over 90+ real property photos from partner hotels in Shimla, Manali, Amritsar, and Srinagar.
+## Deployment
 
-- **Direct Lead & WhatsApp Integration:**
-  - Every booking and inquiry routes directly to WhatsApp (`+91 83519 87587`) with pre-filled travel details.
-  - Sticky mobile action bar for one-tap calling and messaging.
+A push to `main` publishes to GitHub Pages through `.github/workflows/deploy.yml`. The version before the December 2026 redesign is kept in the branch `backup/before-luxury-redesign`.
 
----
-
-## 🛠️ Tech Stack
-- **Frontend:** React 18, TypeScript
-- **Styling:** Tailwind CSS, PostCSS, Lucide React Icons
-- **Bundler & Dev Server:** Vite 6
-- **Typography:** Plus Jakarta Sans
-
----
-
-## 💻 Local Development Setup
-
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/ajaynxt/safarsathi-himachal-holiday.git
-   cd safarsathi-himachal-holiday
-   ```
-
-2. **Install dependencies:**
-   ```bash
-   npm install
-   ```
-
-3. **Start the development server:**
-   ```bash
-   npm run dev
-   ```
-   Open `http://localhost:5173/` in your browser.
-
-4. **Build for production:**
-   ```bash
-   npm run build
-   ```
-
----
-
-## 📍 Contact & Support
-- **Brand:** Safar Sathi
-- **Phone:** +91 83519 87587
-- **Email:** safarsathi.india@gmail.com
-- **Operations:** 100% Online Travel Booking & 24x7 Support Desk (Pan-India)
+`ajaynxt-social-analytics/` is a separate product and is not part of this website.

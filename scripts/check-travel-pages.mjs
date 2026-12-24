@@ -11,3 +11,9 @@ const variantsFile='dist/images/optimized/manifest.json';if(existsSync(variantsF
 
 for(const [,url] of sitemap.matchAll(/<loc>(.*?)<\/loc>/g)){const html=readFileSync('dist'+new URL(url).pathname+'index.html','utf8');assert(html.includes('src="/measurement.js"')||html.includes('src="./measurement.js"'),'Missing measurement script '+url);assert(!html.includes('trackSafarConversion'),'Legacy conversion handler '+url);assert(!html.includes('gtm.js?id=GTM-WFW2KCVS'),'Unreviewed GTM '+url);}
 assert(existsSync('dist/measurement.js'));assert(existsSync('dist/privacy/index.html'));console.log('Privacy notice and shared lead measurement validated');
+
+// Every internal link on every page must open a page, and page-section links must have a target.
+{const {readdirSync}=await import('node:fs');const pages=['/',...readdirSync('dist',{withFileTypes:true}).filter(d=>d.isDirectory()&&existsSync('dist/'+d.name+'/index.html')).map(d=>'/'+d.name+'/')];const read=p=>readFileSync('dist'+p+'index.html','utf8');
+for(const p of pages){const html=read(p);assert.equal((html.match(/<h1[ >]/g)||[]).length,1,'One H1 expected '+p);assert(/<title>[^<]{10,}/.test(html)&&/name="description"/.test(html),'Metadata missing '+p);
+for(const [,href] of html.matchAll(/href="([\/#][^"]*)"/g)){const [path,hash]=href.split('#');const target=(path||p).split('?')[0];const file='dist'+(target.endsWith('/')?target+'index.html':target);assert(existsSync(file),'Broken link '+href+' on '+p);if(hash&&target.endsWith('/'))assert(read(target).includes('id="'+hash+'"'),'Missing section '+href+' on '+p);}}
+console.log('Links, headings and metadata validated on '+pages.length+' pages');}

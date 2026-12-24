@@ -1,0 +1,62 @@
+[
+ {
+  "id": "shimla-manali",
+  "name": "Shimla and Manali",
+  "p": "A classic Himachal road journey with hill-town sightseeing, Himalayan viewpoints and the Kullu Valley. Route choice and daily pace depend on pickup city, travel dates and road conditions.",
+  "ideas": "Explore Shimla’s Ridge and Mall Road; discuss onward travel through Kullu to Manali; consider optional nearby sightseeing only after checking weather and local access."
+ },
+ {
+  "id": "spiti-valley",
+  "name": "Spiti Valley",
+  "p": "A high-altitude Himalayan region known for dramatic landscapes, monasteries and remote villages. Plan around acclimatisation, road access, weather and enough travel days.",
+  "ideas": "Discuss the Shimla–Kinnaur or Manali-side approach; allow gradual altitude gain; consider Kaza, Key Monastery and nearby villages subject to current access."
+ },
+ {
+  "id": "ladakh",
+  "name": "Leh and Ladakh",
+  "p": "A high-altitude destination with long drives, mountain passes and changing weather. Build a realistic plan around acclimatisation and current road conditions.",
+  "ideas": "Keep initial days light; discuss Nubra Valley and Pangong Lake routing; check permits, road access and local requirements before departure."
+ },
+ {
+  "id": "rajasthan",
+  "name": "Rajasthan",
+  "p": "Historic cities, forts, palaces, markets and desert landscapes. Group nearby destinations rather than trying to cover the entire state in a short trip.",
+  "ideas": "Explore Jaipur heritage sights; add Jodhpur, Udaipur or Jaisalmer only when the trip length allows; check monument timings."
+ },
+ {
+  "id": "kashmir",
+  "name": "Jammu and Kashmir",
+  "p": "Lakeside experiences, gardens and mountain destinations. Travel times and access vary by season, weather and local conditions.",
+  "ideas": "Explore Srinagar and Dal Lake; discuss Gulmarg, Pahalgam and Sonamarg according to season; check local vehicle and sightseeing rules."
+ },
+ {
+  "id": "kerala",
+  "name": "Kerala",
+  "p": "Hill stations, backwaters, beaches and cultural experiences. The best route depends on arrival city, trip duration and preferred pace.",
+  "ideas": "Consider Munnar and Alleppey; discuss boat or stay type separately; check monsoon conditions and activity schedules."
+ },
+ {
+  "id": "uttarakhand",
+  "name": "Uttarakhand",
+  "p": "Hill towns, Himalayan viewpoints, forests and pilgrimage destinations. Mountain drives can take longer than expected, so route planning matters.",
+  "ideas": "Discuss Mussoorie, Rishikesh, Nainital or Auli based on trip length; check seasonal access and allow realistic road-time buffers."
+ },
+ {
+  "id": "goa",
+  "name": "Goa",
+  "p": "North and South Goa offer different coastal experiences, from lively beach areas to quieter stretches and heritage sites.",
+  "ideas": "Choose a base around preferred beaches; discuss heritage areas and transfers; check seasonal weather and activity availability."
+ },
+ {
+  "id": "north-east-india",
+  "name": "North East India",
+  "p": "A diverse region spanning several states, with long intercity journeys and some state-specific entry requirements. Plan one region at a time.",
+  "ideas": "Discuss Assam and Kaziranga subject to season; consider Meghalaya destinations such as Shillong and Cherrapunji; check permits and current conditions."
+ },
+ {
+  "id": "delhi-ncr",
+  "name": "Delhi and NCR",
+  "p": "A common starting point for journeys towards Shimla, Manali and other North Indian destinations. Pickup details and departure timing help make a realistic plan.",
+  "ideas": "Share exact airport, railway station or pickup area; discuss direct transfers and multi-city routes; allow buffers for city traffic."
+ }
+]
