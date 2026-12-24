@@ -1,0 +1,6 @@
+# This file is invalid on purpose. Do not fix it.
+# GitHub Pages is still set to publish the raw repository as well as the built
+# site. The raw copy has no web pages, so when it finishes last the website
+# shows a 404. This stops that second copy from being published.
+# Once Settings > Pages > Source is "GitHub Actions", delete this file.
+stop-raw-repository-publish: [

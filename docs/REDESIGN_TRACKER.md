@@ -30,12 +30,20 @@ Inventory taken on 24 December 2026 from `main`, every other branch, the live si
 | Honeymoon (new) | `/honeymoon-packages/` | `Honeymoon` | Yes | Yes |
 | Contact (new) | `/contact/` | `Contact` | Yes | Yes |
 
+## Live check, 24 December 2026
+
+Published through pull requests 5 and 6. Opened on https://safarsathi.in after publishing: homepage, Spiti Valley, privacy and the 404 page. The other pages come from the same published build, which passed the link and page checks, but were not opened one by one on the live site.
+
 ## Open items
+
+- GitHub Pages source needs to be switched to "GitHub Actions" by the owner, then `_config.yml` deleted.
+- The Google listing shows a different address (New Bus Stand, Tutikandi, 171004) from the website (The Mall & Victory Tunnel, 171001).
 
 - Live Google reviews need a Google API key. The site links to the Google listing instead.
 - An interactive route map needs a map tile and routing provider. Route pages show an altitude drawing.
 - Automatic price estimates need confirmed rates for stays, vehicles, meals and activities.
 - Terms, cancellation and refund pages need the owner's rules.
 - Reels need genuine videos.
-- Hotel photos need confirmed property names and permission. Several show another hotel's name or watermark.
+- Hotel photos stay as they are (owner's own). A few show a hotel name or watermark.
+- The owner will supply new location and vehicle photos.
 - Rajasthan, Goa, North East, Delhi and Uttarakhand photos still load from Wikimedia and Unsplash.
