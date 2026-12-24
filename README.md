@@ -32,3 +32,16 @@ A push to `main` publishes to GitHub Pages through `.github/workflows/deploy.yml
 GitHub Pages must have its source set to "GitHub Actions" (Settings > Pages). Until then `_config.yml` stops a second, broken copy from being published, so a failed "pages build and deployment" run is expected.
 
 `ajaynxt-social-analytics/` is a separate product and is not part of this website.
+
+## Where to change things
+
+- Season, snowfall and festival dates: `src/data/season.ts` (add new Holi and Diwali dates each year)
+- Titles, descriptions, keywords and the "rates as listed on" date: `src/data/seo.ts`
+- Prices, phone numbers and address: `src/data/site.ts`
+- City and cab pages: `src/data/landing.ts`
+
+After each publish, "Check live website" opens every page, link and file on safarsathi.in.
+
+## Going back to an earlier version
+
+`backup/2026-12-24-1650-before-motion-seo` holds the site before the motion and search work (commit 43204f8), and `backup/before-luxury-redesign` the original site. To go back, revert the merge commits on `main` in a pull request and merge it; the site publishes itself.

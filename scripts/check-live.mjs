@@ -7,6 +7,6 @@ const links = new Set(), files = new Set();
 for (const u of want) { const r = await get(u + '?t=' + Date.now()), h = await r.text(), m = META[u.slice(SITE.length)], t = /<title>(.*?)<\/title>/.exec(h)?.[1].replace(/&amp;/g, '&'); console.log(r.status, u); if (r.status !== 200) bad.push(`${r.status} ${u}`); if (t !== m.t) bad.push(`Old or wrong title on ${u}: ${t}`); if (!h.includes('8351987587')) bad.push('Booking number missing on ' + u); for (const [, x] of h.matchAll(/(?:href|src)="(\/[^"#?]*)/g)) (/\.\w+$/.test(x) ? files : links).add(x); }
 for (const x of [...links, ...files]) { const r = await get(SITE + x, { method: 'HEAD' }); if (r.status !== 200) bad.push(`${r.status} ${x}`); }
 const secure = await get('http://safarsathi.in/'); if (!(secure.status >= 300 && (secure.headers.get('location') ?? '').startsWith('https://'))) bad.push('http does not lead to https');
-const lost = await get(SITE + '/no-such-page-check/'); if (lost.status !== 404 || !(await lost.text()).includes('wrong turn')) bad.push('The 404 page is not ours');
+const lost = await get(SITE + '/no-such-page-check/'); if (lost.status !== 404 || !(await lost.text()).includes('lost-sign')) bad.push('The 404 page is not ours');
 if (bad.length) { console.error(bad.join('\n')); process.exit(1); }
 console.log(`Live website: ${want.length} pages, ${links.size} links and ${files.size} files open. https and the 404 page are correct.`);
