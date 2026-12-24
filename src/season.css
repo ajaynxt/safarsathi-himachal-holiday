@@ -1,0 +1,24 @@
+/* Seasonal look. Everything here is switched by data-season and data-festival on <html>, set from src/data/season.ts. */
+.fx{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}.fx canvas{position:absolute;inset:0;width:100%;height:100%}.pair-pics .fx,.mag-pic .fx,.photo-band .fx,.wide-pic .fx,.arch .fx{z-index:1}.season-off .fx{display:none}.photo-band,.mag-pic,.pair-pics,.wide-pic,.arch{position:relative}.fx{animation:fxin 1.4s ease-out}@keyframes fxin{from{opacity:0}}
+.mist{position:absolute;inset:auto -20% -6% -20%;height:46%;background:radial-gradient(40% 60% at 25% 80%,#e6f0f840,transparent),radial-gradient(45% 55% at 70% 85%,#e6f0f833,transparent);animation:mist 34s ease-in-out infinite alternate}@keyframes mist{to{transform:translateX(9%)}}
+
+.season{position:relative;isolation:isolate;overflow:hidden;color:#fff;background:linear-gradient(100deg,#12384a,#0b2838);--a:#cfe6f2}.season:not(:has(h2:not(:empty))){display:none}
+.season .wrap{display:grid;grid-template-columns:1fr auto;gap:1.25rem 3rem;align-items:center;padding-block:clamp(2rem,4vw,3.25rem)}.season h2{font-size:clamp(2rem,1.5rem + 1.9vw,3.2rem)}.season p{max-width:44rem;margin-top:.6rem;color:#e6eef0}.season .greet{font:500 1.35rem/1.2 var(--serif);color:var(--a);margin:0 0 .45rem}.season .greet:empty{display:none}.season-act{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.season-toggle{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:.5rem 1rem;border-radius:99px;border:1px solid #ffffff73;background:#ffffff1f;color:#fff;font-weight:650;font-size:.9rem;cursor:pointer}.season-toggle::before{content:"";width:10px;height:10px;border-radius:50%;border:1.5px solid}.season-toggle[aria-pressed=true]::before{background:currentColor}.foot .season-toggle{background:none}
+.season::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 120% at 85% 0,#ffffff2b,transparent 65%)}
+[data-season=spring] .season{background:linear-gradient(100deg,#2d5a3c,#1b4030);--a:#fbd3dc}[data-season=summer] .season{background:linear-gradient(100deg,#0c5a49,#7a4a12);--a:#ffdf9e}[data-season=monsoon] .season{background:linear-gradient(100deg,#1f4340,#24363f);--a:#bfe3d6}[data-season=autumn] .season{background:linear-gradient(100deg,#6b3414,#3c2413);--a:#ffcf8a}
+/* Warm places keep warm colours in winter */
+[data-season=winter] .season[data-tone=warm]{background:linear-gradient(100deg,#6b4310,#3d2509);--a:#ffdc9a}
+
+/* Winter: frosted navigation, icy light on chosen glass, a rim of settled snow */
+[data-season=winter] .nav-in{background:linear-gradient(120deg,#fafdffeb,#e6f1f8d1 55%,#f6fbffe6);border-color:#ffffffd9;box-shadow:inset 0 2px 2px #fff,inset 0 -8px 16px -10px #9fc6de80,0 18px 50px -18px #04202e80}
+[data-season=winter] :is(.jump,.price,.cards a){background-color:#eef6fb33;border-color:#ffffffd9}[data-season=winter] .cta-in{box-shadow:inset 0 1px 0 #e8f5ffb3,inset 0 -14px 30px -20px #a9d4eb99,0 24px 60px -24px #000a}
+[data-season=winter] .season:not([data-tone=warm])::after{content:"";position:absolute;inset:auto 0 0;height:22px;background:var(--ivory);-webkit-mask:var(--drift) 0 100%/420px 22px repeat-x;mask:var(--drift) 0 100%/420px 22px repeat-x}
+:root{--drift:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 22' preserveAspectRatio='none'%3E%3Cpath d='M0 13C45 3 80 6 122 12S190 20 236 10 330 2 360 8s40 8 60 5V22H0Z'/%3E%3C/svg%3E")}
+.season:has(+.trust)::after{background:#fffdf9!important}.season:has(+:is(.forest,.night,.palm,.road))::after{display:none}
+
+/* Festivals: one quiet detail each */
+[data-festival=christmas] .season .wrap::before,[data-festival=newyear] .season .wrap::before,[data-festival=diwali] .season .wrap::before{content:"";position:absolute;inset:0 0 auto;height:26px;background:radial-gradient(circle at 50% 17px,#ffe9b8 0 2.5px,#ffc86b66 3.5px,transparent 9px) 0 0/64px 26px,radial-gradient(60px 14px at 50% 0,transparent 97%,#ffffff40 98%,transparent) 0 0/64px 26px;pointer-events:none}
+[data-festival=diwali] .season{background:linear-gradient(100deg,#4a1f12,#2a1230);--a:#ffc86b}[data-festival=valentine] .season{background:linear-gradient(100deg,#6b2536,#3d1524);--a:#ffc9d1}
+[data-festival=holi] .season::before{background:radial-gradient(30% 90% at 12% 10%,#e0568c80,transparent),radial-gradient(28% 90% at 45% 100%,#f7c94866,transparent),radial-gradient(30% 90% at 85% 10%,#4f8fe066,transparent)}
+@media(max-width:760px){.season .wrap{grid-template-columns:1fr}.season-act .btn{flex:1 1 auto}}

@@ -1,0 +1,76 @@
+/* Frames: each place gets its own window. Shapes only crop at the corners, photos are never altered. */
+.duo-pic,.arch-wrap{position:relative}.duo-pic::before{content:"";position:absolute;inset:-14px 14px 14px -14px;border:1px solid #b98a45;border-radius:999px 999px 44px 44px;pointer-events:none}.duo-pic::after{content:"";position:absolute;inset:12px;border:1px solid #ffffffb3;border-radius:999px 999px 24px 24px;pointer-events:none}
+.pair-pics::before{content:"";position:absolute;inset:-16px 24% 22% 16px;border:1px solid #a4732b;border-radius:var(--r-s);pointer-events:none}.pair-pics img{border-radius:6px}.pair-pics img:first-child{border-radius:220px 6px 6px 6px}.pair-pics::before{border-radius:220px 6px 6px 6px}
+.t-kerala .arch{outline:1px solid #6f8d5c;outline-offset:12px}.rose-pics img:first-child{outline:1px solid #b98a45;outline-offset:10px}.rose-pics img:last-child{border-radius:6px 6px 160px 6px}
+.m-shimla-manali{border-radius:8px 120px 8px 8px!important}.m-spiti-valley{border-radius:0!important}.m-kashmir{border-radius:120px 8px 8px 8px!important}.m-ladakh{border-radius:0!important}.m-kerala{border-radius:20px 20px 120px 20px!important}.m-rajasthan{border-radius:200px 200px 12px 12px!important}
+.mosaic a::after{content:"";position:absolute;inset:10px;border:1px solid #fff0;border-radius:inherit;transition:border-color .4s,inset .4s;pointer-events:none}
+.bento a:first-child{border-radius:8px 110px 8px 8px}.bento a:nth-child(2){border-radius:0}.bento a:last-child{border-radius:8px 8px 110px 8px}
+.stagger a:nth-child(2) img{border-radius:8px 120px 8px 8px}.stagger a:nth-child(3) img{border-radius:0;aspect-ratio:16/9}.stagger a:nth-child(4) img{border-radius:120px 8px 8px 8px}.stagger a:nth-child(5) img{border-radius:300px 300px 12px 12px}
+.photo-band{overflow:hidden;background:#16151f}.photo-band img{height:auto;aspect-ratio:2.39;min-height:300px;scale:1.1}.cta>img,.contact-sec>img{height:112%!important;top:-6%!important}
+.inset-frame{margin-top:2rem;padding:12px;border:1px solid #b98a45;border-radius:4px 90px 4px 4px;background:#fffdf9}.inset-frame .inset{margin:0;border-radius:2px 78px 2px 2px;width:100%}
+.offer:nth-child(2) .offer-pic img{border-radius:0}.k-honeymoon .offer-pic{box-shadow:inset 0 0 0 1px #d9b77a}
+/* Hotel cities: heritage double border, mountain sweep, golden arch, widescreen */
+.s-shimla .gal-pics a:first-child{outline:1px solid #b98a45;outline-offset:7px;border-radius:4px}.s-manali .gal-pics a:first-child{border-radius:140px 12px 140px 12px}.s-amritsar .gal-pics a:first-child{border-radius:320px 320px 12px 12px;outline:1px solid #a8741a;outline-offset:7px}.s-srinagar .gal-pics a:first-child{border-radius:0;box-shadow:0 0 0 6px #fff8ed,0 0 0 7px #a8743f}
+.doors a:nth-child(1){border-radius:8px 90px 8px 8px}.doors a:nth-child(2){border-radius:0}.doors a:nth-child(3){border-radius:260px 260px 8px 8px}.doors a:nth-child(4){border-radius:8px 8px 90px 8px}@media(max-width:800px){.doors a:nth-child(n){border-radius:var(--r-m)}}
+
+/* Buttons: a light that follows the pointer, a small arrow that leads on */
+.btn{position:relative;overflow:hidden;transition:transform .2s,filter .2s,background .2s,translate .35s cubic-bezier(.2,.8,.2,1)}.btn>*{position:relative}
+.btn::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .3s;background:radial-gradient(90px circle at var(--gx,50%) var(--gy,0),#ffffff80,transparent 70%);pointer-events:none}.btn-line::before{background:radial-gradient(90px circle at var(--gx,50%) var(--gy,0),#d9b77a66,transparent 70%)}
+.btn:active{transform:scale(.965);transition-duration:.08s}
+a.btn:not(:has(.ic)):not(.nav-cta)::after{content:"";width:16px;height:11px;flex:none;background:currentColor;-webkit-mask:var(--arrow) center/contain no-repeat;mask:var(--arrow) center/contain no-repeat;transition:transform .35s cubic-bezier(.2,.8,.2,1)}.pack-act a.btn::after{display:none}
+:root{--arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 11' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 5.500h13M10 1.500l4 4-4 4'/%3E%3C/svg%3E")}
+@media(hover:hover){.btn:hover::before{opacity:1}a.btn:hover::after{transform:translateX(5px)!important}.mosaic a:hover::after{inset:16px;border-color:#ffffffbf}.tickets article:hover i{animation:road 1s linear infinite}@keyframes road{to{background-position:16px 0}}}
+
+/* Glass: the highlight sits where the pointer is */
+.glass,.glass-dark{position:relative}.quick.glass,.cta-in,.hero-city .glass-dark,.cards a,.contact-split>.glass-dark{background-image:radial-gradient(420px circle at var(--gx,20%) var(--gy,-20%),#ffffff2e,transparent 65%),var(--g,none)}.glass{--g:var(--glass)}.glass-dark{--g:var(--glass-dark)}.price.glass,.mosaic .glass{position:absolute}.bar.glass{position:fixed}
+.tilt{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s;will-change:auto}@media(hover:hover){.tilt:hover{transition-duration:.12s,.5s}.offer:hover{box-shadow:0 1px 0 #fff inset,0 34px 60px -38px #3d2a0b}}
+
+/* Trailing ring */
+.ring{position:fixed;left:0;top:0;z-index:98;pointer-events:none;opacity:0;transition:opacity .25s}.ring.ready{opacity:1}.ring.ready.gone{opacity:0}
+.ring i{position:absolute;width:34px;height:34px;margin:-17px;border-radius:50%;border:1.5px solid #c9964a;box-shadow:0 0 0 1px #ffffff73;transition:width .3s,height .3s,margin .3s,background .3s}.ring.link i{width:46px;height:46px;margin:-23px}
+.ring span{position:absolute;transform:translate(-50%,-50%) scale(.6);opacity:0;font:700 .82rem/1.15 var(--sans);text-align:center;width:72px;color:#12332a;transition:opacity .2s,transform .3s}.ring.say i{width:92px;height:92px;margin:-46px;background:#fff8edeb;border-color:#d9b77a}.ring.say span{opacity:1;transform:translate(-50%,-50%)}
+.rail,.fleet,.gallery.g-d{user-select:none}@media(hover:hover) and (pointer:fine){.rail,.fleet,.gallery.g-d{cursor:grab}}.dragging{scroll-snap-type:none!important;cursor:grabbing!important}.dragging *{pointer-events:none}
+
+/* Entrances. Added by script only to things below the first screen. */
+.rv{--e:cubic-bezier(.22,.75,.2,1);transition:clip-path 1.1s var(--e),transform 1.1s var(--e),opacity .6s;transition-delay:calc(var(--i,0)*90ms)}
+.rv-round{clip-path:inset(12% 12% 12% 12% round 60px)}.rv-round.in{clip-path:inset(0 0 0 0 round 0)}.rv-curtain{clip-path:inset(0 100% 0 0)}.offer:nth-child(even) .rv-curtain{clip-path:inset(0 0 0 100%)}.rv-curtain.in,.offer:nth-child(even) .rv-curtain.in{clip-path:inset(0)}
+.rv-up{clip-path:inset(100% -20px 0 -20px)}.rv-up.in{clip-path:inset(-20px)}.rv-split{clip-path:inset(0 50%)}.rv-split.in{clip-path:inset(0)}.rv-side{clip-path:inset(0 100% 0 0)}.mag section:nth-child(even) .rv-side{clip-path:inset(0 0 0 100%)}.rv-side.in,.mag section:nth-child(even) .rv-side.in{clip-path:inset(0)}
+.rv-round img,.rv-curtain img,.rv-split img,.rv-side img,.rv-up img{transform:scale(1.14);transition:transform 1.6s var(--e)}.rv.in img{transform:none}
+.rv-rise{transform:translateY(34px);opacity:0}.rv-rise.in{transform:none;opacity:1}
+.rv-line{border-color:transparent!important;background:linear-gradient(var(--gold),var(--gold)) 0 0/0 1px no-repeat;transition:background-size 1.2s var(--e),border-color .4s 1s}.rv-line.in{background-size:100% 1px;border-color:var(--line)!important}
+.w{display:inline-block;overflow:clip;overflow-clip-margin:.02em;padding:.08em .03em .16em;margin:-.08em -.03em -.16em;vertical-align:top}.w>span{display:inline-block;transform:translateY(112%);transition:transform .85s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--w)*45ms)}.words.in .w>span{transform:none}
+@media print{.rv,.w>span{clip-path:none!important;opacity:1!important;transform:none!important}}
+
+/* Scroll */
+.progress{position:fixed;z-index:60;inset:0 0 auto;height:3px;transform-origin:0 0;transform:scaleX(0);background:linear-gradient(90deg,#d9b77a,#ff931f)}.leaving .progress::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#fff,transparent);animation:wait 1s linear infinite}@keyframes wait{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.drift{overflow:clip;margin-inline:calc(50% - 50vw);white-space:nowrap;font:500 clamp(4rem,13vw,12rem)/1 var(--serif);letter-spacing:-.03em;color:#0a7a4d;opacity:.16;margin-bottom:clamp(1rem,3vw,2.5rem);user-select:none}.drift span{display:inline-block;transform:translateX(calc(-12% + var(--x,0%)))}.drift b::before{content:attr(data-t)}.drift b{font-weight:500;margin-right:.35em}
+.hero-bg,.cta>img,.photo-band img{will-change:translate}
+@media(min-width:901px){.mag-pic{min-height:min(118vh,980px)}.mag section{min-height:0}.mag-text{position:sticky;top:18vh;align-self:start;padding-block:8vh}.faq-split>.head,.split-text>div:first-child:not(:has(.inset-frame)){position:sticky;top:120px}.t-spiti .story{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(2rem,6vw,6rem);align-items:start}.t-spiti .story .head{position:sticky;top:130px}}
+.days-road{position:relative;border-left:0}.days-road::before,.days-road::after{content:"";position:absolute;left:0;top:1.9rem;bottom:2rem;width:3px;background:repeating-linear-gradient(#ff931f80 0 8px,transparent 8px 14px)}.days-road::after{background:var(--orange);transform-origin:0 0;transform:scaleY(var(--p,0))}.days-road li::before{z-index:1}
+@supports (animation-timeline:view()){@media(prefers-reduced-motion:no-preference) and (min-width:701px){.sec.forest,.sec.pine,.sec.lake,.sec.night,.sec.palm,.sec.walnut,.sec.road{animation:open linear both;animation-timeline:view();animation-range:entry 0% entry 45%}.photo-band{animation:open linear both;animation-timeline:view();animation-range:entry 0% cover 40%}@keyframes open{from{clip-path:inset(0 4% 0 4% round 48px 48px 0 0)}to{clip-path:inset(0 0 0 0 round 0)}}.sec:has(form),.sec:has([data-island]){animation:none}}}
+
+/* First headline: words rise once */
+@media(prefers-reduced-motion:no-preference){h1 .w>span{animation:word .75s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--w)*40ms)}@keyframes word{from{transform:translateY(70%)}}}h1 .w>span{transform:none}
+.roll{animation:roll .4s cubic-bezier(.2,.8,.2,1)}@keyframes roll{from{transform:translateY(.5em);opacity:.2}}
+
+/* Pages fade into each other where the browser supports it, back and forward included */
+@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}::view-transition-old(root){animation-duration:.16s}::view-transition-new(root){animation-duration:.28s}
+
+/* Hotel galleries */
+.count{display:none}.viewer .thumbs{display:flex;gap:6px;overflow-x:auto;padding:.25rem 1rem 1.25rem;scrollbar-width:none;margin-inline:auto;max-width:100%}.viewer .thumbs button{position:static;flex:0 0 72px;width:72px;height:50px;border-radius:6px;padding:0;overflow:hidden;opacity:.5;border:2px solid transparent;transition:opacity .25s,transform .25s}.viewer .thumbs button[aria-current=true]{opacity:1;border-color:var(--gold);transform:translateY(-4px)}.viewer .thumbs img{width:100%;height:100%;object-fit:cover;padding:0}.viewer figure{grid-template-rows:1fr auto auto}.viewer figcaption{padding:.5rem 1rem}
+@media(max-width:700px){.gal-pics.gal-pics{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:.6rem;margin-inline:calc(-1*clamp(1rem,3vw,2.5rem));padding:8px clamp(1rem,3vw,2.5rem)}.gal-pics.gal-pics a{flex:0 0 88%;height:62vw;scroll-snap-align:center}.gal-pics.gal-pics a:first-child{border-radius:var(--r-m);outline:0;box-shadow:none}.count{display:block;text-align:center;font-weight:650;font-size:.9rem;margin-top:.6rem;color:var(--soft)}}
+
+/* Phone enquiry sheet */
+.sheet{border:0;padding:0;margin:auto 0 0;width:100%;max-width:none;max-height:92dvh;border-radius:26px 26px 0 0;background:#fffdf9;color:#12332a;overflow:auto}.sheet::backdrop{background:#021d1699}.sheet[open]{animation:sheet .38s cubic-bezier(.2,.8,.2,1)}@keyframes sheet{from{transform:translateY(100%)}}.sheet-in{padding:1.25rem 1.1rem calc(1.25rem + env(safe-area-inset-bottom))}.sheet-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}.sheet-top button{width:46px;height:46px;border:0;border-radius:50%;background:#edf4ef;font-size:1.5rem;cursor:pointer}.sheet .panel-form{box-shadow:none;padding:0;background:none;gap:.8rem;grid-template-columns:repeat(2,minmax(0,1fr))}.sheet-title{font:600 1.9rem/1.1 var(--serif)}.sheet-more{margin-top:1rem;text-align:center}@media(min-width:701px){.sheet{width:560px;margin:auto;border-radius:26px}}
+.bar a:active,.mosaic a:active,.doors a:active,.gallery a:active{transform:scale(.98)}.bar a,.gallery a{transition:transform .15s}
+
+.v-ic{width:46px;height:23px;color:#8a5a1c;flex:none}.fleet h3{display:flex;justify-content:space-between;align-items:center;gap:.75rem}
+@media(prefers-reduced-motion:reduce){.w>span{transform:none!important}.progress{display:none}}
+#main{overflow-x:clip}.mag-pic,.rv-side,.rv-split,.rv-curtain,.rv-round{overflow:clip}
+
+/* Homepage enquiry: three questions on one line of glass */
+.hero-form{margin-top:clamp(1.5rem,3.5vw,3rem);border-radius:30px;padding:1.1rem 1.1rem .9rem;display:grid;grid-template-columns:1fr 1.25fr 1.1fr auto;gap:.8rem;align-items:start;color:#12332a;--soft:#2f4a41;background:radial-gradient(420px circle at var(--gx,12%) var(--gy,0%),#ffffffb3,transparent 65%),linear-gradient(120deg,#f4fffaeb,#dff3e8c7 55%,#fff6e8e0);border:1px solid #ffffffd9;box-shadow:inset 0 1px 0 #fff,inset 0 -10px 24px -16px #08bc6266,0 30px 70px -30px #000c}
+.hero-form .choice label{font:inherit}.hero-form .f input,.hero-form .f select{border-color:#0a5a3e66;min-height:52px}.hero-form .choice input{margin-top:.45rem}.hero-form .btn{min-height:52px;margin-top:calc(.92rem*1.65 + .35rem);white-space:nowrap}.hero-form .hint{grid-column:1/-1;padding-inline:.35rem;font-weight:600}.hero-form .hint a{margin-left:.3rem}
+.contact-act{display:flex;flex-direction:column;gap:.75rem;align-items:flex-start;justify-content:center;align-self:center}
+@media(max-width:1000px){.hero-form{grid-template-columns:1fr 1fr}.hero-form .btn{margin-top:0;grid-column:1/-1}}@media(max-width:620px){.hero-form{grid-template-columns:1fr;border-radius:24px;padding:1rem;gap:.65rem}}
+.hero-home h1{max-width:9.3em;text-wrap:wrap}.hero-copy b{white-space:nowrap}
