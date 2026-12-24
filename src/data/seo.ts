@@ -1,8 +1,9 @@
 // Search data for every page: one title, one description and its own keywords. No keyword may appear on two pages.
+// The day most pages last really changed. When only one page changes later, give that page its own `u` date instead of moving this one.
 export const UPDATED = '2026-12-24';
 export const PRICE_DATE = '24 December 2026';
 const S = '/images/scenery/';
-export interface Meta { t: string; d: string; k: string[]; crumb?: string; parent?: [string, string]; img: string; name: string; noindex?: boolean }
+export interface Meta { t: string; d: string; k: string[]; crumb?: string; parent?: [string, string]; img: string; name: string; noindex?: boolean; /** Date of the last real change, when it differs from UPDATED. */ u?: string }
 export const META: Record<string, Meta> = {
   '/': { t: 'Customized Himachal Tour Packages for Every Budget | Safar Sathi Shimla', d: 'Budget Me Premium: Himachal trips from ₹6,000 per person and Shimla Manali from ₹32,500 per couple. Hotel, gaadi, tour aur time, sab customized.', k: ['customized himachal tour package', 'budget himachal tour package'], img: S + 'key-monastery.jpg', name: 'Himachal trip' },
   '/himachal-tour-packages/': { t: 'Himachal Tour Packages: Shimla, Manali, Kasol | Safar Sathi', d: 'Compare Himachal tour packages: Shimla 2N/3D from ₹9,500 per couple, Manali solo from ₹9,500, plus Kasol, Dharamshala and Dalhousie routes.', k: ['himachal tour packages', 'shimla tour package', 'manali tour package', 'kasol tour package', 'dharamshala dalhousie tour package'], crumb: 'Himachal tour packages', img: S + 'sangla-snow.jpg', name: 'Himachal tour package' },

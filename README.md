@@ -40,8 +40,18 @@ GitHub Pages must have its source set to "GitHub Actions" (Settings > Pages). Un
 - Prices, phone numbers and address: `src/data/site.ts`
 - City and cab pages: `src/data/landing.ts`
 
+- Travel guides: one Markdown file per guide in `content/blog`
+
+### Add a travel guide
+
+Copy any file in `content/blog`, rename it (the file name becomes the address) and change the lines at the top. The blog list, topics, search, sitemap, structured data and related guides update by themselves. A guide dated in the future stays hidden until a build on or after that date. Keep a `## Sources` list and only write what someone has checked.
+
+### Prove what is live
+
+Actions > "Prove live website" > Run workflow opens every page of safarsathi.in in Chrome at five sizes, tests the forms and runs Lighthouse on the homepage, the main commercial pages and the blog. Tick "Tell Bing" to send the page list through IndexNow. Results and screenshots are saved with the run.
+
 After each publish, "Check live website" opens every page, link and file on safarsathi.in.
 
 ## Going back to an earlier version
 
-`backup/2026-12-24-1650-before-motion-seo` holds the site before the motion and search work (commit 43204f8), and `backup/before-luxury-redesign` the original site. To go back, revert the merge commits on `main` in a pull request and merge it; the site publishes itself.
+`backup/2026-12-24-1650-before-motion-seo` holds the site before the motion and search work (commit 43204f8), `backup/2026-12-24-before-blog` the site before the travel guides (commit 7088c11), and `backup/before-luxury-redesign` the original site. To go back, revert the merge commits on `main` in a pull request and merge it; the site publishes itself.
