@@ -131,7 +131,7 @@ The following improvements are prepared on the dedicated branch `seo/daily-impro
 2. **Meta Description Truncation Fix:** Shorten and tighten description on `public/destinations/index.html` to 152 characters.
 3. **Pre-rendered Home Crawlability:** Inject an SEO-crawlable semantic hero snapshot in `index.html` within `<div id="root">` to guarantee instant indexing for bots that do not execute client-side JavaScript.
 4. **New High-Ticket Landing Page:** Scaffold `/ladakh-tour-packages/` with 6-day itinerary, Nubra & Pangong highlights, FAQPage schema, and WhatsApp quotation CTAs.
-5. **Sitemap Synchronization:** Register `/ladakh-tour-packages/` in `public/sitemap.xml`.
+5. **Sitemap:** Written by every build from the finished pages. Do not add addresses by hand.
 """
     return md
 

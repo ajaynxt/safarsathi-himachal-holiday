@@ -17,7 +17,7 @@ export function startReveals() {
   const ask = () => { if (!on) { on = true; requestAnimationFrame(check); } };
   const below = (el: HTMLElement) => el.getBoundingClientRect().top > innerHeight;
   const phone = matchMedia('(max-width:760px)').matches;
-  const todo = REVEALS.filter(([, k]) => !phone || !PHOTO.has(k)).flatMap(([s, k]) => $$(s).filter(below).map(el => [el, k] as const)), heads = $$('.sec h2,.cta h2,.mag h2').filter(below);
+  const todo = REVEALS.filter(([, k]) => !phone || !PHOTO.has(k)).flatMap(([s, k]) => $$(s).filter(below).map(el => [el, k] as const)), heads = $$('.sec h2:not(.ticket h2,.post h2),.cta h2,.mag h2').filter(below);
   todo.forEach(([el, k]) => { el.dataset.rv = k; el.classList.add('rv', `rv-${k}`); wait.push(el); });
   heads.forEach(h => {
     $$('.nw', h).forEach(n => n.replaceWith(n.textContent!)); h.normalize();

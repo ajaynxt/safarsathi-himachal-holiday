@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build && vite build --ssr src/server.tsx --outDir .ssr && node scripts/prerender.mjs",
+    "dates": "node scripts/page-dates.mjs",
+    "check": "node scripts/test-sitemap.mjs && node scripts/check-sitemap.mjs && node scripts/check-travel-pages.mjs",
     "test:plan": "node --experimental-strip-types scripts/test-plan.ts",
     "preview": "vite preview"
   },

@@ -1,0 +1,27 @@
+// Proves that the sitemap check notices each kind of mistake: node scripts/test-sitemap.mjs
+import assert from 'node:assert/strict';
+import { inspect, SITE, sitemap } from './sitemap.mjs';
+const text = n => Array.from({ length: 80 }, (_, i) => `word${n}x${i}`).join(' ');
+const page = (route, n, more = {}) => ({ route, html: `<title>${n}</title><main><h1>${n}</h1><p>${text(n)}</p></main>`, out: null, date: '2026-12-24', name: 'Tour packages', priority: .9, ...more });
+const robots = `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`, good = [page('/', 1), page('/kufri-tour/', 2), page('/old/', 3, { out: 'noindex' })], xml = sitemap(good);
+const run = (o = {}) => inspect({ xml, pages: good, robots, today: '2026-12-31', ...o }), finds = (what, o) => { const r = run(o); assert(r.some(x => x.includes(what)), `${what} not noticed: ${r}`); };
+assert.deepEqual(run(), []); assert(!xml.includes('/old/'));
+finds('Missing from the sitemap', { pages: [...good, page('/new-page/', 4)] });
+finds('Listed twice', { xml: xml.replace(/(\s*<url>.*<\/url>)/, '$1$1') });
+finds('Invalid XML', { xml: xml.replace('</loc>', '') });
+finds('Invalid XML', { xml: xml.replace('/kufri-tour/', '/kufri&tour/') });
+finds('Wrong domain or not HTTPS', { xml: xml.replace('https://safarsathi.in/kufri', 'http://www.safarsathi.in/kufri') });
+finds('Query or fragment', { xml: xml.replace('kufri-tour/', 'kufri-tour/?a=1') });
+finds('end with a slash', { xml: xml.replace('kufri-tour/', 'kufri-tour') });
+finds('No page for', { xml: xml.replace('kufri-tour', 'gone') });
+finds('Must not be listed (noindex)', { xml: xml.replace('kufri-tour', 'old') });
+finds('canonical points to', { pages: [good[0], page('/kufri-tour/', 2, { out: 'canonical points to https://safarsathi.in/' })] });
+finds('Wrong date', { xml: xml.replace('2026-12-24', '2027-05-01') });
+finds('Date differs', { xml: xml.replace('2026-12-24', '2026-12-25') });
+finds('robots.txt blocks', { robots: robots.replace('Allow: /', 'Allow: /\nDisallow: /kufri') });
+finds('must name the sitemap', { robots: 'User-agent: *\nAllow: /' });
+finds('Broken link', { pages: [good[0], page('/kufri-tour/', 2, { html: good[1].html.replace('<p>', '<a href="/nope/">x</a><p>') })], exists: () => false });
+finds('Wrong domain on', { pages: [good[0], page('/kufri-tour/', 2, { html: good[1].html + '<a href="http://safarsathi.in/x/">x</a>' })] });
+finds('Heading jumps', { pages: [good[0], page('/kufri-tour/', 2, { html: good[1].html.replace('<p>', '<h3>x</h3><p>') })] });
+finds('Almost the same text', { pages: [good[0], page('/kufri-tour/', 1)] });
+console.log('Sitemap check notices all 18 kinds of mistake');

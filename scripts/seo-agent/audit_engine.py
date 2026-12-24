@@ -12,8 +12,9 @@ import glob
 from urllib.parse import urlparse
 
 BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "../.."))
-PUBLIC_DIR = os.path.join(BASE_DIR, "public")
-INDEX_HTML = os.path.join(BASE_DIR, "index.html")
+# Pages, sitemap.xml and llms.txt are written by "npm run build". Nothing is kept by hand in public/.
+PUBLIC_DIR = os.path.join(BASE_DIR, "dist")
+INDEX_HTML = os.path.join(PUBLIC_DIR, "index.html")
 SITEMAP_PATH = os.path.join(PUBLIC_DIR, "sitemap.xml")
 ROBOTS_PATH = os.path.join(PUBLIC_DIR, "robots.txt")
 LLMS_PATH = os.path.join(PUBLIC_DIR, "llms.txt")
@@ -121,7 +122,7 @@ def audit_html_file(file_path, route_url):
         if not is_utility_page:
             issues.append({"severity": "HIGH", "type": "No Structured Data", "detail": "Page does not implement any Schema.org JSON-LD markup."})
     else:
-        strengths.append(f"Schema types present: {', '.join(schema_types)}")
+        strengths.append(f"Schema types present: {', '.join(x if isinstance(x, str) else '/'.join(x) for x in schema_types)}")
 
     # 7. Images and Alt Attributes
     img_tags = re.findall(r"<img\s+[^>]*>", content, re.IGNORECASE)
@@ -160,6 +161,8 @@ def audit_html_file(file_path, route_url):
 
 def run_site_audit():
     """Runs a complete site audit across all pages and technical configurations."""
+    if not os.path.exists(SITEMAP_PATH):
+        raise SystemExit("Build the website first: npm ci && npm run build")
     # Discover routes from sitemap.xml and local files dynamically
     routes_to_audit = [
         {"path": INDEX_HTML, "url": "https://safarsathi.in/"},
@@ -223,12 +226,12 @@ def run_site_audit():
         })
 
     # Check Honeymoon
-    if "https://safarsathi.in/shimla-manali-honeymoon-package/" not in sitemap_set:
+    if "https://safarsathi.in/honeymoon-packages/" not in sitemap_set:
         destination_gaps.append({
             "topic": "Shimla Manali Honeymoon Package",
             "search_intent": "Commercial Honeymoon Travel",
             "opportunity": "Very high search volume in North India (candlelight dinner, flower decoration, private cab).",
-            "recommended_url": "/shimla-manali-honeymoon-package/",
+            "recommended_url": "/honeymoon-packages/",
             "target_keywords": ["Shimla Manali honeymoon package", "Himachal honeymoon package for couple", "Shimla Manali romantic tour"]
         })
 
