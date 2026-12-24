@@ -27,6 +27,6 @@ Prices also appear in the text of a few FAQ answers in `src/pages.tsx`. Search f
 
 ## Deployment
 
-A push to `main` publishes to GitHub Pages through `.github/workflows/deploy.yml`. The version before the December 2026 redesign is tagged `backup/before-luxury-redesign`.
+A push to `main` publishes to GitHub Pages through `.github/workflows/deploy.yml`. The version before the December 2026 redesign is kept in the branch `backup/before-luxury-redesign`.
 
 `ajaynxt-social-analytics/` is a separate product and is not part of this website.
