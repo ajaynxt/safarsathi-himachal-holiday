@@ -2,9 +2,12 @@ import '@fontsource-variable/manrope';
 import '@fontsource/cormorant-garamond/500.css';
 import '@fontsource/cormorant-garamond/600.css';
 import './styles.css';
+import './motion.css';
+import './season.css';
+import type { Now } from './data/season';
 
 const $$ = <T extends Element>(s: string, r: ParentNode = document) => Array.from(r.querySelectorAll<T>(s));
-const lead = (m: string) => (window as unknown as { safarLeadIntent?: (m: string) => void }).safarLeadIntent?.(m);
+const lead = (m: string, line?: string) => (window as unknown as { safarLeadIntent?: (m: string, line?: string) => void }).safarLeadIntent?.(m, line);
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.documentElement.classList.add('js');
 
@@ -35,7 +38,6 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') $$<HTMLDetai
 const plan = document.querySelector<HTMLElement>('#plan [data-island]');
 const openPlan = async (query: string) => { if (!plan) return; await start(plan); setTimeout(() => dispatchEvent(new CustomEvent('safar:plan', { detail: query })), 60); document.querySelector('#plan')?.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); };
 document.addEventListener('click', e => { const a = (e.target as Element).closest<HTMLAnchorElement>('a[href^="/plan-my-trip/?"]'); if (a && plan && !e.ctrlKey && !e.metaKey) { e.preventDefault(); void openPlan(a.search); } });
-$$<HTMLFormElement>('form[data-quick]').forEach(f => f.addEventListener('submit', e => { if (plan) { e.preventDefault(); void openPlan(new URLSearchParams(new FormData(f) as unknown as Record<string, string>).toString()); } }));
 
 // Simple enquiry forms: every labelled field becomes one line of the WhatsApp message
 const today = new Date(); const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -45,12 +47,17 @@ $$<HTMLFormElement>('form[data-wa]').forEach(f => {
   a?.addEventListener('change', () => { if (!b || !a.value) return; const d = new Date(a.value + 'T12:00'); d.setDate(d.getDate() + 1); b.min = iso(d); if (b.value && b.value < b.min) b.value = b.min; });
   f.addEventListener('submit', e => {
     e.preventDefault();
-    const lines = [f.dataset.wa!, ...Array.from(new FormData(f), ([k, v]) => String(v).trim() ? `${k}: ${v}` : '').filter(Boolean)];
-    lead('whatsapp_form');
-    open('https://wa.me/918351987587?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
-    const s = f.querySelector('[data-status]'); if (s) s.textContent = 'Your enquiry is ready in WhatsApp. Press send there to reach us.';
+    const lines = [f.dataset.wa!, ...Array.from(new FormData(f), ([k, v]) => String(v).trim() ? `${k}: ${String(v).trim()}` : '').filter(Boolean), `Page: ${location.origin}${location.pathname}`];
+    const url = `https://wa.me/${f.dataset.to || '918351987587'}?text=${encodeURIComponent(lines.join('\n'))}`;
+    lead('whatsapp_form', f.dataset.to ? 'tour' : 'booking'); open(url, '_blank', 'noopener');
+    const s = f.querySelector('[data-status]'); if (s) { const a = Object.assign(document.createElement('a'), { href: url, target: '_blank', rel: 'noopener noreferrer', textContent: 'Open WhatsApp again' }); a.dataset.quiet = ''; s.replaceChildren('Your enquiry is ready in WhatsApp. Press send there to reach us. ', a); }
   });
 });
+
+// "Another place" and "My own amount" open a box to type in
+$$<HTMLSelectElement>('select[data-other]').forEach(s => s.addEventListener('change', () => { const i = s.nextElementSibling as HTMLInputElement, on = s.value === 'other'; i.hidden = i.disabled = !on; i.required = on; s.name = on ? '' : i.name; if (on) i.focus(); }));
+// A name made only of spaces is not a name
+$$<HTMLInputElement>('form[data-wa] input[required]:not([type=date],[type=number])').forEach(i => i.addEventListener('input', () => i.setCustomValidity(i.value && !i.value.trim() ? 'Please fill in this field.' : '')));
 
 // Filters
 $$<HTMLElement>('[data-filter]').forEach(g => g.addEventListener('click', e => {
@@ -66,19 +73,38 @@ $$<HTMLInputElement>('input[data-addon]').forEach(i => i.addEventListener('chang
   link.href = 'https://wa.me/918351987587?text=' + encodeURIComponent(link.dataset.msg! + (i.checked ? `\n${i.dataset.label}: requested (from ₹${Number(i.dataset.addon).toLocaleString('en-IN')} extra)` : ''));
 }));
 
+// Quick enquiry sheet on phones
+const sheet = document.querySelector<HTMLDialogElement>('#enquire');
+if (sheet) { document.querySelector('[data-sheet]')?.addEventListener('click', e => { e.preventDefault(); sheet.showModal(); }); sheet.addEventListener('click', e => { if (e.target === sheet || (e.target as Element).closest('[data-close]')) sheet.close(); }); }
+
+// "2 of 5" under swipeable photo strips
+$$<HTMLElement>('[data-count]').forEach(g => { const n = g.children.length, c = document.createElement('p'); c.className = 'count'; c.textContent = `1 of ${n}`; g.after(c); g.addEventListener('scroll', () => { c.textContent = `${Math.min(n, Math.round(g.scrollLeft / Math.max(1, g.scrollWidth - g.clientWidth) * (n - 1)) + 1)} of ${n}`; }, { passive: true }); });
+
 // Photo viewer
 const shots = $$<HTMLAnchorElement>('a[data-photo]');
 if (shots.length) {
   const box = document.createElement('dialog'); box.className = 'viewer'; box.setAttribute('aria-label', 'Photo viewer');
-  box.innerHTML = '<button class="v-close" data-close aria-label="Close photo viewer">×</button><button class="v-prev" aria-label="Previous photo">‹</button><figure><img alt=""><figcaption aria-live="polite"></figcaption></figure><button class="v-next" aria-label="Next photo">›</button>';
+  box.innerHTML = '<button class="v-close" data-close aria-label="Close photo viewer">×</button><button class="v-prev" aria-label="Previous photo">‹</button><figure><img alt=""><figcaption aria-live="polite"></figcaption><div class="thumbs"></div></figure><button class="v-next" aria-label="Next photo">›</button>';
   document.body.append(box);
-  const img = box.querySelector('img')!, cap = box.querySelector('figcaption')!; let set: HTMLAnchorElement[] = [], at = 0, x0 = 0;
-  const show = (n: number) => { at = (n + set.length) % set.length; img.src = set[at].href; img.alt = set[at].dataset.photo!; cap.textContent = `${set[at].dataset.photo}, ${at + 1} of ${set.length}`; if (!calm) img.animate([{ opacity: .2, transform: 'scale(1.02)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'ease-out' }); };
-  shots.forEach(a => a.addEventListener('click', e => { e.preventDefault(); set = shots.filter(s => s.dataset.set === a.dataset.set); box.showModal(); show(set.indexOf(a)); }));
+  const img = box.querySelector('img')!, cap = box.querySelector('figcaption')!; let set: HTMLAnchorElement[] = [], at = 0, x0 = 0, dir = 1; const strip = box.querySelector<HTMLElement>('.thumbs')!;
+  const show = (n: number) => { dir = n < at ? -1 : 1; at = (n + set.length) % set.length; img.src = set[at].href; img.alt = set[at].dataset.photo!; cap.textContent = `${set[at].dataset.photo}, ${at + 1} of ${set.length}`; Array.from(strip.children).forEach((b, i) => b.setAttribute('aria-current', String(i === at))); const b = strip.children[at] as HTMLElement | undefined; if (b) strip.scrollTo({ left: b.offsetLeft - strip.clientWidth / 2 + 36, behavior: calm ? 'auto' : 'smooth' }); if (!calm) img.animate([{ opacity: .15, clipPath: dir > 0 ? 'inset(0 0 0 14%)' : 'inset(0 14% 0 0)', transform: `translateX(${dir * 28}px)` }, { opacity: 1, clipPath: 'inset(0)', transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.2,.8,.2,1)' }); };
+  shots.forEach(a => a.addEventListener('click', e => { e.preventDefault(); set = shots.filter(s => s.dataset.set === a.dataset.set); strip.replaceChildren(...set.map((s, i) => { const b = document.createElement('button'), m = s.querySelector('img')!, t = new Image(); t.loading = 'lazy'; t.alt = ''; t.src = m.srcset ? m.srcset.split(' ')[0] : m.src; b.type = 'button'; b.setAttribute('aria-label', `Photo ${i + 1}`); b.append(t); b.addEventListener('click', () => show(i)); return b; })); at = 0; box.showModal(); show(set.indexOf(a)); }));
   box.addEventListener('click', e => { const t = e.target as Element; if (t.closest('.v-prev')) show(at - 1); else if (t.closest('.v-next')) show(at + 1); else if (t.closest('.v-close') || t === box) box.close(); });
   box.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); });
-  box.addEventListener('pointerdown', e => { x0 = e.clientX; }); box.addEventListener('pointerup', e => { const d = e.clientX - x0; if (Math.abs(d) > 45) show(at + (d < 0 ? 1 : -1)); });
+  box.addEventListener('pointerdown', e => { x0 = (e.target as Element).closest('.thumbs') ? NaN : e.clientX; }); box.addEventListener('pointerup', e => { const d = e.clientX - x0; if (Math.abs(d) > 45) show(at + (d < 0 ? 1 : -1)); });
 }
 
 // The route line draws itself once, when it is first seen
 if (!calm) { const draw = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('drawn'); draw.unobserve(e.target); } }), { threshold: .3 }); $$('.profile').forEach(p => { p.classList.add('will-draw'); draw.observe(p); }); }
+
+// Page change: the line at the top moves while a slow page is loading
+document.addEventListener('click', e => { const a = (e.target as Element).closest<HTMLAnchorElement>('a[href^="/"]'); if (a && !e.defaultPrevented && !e.ctrlKey && !e.metaKey && !a.target && !a.dataset.photo) setTimeout(() => document.documentElement.classList.add('leaving'), 250); });
+addEventListener('pageshow', () => document.documentElement.classList.remove('leaving'));
+
+// Motion and seasonal effects load after the page is ready, so they never delay it
+const later = (f: () => void) => 'requestIdleCallback' in window ? requestIdleCallback(f, { timeout: 1500 }) : setTimeout(f, 300);
+const ready = () => later(() => {
+  if (!calm) void import('./motion').then(m => { m.startReveals(); m.startScroll(); m.startPointer(); m.startDrag(); });
+  const now = (window as unknown as { safarSeason?: { now: Now } }).safarSeason?.now; if (now?.on) void import('./season').then(m => m.startSeason(now));
+});
+if (document.readyState === 'complete') ready(); else addEventListener('load', ready);

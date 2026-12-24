@@ -40,7 +40,7 @@ export function FareFinder({ city = 'Shimla' }: { city?: string }) {
       <label className="f">Pickup point<input value={pickup} maxLength={100} placeholder="Station, ISBT, hotel" onChange={e => setPickup(e.target.value)} /></label>
       <label className="f">Drop point<input value={drop} maxLength={100} placeholder="Hotel, bus stand, airport" onChange={e => setDrop(e.target.value)} /></label>
     </div>
-    <div className="fare-foot"><div aria-live="polite"><strong>{fare ? inr(fare) : trip === 'Round trip' ? `${inr(TAXI.perKm[v])}/km` : 'Fare on request'}</strong><span>{fare ? 'Indicative base fare per vehicle' : trip === 'Round trip' ? 'Round-trip rate. Add the km for an estimate' : 'We confirm this fare for your date'}</span></div>
+    <div className="fare-foot"><div aria-live="polite"><strong className="roll" key={fare ?? trip}>{fare ? inr(fare) : trip === 'Round trip' ? `${inr(TAXI.perKm[v])}/km` : 'Fare on request'}</strong><span>{fare ? 'Indicative base fare per vehicle' : trip === 'Round trip' ? 'Round-trip rate. Add the km for an estimate' : 'We confirm this fare for your date'}</span></div>
       <button className="btn btn-main" type="submit">Get fare on WhatsApp</button></div>
     <p className="hint">Tolls, parking, taxes, driver charges and minimum km are confirmed before booking.</p>
   </form>;
