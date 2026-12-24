@@ -3,7 +3,7 @@ import { BUSINESS, OFFERS, TAXI } from './data/site';
 import { META, PRICE_DATE, UPDATED } from './data/seo';
 import { resolveSeason, SEASON } from './data/season';
 import { HOW_TO, PAGES } from './pages';
-import { ActionBar, Footer, Nav, setImages, Sheet, shown, srcset } from './ui';
+import { ActionBar, Footer, Nav, phoneSizes, setImages, Sheet, shown, srcset } from './ui';
 
 export const ROUTES = Object.keys(PAGES);
 const SITE = 'https://safarsathi.in';
@@ -108,6 +108,6 @@ export function render(route: string, { head, images }: { head: string; images: 
   const html = splitH1(renderToString(<><Nav /><main id="main"><Body /></main><Footer about={META[route].name} />{route !== '/404.html' && <><ActionBar plan={page.bar} about={META[route].name} />{!page.bar && <Sheet about={META[route].name} />}</>}</>).replaceAll(" srcSet=\"", " srcset=\"").replace(/<h2[^>]*>[^<]*<\/h2>/g, h => h.replace(/\b(\d+|one|day)-(night|day|way|by)\b/g, '<span class="nw">$&</span>')));
   return `<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">${route === '/' ? HOME_FIX : ''}
 ${tags(route, shown.faqs)}
-<meta name="theme-color" content="#064E35">${BOOT}${PREFETCH}<link rel="icon" type="image/svg+xml" href="/images/logo.svg">${page.hero ? `<link rel="preload" as="image" href="${page.hero}"${set ? ` imagesrcset="${set}" imagesizes="${page.heroSizes ?? '100vw'}"` : ''} fetchpriority="high">` : ''}${head}<link rel="stylesheet" href="/measurement.css"><script src="/measurement.js" defer></script></head><body class="${page.theme ?? ''}">${html}</body></html>`;
+<meta name="theme-color" content="#064E35">${BOOT}${PREFETCH}<link rel="icon" type="image/svg+xml" href="/images/logo.svg">${page.hero ? `<link rel="preload" as="image" href="${page.hero}"${set ? ` imagesrcset="${set}" imagesizes="${phoneSizes(page.heroSizes ?? '100vw')}"` : ''} fetchpriority="high">` : ''}${route === '/' || route === '/destinations/' ? '<link rel="preconnect" href="https://commons.wikimedia.org"><link rel="preconnect" href="https://upload.wikimedia.org">' : ''}${head}<link rel="stylesheet" href="/measurement.css"><script src="/measurement.js" defer></script></head><body class="${page.theme ?? ''}">${html}</body></html>`;
 }
 export { META } from './data/seo';
