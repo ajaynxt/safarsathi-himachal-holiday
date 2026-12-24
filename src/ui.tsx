@@ -1,4 +1,5 @@
 import type { ReactNode, CSSProperties } from 'react';
+import { BRANDS } from './data/brand-icons';
 import { SEASON } from './data/season';
 import { PRICE_DATE } from './data/seo';
 import { BUSINESS, FLEET, PHOTO_CREDITS, wa } from './data/site';
@@ -21,7 +22,10 @@ const paths: Record<string, string> = {
 };
 export const Icon = ({ n }: { n: string }) => <svg className="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[n]} /></svg>;
 
-export const WA = ({ msg, children, className = 'btn btn-green' }: { msg: string; children: ReactNode; className?: string }) => <a className={className} href={wa(msg)} target="_blank" rel="noopener noreferrer"><Icon n="chat" />{children}</a>;
+// The real mark of WhatsApp, Instagram or Google. In colour by default, in the text colour on coloured buttons.
+export const Brand = ({ n }: { n: string }) => <svg className={`ic brand b-${n}`} viewBox="0 0 24 24" width="20" height="20" fill={BRANDS[n][0]} aria-hidden="true"><path d={BRANDS[n][1]} /></svg>;
+
+export const WA = ({ msg, children, className = 'btn btn-green' }: { msg: string; children: ReactNode; className?: string }) => <a className={className} href={wa(msg)} target="_blank" rel="noopener noreferrer"><Brand n="whatsapp" />{children}</a>;
 export const Call = ({ i = 0, className = 'btn btn-glass', children }: { i?: number; className?: string; children?: ReactNode }) => <a className={className} href={`tel:${BUSINESS.phones[i].number}`}><Icon n="phone" />{children ?? BUSINESS.phones[i].display}</a>;
 
 const NAV: [string, [string, string, string][]][] = [
@@ -57,7 +61,7 @@ export function Footer({ about }: { about: string }) {
   const [main, ...rest] = BUSINESS.phones;
   return <footer className="foot"><div className="wrap">
     <div className="foot-call"><div><p className="foot-tag">Budget Me Premium. Jo Aayega, Ghum Ke Jayega.</p><a className="foot-main" href={`tel:${main.number}`}>{main.display}</a><p>Call or WhatsApp for hotel, taxi and tour booking</p></div>
-      <div className="foot-act"><WA msg={`Hello Safar Sathi, I would like to enquire about: ${about}.`}>WhatsApp</WA><Call className="btn btn-main">Call now</Call><a className="btn btn-glass" href={BUSINESS.directions} target="_blank" rel="noopener noreferrer"><Icon n="pin" />Get directions</a><a className="btn btn-glass" href={BUSINESS.maps} target="_blank" rel="noopener noreferrer"><Icon n="star" />Read Google reviews</a><a className="btn btn-glass" href={BUSINESS.writeReview} target="_blank" rel="noopener noreferrer"><Icon n="star" />Write a review</a></div></div>
+      <div className="foot-act"><WA msg={`Hello Safar Sathi, I would like to enquire about: ${about}.`}>WhatsApp</WA><Call className="btn btn-main">Call now</Call><a className="btn btn-glass" href={BUSINESS.directions} target="_blank" rel="noopener noreferrer"><Brand n="maps" />Get directions</a><a className="btn btn-glass" href={BUSINESS.maps} target="_blank" rel="noopener noreferrer"><Brand n="google" />Read Google reviews</a><a className="btn btn-glass" href={BUSINESS.writeReview} target="_blank" rel="noopener noreferrer"><Brand n="google" />Write a review</a></div></div>
     <div className="foot-top">
       <div><a className="foot-logo" href="/"><img src="/images/logo.png" srcSet={srcset('/images/logo.png') || undefined} sizes="150px" alt="Safar Sathi" width="150" height="75" loading="lazy" /></a>
         <p>Safar Sathi, Shimla (safarsathi.in) is a travel agency run by Ajay. Budget Me Premium: hotel, gaadi, tour aur time, sab customized.</p>
@@ -65,16 +69,16 @@ export function Footer({ about }: { about: string }) {
       {NAV.map(([t, items]) => <nav key={t} aria-label={`${t} pages`}><h2>{t}</h2><ul>{items.map(([h, n]) => <li key={h}><a href={h}>{n}</a></li>)}</ul></nav>)}
       <nav aria-label="More pages"><h2>More</h2><ul>{MORE.map(([h, n]) => <li key={h}><a href={h}>{n}</a></li>)}</ul></nav>
     </div>
-    <ul className="foot-phones">{rest.map(p => <li key={p.number}><a href={`tel:${p.number}`}>{p.display}</a><span>{p.role}</span></li>)}<li><a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a><span>Email</span></li><li><a href={BUSINESS.instagram} target="_blank" rel="noopener noreferrer">{BUSINESS.instagramHandle}</a><span>Instagram</span></li></ul>
+    <ul className="foot-phones">{rest.map(p => <li key={p.number}><a href={`tel:${p.number}`}>{p.display}</a><span>{p.role}</span></li>)}<li><a href={`mailto:${BUSINESS.email}`}><Brand n="gmail" />{BUSINESS.email}</a><span>Email</span></li><li><a href={BUSINESS.instagram} target="_blank" rel="noopener noreferrer"><Brand n="instagram" />{BUSINESS.instagramHandle}</a><span>Instagram</span></li></ul>
     <details className="credits"><summary>Photo credits</summary><ul>{PHOTO_CREDITS.map(([t, a, l, h]) => <li key={t}>{t}: <a href={h} target="_blank" rel="noopener noreferrer">{a}</a>, {l}, resized</li>)}<li>Rajasthan, Goa, Kaziranga and Delhi: Brijesh Gosai, Sajeev0101, Laavanya Sharma and Pavan2512, CC BY-SA 4.0, Wikimedia Commons. Uttarakhand: Unsplash.</li></ul></details>
     <button type="button" className="season-toggle" data-season-toggle aria-pressed="true" hidden><span>Seasonal effects: on</span></button><div className="foot-end"><p>© 2026 Safar Sathi, Shimla. All rights reserved.</p><p className="foot-pol">{POLICY.map(([h, n]) => <a key={h} href={h}>{n}</a>)}</p><p>Website by <a href="https://ajaynxt.com" target="_blank" rel="noopener noreferrer">AJAYNXT</a></p></div>
   </div></footer>;
 }
-export const ActionBar = ({ plan = '/plan-my-trip/', about }: { plan?: string; about: string }) => <div className="bar glass"><a href={`tel:${BUSINESS.phones[0].number}`}><Icon n="phone" />Call</a><a href={wa(`Hello Safar Sathi, I would like to enquire about: ${about}.`)} target="_blank" rel="noopener noreferrer"><Icon n="chat" />WhatsApp</a><a className="bar-main" href={plan} data-sheet={plan === '/plan-my-trip/' ? '' : undefined}><Icon n="route" />Enquire</a></div>;
+export const ActionBar = ({ plan = '/plan-my-trip/', about }: { plan?: string; about: string }) => <div className="bar glass"><a href={`tel:${BUSINESS.phones[0].number}`}><Icon n="phone" />Call</a><a href={wa(`Hello Safar Sathi, I would like to enquire about: ${about}.`)} target="_blank" rel="noopener noreferrer"><Brand n="whatsapp" />WhatsApp</a><a className="bar-main" href={plan} data-sheet={plan === '/plan-my-trip/' ? '' : undefined}><Icon n="route" />Enquire</a></div>;
 
 // Quick enquiry that slides up on phones. Without JavaScript the button still opens the planner page.
 export const Sheet = ({ about }: { about: string }) => <dialog id="enquire" className="sheet" aria-label="Quick enquiry"><div className="sheet-in"><div className="sheet-top"><p className="sheet-title">Tell us your plan</p><button type="button" data-close aria-label="Close enquiry">×</button></div><EnquiryForm about={about} /><p className="sheet-more"><a href="/plan-my-trip/">Build a detailed plan instead</a></p></div></dialog>;
-export const EnquiryForm = ({ about = '' }: { about?: string }) => <form className="panel-form" data-wa={`Hello Safar Sathi, I have a travel enquiry${about ? ` about ${about}` : ''}.`}><label className="f">Your name<input name="Name" required autoComplete="name" /></label><label className="f">Phone number<input name="Phone" type="tel" required autoComplete="tel" pattern="[0-9+\s\-]{8,16}" title="Enter a valid phone number" /></label><label className="f">Travel date<input name="Travel date" type="date" /></label><label className="f">Travellers<input name="Travellers" type="number" min="1" max="60" defaultValue="2" /></label><label className="f wide">Where do you want to go?<input name="Destination" placeholder="Shimla, Manali, Spiti…" /></label><button className="btn btn-main wide" type="submit">Send on WhatsApp</button><p className="hint wide" data-status role="status">Opens WhatsApp with your message. An enquiry is not a booking.</p></form>;
+export const EnquiryForm = ({ about = '' }: { about?: string }) => <form className="panel-form" data-wa={`Hello Safar Sathi, I have a travel enquiry${about ? ` about ${about}` : ''}.`}><label className="f">Your name<input name="Name" required autoComplete="name" /></label><label className="f">Phone number<input name="Phone" type="tel" required autoComplete="tel" pattern="[0-9+\s\-]{8,16}" title="Enter a valid phone number" /></label><label className="f">Travel date<input name="Travel date" type="date" /></label><label className="f">Travellers<input name="Travellers" type="number" min="1" max="60" defaultValue="2" /></label><label className="f wide">Where do you want to go?<input name="Destination" placeholder="Shimla, Manali, Spiti…" /></label><button className="btn btn-main wide" type="submit"><Brand n="whatsapp" />Send on WhatsApp</button><p className="hint wide" data-status role="status">Opens WhatsApp with your message. An enquiry is not a booking.</p></form>;
 
 export const Crumbs = ({ items }: { items: [string, string?][] }) => <nav className="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li>{items.map(([n, h]) => <li key={n}>{h ? <a href={h}>{n}</a> : <span aria-current="page">{n}</span>}</li>)}</ol></nav>;
 
@@ -100,7 +104,7 @@ export function RouteMap({ stops, title }: { stops: [string, number, number, str
   const d = at.map(([x, y], i) => { if (!i) return `M${x.toFixed(1)} ${y.toFixed(1)}`; const [px, py] = at[i - 1], bend = i % 2 ? 22 : -22; return `Q${((px + x) / 2 + bend).toFixed(1)} ${((py + y) / 2).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}`; }).join('');
   const enc = encodeURIComponent, g = `https://www.google.com/maps/dir/?api=1&origin=${enc(stops[0][0])}&destination=${enc(stops.at(-1)![0])}${stops.length > 2 ? `&waypoints=${enc(stops.slice(1, -1).map(x => x[0]).join('|'))}` : ''}`;
   return <div className="rmap" data-map><svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${title}: ${stops.map(x => x[0]).join(', ')}`}><path className="r-hill" d="M0 360L90 250l60 60 90-150 80 110 60-70 100 160v60H0Z" /><path className="r-line" d={d} pathLength={1} />{at.map(([x, y], i) => <g key={i} data-stop={i} className={i ? '' : 'on'}><circle cx={x} cy={y} r="22" className="r-hit" /><circle cx={x} cy={y} r="8" className="r-dot" /><text x={x + 16} y={y + 5}>{stops[i][0]}</text></g>)}</svg>
-    <div><h3>{title}</h3><ol>{stops.map(([n, , , t], i) => <li key={i}><button type="button" data-stop={i} aria-pressed={i === 0}><b>{n}</b><span>{t}</span></button></li>)}</ol><a className="btn btn-line" href={g} target="_blank" rel="noopener noreferrer">Open live map in Google Maps</a></div></div>;
+    <div><h3>{title}</h3><ol>{stops.map(([n, , , t], i) => <li key={i}><button type="button" data-stop={i} aria-pressed={i === 0}><b>{n}</b><span>{t}</span></button></li>)}</ol><a className="btn btn-line" href={g} target="_blank" rel="noopener noreferrer"><Brand n="maps" />Open live map in Google Maps</a></div></div>;
 }
 
 // The seasonal booking banner. A few lines in the page head choose the words before the first paint, so nothing jumps.
