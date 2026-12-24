@@ -1,5 +1,6 @@
 import type { ReactNode, CSSProperties } from 'react';
-import { BRANDS } from './data/brand-icons';
+import { Brand } from './brand';
+export { Brand };
 import { SEASON } from './data/season';
 import { PRICE_DATE } from './data/seo';
 import { BUSINESS, FLEET, PHOTO_CREDITS, wa } from './data/site';
@@ -26,9 +27,6 @@ const paths: Record<string, string> = {
 };
 export const Icon = ({ n }: { n: string }) => <svg className="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[n]} /></svg>;
 
-// The real mark of WhatsApp, Instagram or Google. In colour by default, in the text colour on coloured buttons.
-export const Brand = ({ n }: { n: string }) => <svg className={`ic brand b-${n}`} viewBox="0 0 24 24" width="20" height="20" fill={BRANDS[n][0]} aria-hidden="true"><path d={BRANDS[n][1]} /></svg>;
-
 export const WA = ({ msg, children, className = 'btn btn-green' }: { msg: string; children: ReactNode; className?: string }) => <a className={className} href={wa(msg)} target="_blank" rel="noopener noreferrer"><Brand n="whatsapp" />{children}</a>;
 export const Call = ({ i = 0, className = 'btn btn-glass', children }: { i?: number; className?: string; children?: ReactNode }) => <a className={className} href={`tel:${BUSINESS.phones[i].number}`}><Icon n="phone" />{children ?? BUSINESS.phones[i].display}</a>;
 
@@ -44,7 +42,7 @@ export function Nav() {
     <header className="nav"><div className="nav-in glass">
       <a className="logo" href="/" aria-label="Safar Sathi home"><img src="/images/logo.png" srcSet={srcset('/images/logo.png') || undefined} sizes="120px" alt="Safar Sathi" width="120" height="60" /></a>
       <nav aria-label="Main">{NAV.map(([t, items]) => <details key={t}><summary>{t}</summary><div className="mega"><ul>{items.map(([h, n, d]) => <li key={h}><a href={h}><b>{n}</b><span>{d}</span></a></li>)}</ul></div></details>)}
-        <a href="/destinations/">Destinations</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
+        <a href="/destinations/">Destinations</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
       <a className="nav-call" href={`tel:${BUSINESS.phones[0].number}`} aria-label={`Call ${BUSINESS.phones[0].display}`}><Icon n="phone" /><span>{BUSINESS.phones[0].display}</span></a>
       <a className="btn btn-main nav-cta" href="/plan-my-trip/">Plan my trip</a>
       <button className="nav-menu" type="button" data-menu-open aria-label="Open menu" aria-haspopup="dialog"><Icon n="menu" /></button>
@@ -53,13 +51,13 @@ export function Nav() {
       <div className="drawer-in"><button className="drawer-x" type="button" data-close aria-label="Close menu">×</button>
         <a className="drawer-home" href="/">Home</a>
         {NAV.map(([t, items]) => <details key={t}><summary>{t}</summary><ul>{items.map(([h, n]) => <li key={h}><a href={h}>{n}</a></li>)}</ul></details>)}
-        <a href="/destinations/">Destinations</a><a href="/about/">About us</a><a href="/contact/">Contact</a>
+        <a href="/destinations/">Destinations</a><a href="/blog/">Blog</a><a href="/about/">About us</a><a href="/contact/">Contact</a>
         <a className="btn btn-main" href="/plan-my-trip/">Plan my trip</a><Call className="btn btn-line" />
       </div></dialog>
   </>;
 }
 
-const MORE: [string, string][] = [['/shimla-manali-package-from-mumbai/', 'Shimla Manali from Mumbai'], ['/shimla-manali-package-from-bengaluru/', 'Shimla Manali from Bengaluru'], ['/shimla-manali-package-from-ahmedabad/', 'Shimla Manali from Ahmedabad'], ['/plan-my-trip/', 'Plan my trip'], ['/about/', 'About us'], ['/contact/', 'Contact']];
+const MORE: [string, string][] = [['/shimla-manali-package-from-mumbai/', 'Shimla Manali from Mumbai'], ['/shimla-manali-package-from-bengaluru/', 'Shimla Manali from Bengaluru'], ['/shimla-manali-package-from-ahmedabad/', 'Shimla Manali from Ahmedabad'], ['/blog/', 'Travel blog'], ['/plan-my-trip/', 'Plan my trip'], ['/about/', 'About us'], ['/contact/', 'Contact']];
 const POLICY: [string, string][] = [['/terms/', 'Booking terms'], ['/cancellation-policy/', 'Cancellation'], ['/refund-policy/', 'Refunds'], ['/privacy/', 'Privacy']];
 export function Footer({ about }: { about: string }) {
   const [main, ...rest] = BUSINESS.phones;

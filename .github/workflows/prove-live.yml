@@ -1,0 +1,45 @@
+name: Prove live website
+on:
+  workflow_dispatch:
+    inputs:
+      submit:
+        description: Tell Bing about the pages (IndexNow)
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  visitor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm i --no-save --package-lock=false playwright-core@1.55
+      - run: node scripts/live-test.mjs
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: live-screenshots, path: live-proof, retention-days: 30 }
+  lighthouse:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          npm i --no-save lighthouse@12 >/dev/null 2>&1; mkdir lh
+          for p in "" himachal-taxi-service/ honeymoon-packages/ shimla-manali-package-from-mumbai/ shimla-manali-package-from-bengaluru/ shimla-manali-package-from-ahmedabad/ chandigarh-to-shimla-cab/ delhi-to-manali-cab/ blog/; do
+            for d in mobile desktop; do
+              n=$(echo "${p:-home}" | tr -d /)-$d; extra=""; [ $d = desktop ] && extra="--preset=desktop"
+              for i in 1 2 3; do npx lighthouse "https://safarsathi.in/$p" --quiet --output=json --output=html --output-path=lh/$n-$i --only-categories=performance,accessibility,best-practices,seo --chrome-flags="--headless=new --no-sandbox" $extra || true; done
+              node -e "const fs=require('fs');const r=[1,2,3].map(i=>{try{return JSON.parse(fs.readFileSync('lh/$n-'+i+'.report.json'))}catch{return null}}).filter(Boolean).sort((a,b)=>a.categories.performance.score-b.categories.performance.score);const x=r[Math.floor(r.length/2)],c=x.categories,a=x.audits,s=k=>Math.round(c[k].score*100);console.log('LH|/$p|$d|'+[s('performance'),s('accessibility'),s('best-practices'),s('seo'),(a['largest-contentful-paint'].numericValue/1000).toFixed(2),a['cumulative-layout-shift'].numericValue.toFixed(3),Math.round(a['total-blocking-time'].numericValue)].join('|')+'|bp:'+c['best-practices'].auditRefs.filter(q=>a[q.id].score!==null&&a[q.id].score<1).map(q=>q.id).join(','))"
+            done
+          done
+      - uses: actions/upload-artifact@v4
+        with: { name: lighthouse-reports, path: lh, retention-days: 30 }
+  bing:
+    if: inputs.submit
+    needs: [visitor]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node scripts/submit-indexnow.mjs

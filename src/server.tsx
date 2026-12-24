@@ -2,9 +2,11 @@ import { renderToString } from 'react-dom/server';
 import { BUSINESS, OFFERS, TAXI } from './data/site';
 import { META, PRICE_DATE, UPDATED } from './data/seo';
 import { resolveSeason, SEASON } from './data/season';
-import { HOW_TO, PAGES } from './pages';
+import { BLOG_PAGES, POSTS } from './blog';
+import { HOW_TO, PAGES as SITE_PAGES } from './pages';
 import { ActionBar, Footer, Nav, phoneSizes, setImages, Sheet, shown, srcset } from './ui';
 
+const PAGES = { ...SITE_PAGES, ...BLOG_PAGES } as typeof SITE_PAGES;
 export const ROUTES = Object.keys(PAGES);
 const SITE = 'https://safarsathi.in';
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -24,6 +26,9 @@ const agency = { '@id': `${SITE}/#travelagency` };
 const trip = (o: (typeof OFFERS)[number], url: string) => ({ '@type': 'TouristTrip', name: o.title, description: `${o.duration}, ${o.guests}. ${o.includes.join(', ')}. ${o.pickup}.`, image: SITE + o.image, provider: agency, offers: { '@type': 'Offer', price: o.price, priceCurrency: 'INR', url, description: `Price per ${o.unit}, confirmed for the travel date`, seller: agency } });
 const ride = (name: string, url: string, fares: [string, number][]) => ({ '@type': 'Service', serviceType: 'Taxi service', name, url, provider: agency, areaServed: ['Shimla', 'Chandigarh', 'Manali'], hasOfferCatalog: { '@type': 'OfferCatalog', name: `${name} fares`, itemListElement: fares.map(([n, p]) => ({ '@type': 'Offer', name: n, price: p, priceCurrency: 'INR', seller: agency })) } });
 function extra(route: string, url: string): object[] {
+  const post = POSTS.find(p => p.url === route), editor = { '@type': 'Organization', '@id': `${SITE}/#travelagency`, name: 'Safar Sathi, Shimla', url: `${SITE}/about/#editorial` };
+  if (post) return [{ '@type': 'BlogPosting', '@id': `${url}#article`, headline: post.title, description: post.description, image: SITE + post.image, datePublished: post.published, dateModified: post.updated, author: editor, publisher: agency, mainEntityOfPage: { '@id': `${url}#webpage` }, inLanguage: 'en-IN', articleSection: post.category, keywords: [post.keyword, ...post.secondary].join(', '), wordCount: post.words }];
+  if (route === '/blog/') return [{ '@type': 'Blog', '@id': `${url}#blog`, name: 'Safar Sathi Himachal travel blog', url, publisher: agency, blogPost: POSTS.map(p => ({ '@type': 'BlogPosting', headline: p.title, url: SITE + p.url, datePublished: p.published, dateModified: p.updated, image: SITE + p.image, author: editor })) }];
   const priced = OFFERS.filter(o => o.price !== null), by = (...ids: string[]) => priced.filter(o => ids.includes(o.id)).map(o => trip(o, url));
   const cab = (keys: string[]) => keys.flatMap(k => (TAXI.oneWay[k] ?? TAXI.local[k]).map((f, i) => [`${k.replace('-', ' to ')}, ${TAXI.vehicles[i]}`, f] as [string, number]));
   if (route === '/') return [{ '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'Safar Sathi', alternateName: 'Safar Sathi Shimla', inLanguage: 'en-IN', publisher: agency }, ...priced.map(o => trip(o, url))];
@@ -41,15 +46,15 @@ function extra(route: string, url: string): object[] {
 }
 function tags(route: string, faqs: string[][]): string {
   const m = META[route], url = SITE + (route === '/404.html' ? '/' : route), title = esc(m.t), desc = esc(m.d), img = `${SITE}${m.img}`;
-  if (m.noindex) return `<title>${title}</title><meta name="description" content="${desc}"><meta name="robots" content="noindex,follow">`;
+  if (m.noindex) return `<title>${title}</title><meta name="description" content="${desc}"><meta name="robots" content="noindex,follow">${route === '/404.html' ? '' : `<link rel="canonical" href="${url}">`}`;
   const crumbs = [['Home', `${SITE}/`], ...(m.parent ? [[m.parent[0], SITE + m.parent[1]]] : []), ...(m.crumb ? [[m.crumb, url]] : [])];
   const kind = route === '/contact/' ? 'ContactPage' : route === '/about/' ? 'AboutPage' : 'WebPage';
-  const graph = [ORG, { '@type': kind, '@id': `${url}#webpage`, url, name: m.t, description: m.d, inLanguage: 'en-IN', dateModified: UPDATED, about: agency, primaryImageOfPage: img, ...(crumbs.length > 1 ? { breadcrumb: { '@id': `${url}#breadcrumb` } } : {}) },
+  const graph = [ORG, { '@type': kind, '@id': `${url}#webpage`, url, name: m.t, description: m.d, inLanguage: 'en-IN', dateModified: m.u ?? UPDATED, about: agency, primaryImageOfPage: img, ...(crumbs.length > 1 ? { breadcrumb: { '@id': `${url}#breadcrumb` } } : {}) },
     ...(crumbs.length > 1 ? [{ '@type': 'BreadcrumbList', '@id': `${url}#breadcrumb`, itemListElement: crumbs.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) }] : []),
     ...(faqs.length ? [{ '@type': 'FAQPage', '@id': `${url}#faq`, mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] : []), ...extra(route, url)];
-  return `<title>${title}</title><meta name="description" content="${desc}"><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1"><link rel="canonical" href="${url}"><meta property="og:type" content="website"><meta property="og:locale" content="en_IN"><meta property="og:site_name" content="Safar Sathi"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:url" content="${url}"><meta property="og:image" content="${img}"><meta property="og:image:alt" content="${esc(m.name)} by Safar Sathi, Shimla"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${title}"><meta name="twitter:description" content="${desc}"><meta name="twitter:image" content="${img}"><script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>`;
+  return `<title>${title}</title><meta name="description" content="${desc}"><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1"><link rel="canonical" href="${url}"><meta property="og:type" content="${m.u && route !== '/blog/' && route.startsWith('/blog/') ? 'article' : 'website'}"><meta property="og:locale" content="en_IN"><meta property="og:site_name" content="Safar Sathi"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:url" content="${url}"><meta property="og:image" content="${img}"><meta property="og:image:alt" content="${esc(m.name)} by Safar Sathi, Shimla"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${title}"><meta name="twitter:description" content="${desc}"><meta name="twitter:image" content="${img}"><script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>`;
 }
-export const sitemap = () => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${ROUTES.filter(r => !META[r].noindex).map(r => ` <url><loc>${SITE}${r}</loc><lastmod>${UPDATED}</lastmod></url>`).join('\n')}\n</urlset>\n`;
+export const sitemap = () => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${ROUTES.filter(r => !META[r].noindex).map(r => ` <url><loc>${SITE}${r}</loc><lastmod>${META[r].u ?? UPDATED}</lastmod></url>`).join('\n')}\n</urlset>\n`;
 export function llms(): string {
   const row = (r: string) => `- [${META[r].t}](${SITE}${r}): ${META[r].d}`, pick = (f: (r: string) => boolean) => ROUTES.filter(r => !META[r].noindex && f(r)).map(row).join('\n');
   return `# Safar Sathi, Shimla
@@ -83,10 +88,13 @@ ${[...Object.entries(TAXI.oneWay), ...Object.entries(TAXI.local)].map(([r, f]) =
 - Delhi to Manali: 540 km, 12 to 14 hours
 
 ## Tour pages
-${pick(r => /tour|package|honeymoon|destinations/.test(r))}
+${pick(r => !r.startsWith('/blog') && /tour|package|honeymoon|destinations/.test(r))}
+
+## Travel guides
+${pick(r => r.startsWith('/blog/'))}
 
 ## Taxi pages
-${pick(r => /taxi|cab/.test(r))}
+${pick(r => !r.startsWith('/blog') && /taxi|cab/.test(r))}
 
 ## Hotel pages
 ${pick(r => /hotels/.test(r))}

@@ -5,6 +5,7 @@ import './styles.css';
 import './motion.css';
 import './season.css';
 import './seo.css';
+import './blog.css';
 import type { Now } from './data/season';
 
 const $$ = <T extends Element>(s: string, r: ParentNode = document) => Array.from(r.querySelectorAll<T>(s));
@@ -66,6 +67,13 @@ $$<HTMLElement>('[data-filter]').forEach(g => g.addEventListener('click', e => {
   $$('button', g).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
   $$<HTMLElement>(`[data-group="${g.dataset.filter}"]`).forEach(c => { c.hidden = b.dataset.value !== 'All' && !c.dataset.tags!.split(',').includes(b.dataset.value!); });
 }));
+
+// Blog search works together with the topic buttons
+const find = document.querySelector<HTMLInputElement>('[data-post-search]');
+if (find) { const run = () => { const q = find.value.trim().toLowerCase().split(/\s+/).filter(Boolean), topic = document.querySelector('[data-filter=posts] [aria-pressed=true]')?.getAttribute('data-value') ?? 'All'; let n = 0; const all = $$<HTMLElement>('.posts [data-group=posts]'); all.forEach(c => { const ok = (topic === 'All' || c.dataset.tags === topic) && q.every(w => c.dataset.text!.includes(w)); c.hidden = !ok; if (ok) n++; }); document.querySelector('[data-post-count]')!.textContent = q.length || topic !== 'All' ? (n ? `${n} guide${n > 1 ? 's' : ''} found` : 'No guide found. Try a shorter word, or ask us on WhatsApp.') : ''; };
+  find.addEventListener('input', run); document.querySelector('[data-filter=posts]')?.addEventListener('click', () => setTimeout(run)); }
+document.addEventListener('click', e => { const b = (e.target as Element).closest<HTMLButtonElement>('[data-copy]'); if (b) void navigator.clipboard.writeText(b.dataset.copy!).then(() => { b.textContent = 'Link copied'; setTimeout(() => { b.textContent = 'Copy link'; }, 2000); }, () => { b.textContent = 'Copy did not work'; }); });
+if (matchMedia('(max-width:1100px)').matches) document.querySelector('.toc details')?.removeAttribute('open');
 
 // Add-on total on package cards
 $$<HTMLInputElement>('input[data-addon]').forEach(i => i.addEventListener('change', () => {

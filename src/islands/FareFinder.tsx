@@ -1,4 +1,4 @@
-import { Brand } from '../ui';
+import { Brand } from '../brand';
 import { useEffect, useState } from 'react';
 import { inr, TAXI, wa } from '../data/site';
 
