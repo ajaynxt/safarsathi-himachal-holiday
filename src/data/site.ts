@@ -11,7 +11,7 @@ export const BUSINESS = {
   email: 'safarsathi.india@gmail.com',
   instagram: 'https://www.instagram.com/safar_sathiindia/',
   instagramHandle: '@safar_sathiindia',
-  address: 'The Mall & Victory Tunnel, Shimla, Himachal Pradesh 171001',
+  address: 'New Bus Stand, Tutikandi, Shimla, Himachal Pradesh 171004',
   maps: 'https://maps.google.com/maps?cid=13594533913684591463',
   writeReview: 'https://search.google.com/local/writereview?placeid=ChIJYdzIW5l5BTkRZ8MrTJF8qbw',
   directions: 'https://www.google.com/maps/dir/?api=1&destination=Safar+Sathi+Tours+%26+Travels&destination_place_id=ChIJYdzIW5l5BTkRZ8MrTJF8qbw',

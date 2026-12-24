@@ -21,4 +21,6 @@
 [data-festival=christmas] .season .wrap::before,[data-festival=newyear] .season .wrap::before,[data-festival=diwali] .season .wrap::before{content:"";position:absolute;inset:0 0 auto;height:26px;background:radial-gradient(circle at 50% 17px,#ffe9b8 0 2.5px,#ffc86b66 3.5px,transparent 9px) 0 0/64px 26px,radial-gradient(60px 14px at 50% 0,transparent 97%,#ffffff40 98%,transparent) 0 0/64px 26px;pointer-events:none}
 [data-festival=diwali] .season{background:linear-gradient(100deg,#4a1f12,#2a1230);--a:#ffc86b}[data-festival=valentine] .season{background:linear-gradient(100deg,#6b2536,#3d1524);--a:#ffc9d1}
 [data-festival=holi] .season::before{background:radial-gradient(30% 90% at 12% 10%,#e0568c80,transparent),radial-gradient(28% 90% at 45% 100%,#f7c94866,transparent),radial-gradient(30% 90% at 85% 10%,#4f8fe066,transparent)}
+/* Room for the hanging greeting on small screens. Set before the first paint, so nothing jumps. */
+@media(max-width:900px){:is([data-festival=christmas],[data-festival=newyear]) .hero-home{padding-top:168px}[data-festival=christmas] .hero-form{margin-top:104px}}
 @media(max-width:760px){.season .wrap{grid-template-columns:1fr}.season-act .btn{flex:1 1 auto}}

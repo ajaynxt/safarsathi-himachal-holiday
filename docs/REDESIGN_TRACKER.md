@@ -37,7 +37,7 @@ Published through pull requests 5 and 6. Opened on https://safarsathi.in after p
 ## Open items
 
 - GitHub Pages source needs to be switched to "GitHub Actions" by the owner, then `_config.yml` deleted.
-- The Google listing shows a different address (New Bus Stand, Tutikandi, 171004) from the website (The Mall & Victory Tunnel, 171001).
+- Done 25 December 2026: the website address is now New Bus Stand, Tutikandi, Shimla 171004, the same as the Google listing (confirmed by the owner).
 
 - Live Google reviews need a Google API key. The site links to the Google listing instead.
 - An interactive route map needs a map tile and routing provider. Route pages show an altitude drawing.
