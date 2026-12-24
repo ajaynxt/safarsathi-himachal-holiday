@@ -8,14 +8,16 @@ const REVEALS: [string, string][] = [
   ['.photo-band', 'split'], ['.mag-pic', 'side'], ['.inset-frame', 'side'], ['.gallery.g-c a,.gallery.g-d a', 'curtain'], ['.gallery.g-a a,.gallery.g-b a', 'round'],
   ['.fleet article', 'rise'], ['.pack', 'rise'], ['.tickets article', 'rise'], ['.plan', 'rise'], ['.lines li', 'line'], ['.days li', 'line'], ['.combo-list li', 'line'], ['.cta-in', 'rise'], ['.perkm li', 'rise'],
 ];
+const PHOTO = new Set(['round', 'curtain', 'up', 'split', 'side']);
 export function startReveals() {
   // Positions are read directly: a fully masked picture has no visible area, so an IntersectionObserver would never report it.
   let wait: HTMLElement[] = [], on = false;
   const open = (el: HTMLElement, i: number) => { el.style.setProperty('--i', String(Math.min(i, 5))); el.classList.add('in'); if (el.dataset.rv) setTimeout(() => el.classList.remove('rv', 'in', `rv-${el.dataset.rv}`), 2400); };
-  const check = () => { on = false; const line = innerHeight * .94, due = wait.filter(el => { const r = el.getBoundingClientRect(); return r.top < line || !r.width; }); if (!due.length) return; wait = wait.filter(el => !due.includes(el)); due.forEach((el, i) => open(el, i)); if (!wait.length) removeEventListener('scroll', ask); };
+  const check = () => { on = false; const line = innerHeight * .94, due = wait.filter(el => { const r = el.getBoundingClientRect(); return r.top < line + (PHOTO.has(el.dataset.rv!) ? 90 : 0) || !r.width; }); if (!due.length) return; wait = wait.filter(el => !due.includes(el)); due.forEach((el, i) => open(el, i)); if (!wait.length) removeEventListener('scroll', ask); };
   const ask = () => { if (!on) { on = true; requestAnimationFrame(check); } };
   const below = (el: HTMLElement) => el.getBoundingClientRect().top > innerHeight;
-  const todo = REVEALS.flatMap(([s, k]) => $$(s).filter(below).map(el => [el, k] as const)), heads = $$('.sec h2,.cta h2,.mag h2').filter(below);
+  const phone = matchMedia('(max-width:760px)').matches;
+  const todo = REVEALS.filter(([, k]) => !phone || !PHOTO.has(k)).flatMap(([s, k]) => $$(s).filter(below).map(el => [el, k] as const)), heads = $$('.sec h2,.cta h2,.mag h2').filter(below);
   todo.forEach(([el, k]) => { el.dataset.rv = k; el.classList.add('rv', `rv-${k}`); wait.push(el); });
   heads.forEach(h => {
     $$('.nw', h).forEach(n => n.replaceWith(n.textContent!)); h.normalize();

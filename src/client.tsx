@@ -105,6 +105,12 @@ if (!calm) { const draw = new IntersectionObserver(es => es.forEach(e => { if (e
 document.addEventListener('click', e => { const a = (e.target as Element).closest<HTMLAnchorElement>('a[href^="/"]'); if (a && !e.defaultPrevented && !e.ctrlKey && !e.metaKey && !a.target && !a.dataset.photo) setTimeout(() => document.documentElement.classList.add('leaving'), 250); });
 addEventListener('pageshow', () => document.documentElement.classList.remove('leaving'));
 
+// Once the first screen is ready, photos start loading about four screens before they are reached
+const early = () => { const c = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection; if (c?.saveData) return;
+  const soon = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { (e.target as HTMLImageElement).loading = 'eager'; soon.unobserve(e.target); } }), { rootMargin: '3200px 1200px' });
+  $$<HTMLImageElement>('img[loading=lazy]').forEach(i => soon.observe(i)); };
+if (document.readyState === 'complete') early(); else addEventListener('load', early);
+
 // Motion and seasonal effects load after the page is ready, so they never delay it
 const later = (f: () => void) => 'requestIdleCallback' in window ? requestIdleCallback(f, { timeout: 1500 }) : setTimeout(f, 300);
 const ready = () => later(() => {

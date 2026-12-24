@@ -4,16 +4,20 @@ import { SEASON } from './data/season';
 import { PRICE_DATE } from './data/seo';
 import { BUSINESS, FLEET, PHOTO_CREDITS, wa } from './data/site';
 
-type Variants = Record<string, { src: string; width: number }[]>;
+type Variants = Record<string, { src: string; width: number; tiny?: string }[]>;
 let images: Variants = {};
 export const setImages = (v: Variants) => { images = v; };
 export const srcset = (src: string) => (images[src.replace(/^\//, '')] ?? []).map(v => `${v.src} ${v.width}w`).join(', ');
 
+// Phones have very sharp screens. Asking for a slightly smaller picture there looks the same and loads much sooner.
+export const phoneSizes = (sizes: string) => sizes.includes('max-width:700px') ? sizes : `(max-width:700px) ${Math.round(Number(/([\d.]+)vw/.exec(sizes)?.[1] ?? 100) * .8)}vw, ${sizes}`;
 export function Img({ src, alt, sizes = '100vw', eager, className, style }: { src: string; alt: string; sizes?: string; eager?: boolean; className?: string; style?: CSSProperties }) {
   const v = images[src.replace(/^\//, '')];
   const small = v?.find(x => x.width >= 640) ?? v?.at(-1);
-  return <img src={small?.src ?? src} srcSet={v ? srcset(src) : undefined} sizes={v ? sizes : undefined} alt={alt} className={className} style={style}
-    loading={eager ? 'eager' : 'lazy'} {...{ fetchpriority: eager ? 'high' : src.includes('/hotels/') ? 'low' : undefined }} decoding="async" referrerPolicy={src.startsWith('http') ? 'no-referrer' : undefined} />;
+  // A tiny blurred copy sits behind each photo, so its place is never empty.
+  const tiny = v?.[0].tiny ? { backgroundImage: `url(${v[0].tiny})`, backgroundSize: 'cover', backgroundPosition: 'center' } : undefined;
+  return <img src={small?.src ?? src} srcSet={v ? srcset(src) : undefined} sizes={v ? phoneSizes(sizes) : undefined} alt={alt} className={className} style={tiny || style ? { ...tiny, ...style } : undefined}
+    loading={eager ? 'eager' : 'lazy'} {...{ fetchpriority: eager ? 'high' : undefined }} decoding="async" referrerPolicy={src.startsWith('http') ? 'no-referrer' : undefined} />;
 }
 const paths: Record<string, string> = {
   phone: 'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z',
@@ -122,7 +126,7 @@ export function Profile({ points, label }: { points: [string, number][]; label: 
   </svg><figcaption>{label}. Altitudes are approximate.</figcaption></figure>;
 }
 export const Days = ({ items, className = '' }: { items: string[]; className?: string }) => <ol className={`days ${className}`}>{items.map((x, i) => { const m = /^Day (\d+):\s*(.*)$/.exec(x); return <li key={i}><span className="day">{m ? `Day ${m[1]}` : `Step ${i + 1}`}</span><p>{(t => t[0].toUpperCase() + t.slice(1))(m ? m[2] : x)}</p></li>; })}</ol>;
-export const Gallery = ({ photos, set, className = '' }: { photos: string[]; set: string; className?: string }) => <div className={`gallery ${className}`}>{photos.map((p, i) => <a key={p} href={p} data-photo={`${set} stay photo ${i + 1}`} data-set={set}><Img src={p} alt={`${set} hotel booking photo ${i + 1}`} sizes="(max-width:700px) 46vw, 25vw" /></a>)}</div>;
+export const Gallery = ({ photos, set, className = '' }: { photos: string[]; set: string; className?: string }) => <div className={`gallery ${className}`}>{photos.map((p, i) => <a key={p} href={p} data-photo={`${set} stay photo ${i + 1}`} data-set={set}><Img src={p} alt={`${set} hotel booking photo ${i + 1}`} sizes="(max-width:700px) 36vw, 25vw" /></a>)}</div>;
 const VEHICLE: Record<string, [string, number, number]> = { Hatchback: ['M4 15v-3l5-1 4-4h8l5 5v3h-1M4 15h2m7 0h6', 9, 22], Sedan: ['M2 15v-3l6-1 5-4h9l6 4 6 1v3h-3M2 15h4m7 0h11', 9, 27], 'SUV / MUV': ['M2 15v-4l6-1 4-5h17l3 5v5h-2M2 15h4m7 0h10M20 5v5', 9, 26], Group: ['M3 15V5q0-2 2-2h26l4 6v6h-3M3 15h3m7 0h12M3 9h31M12 3v6M21 3v6', 9, 28] };
 const VehicleIcon = ({ t }: { t: string }) => { const [d, a, b] = VEHICLE[t]; return <svg className="v-ic" viewBox="0 0 38 19" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /><circle cx={a} cy="15" r="3" /><circle cx={b} cy="15" r="3" /></svg>; };
-export const Fleet = ({ items = FLEET }: { items?: typeof FLEET }) => <div className="fleet">{items.map(v => <article key={v.name}><Img src={`/images/fleet/${v.image}`} alt={`${v.name}, example vehicle`} sizes="(max-width:700px) 75vw, 300px" /><div><h3>{v.name}<VehicleIcon t={v.type} /></h3><p>{v.use}</p><dl><div><dt>Seats</dt><dd>{v.seats}</dd></div><div><dt>Luggage</dt><dd>{v.bags}</dd></div></dl><p className="fleet-foot">{v.rate ? <strong>₹{v.rate}/km <small>round trip</small></strong> : <strong>Get a quote</strong>}<a href={wa(`Hello Safar Sathi, I would like to enquire about the ${v.name} for my trip.${v.rate ? ` Displayed round-trip rate: ₹${v.rate}/km. Please confirm final fare.` : ''}`)} target="_blank" rel="noopener noreferrer" aria-label={`Enquire about ${v.name} on WhatsApp`}>Enquire</a></p></div></article>)}</div>;
+export const Fleet = ({ items = FLEET }: { items?: typeof FLEET }) => <div className="fleet">{items.map(v => <article key={v.name}><Img src={`/images/fleet/${v.image}`} alt={`${v.name}, example vehicle`} sizes="(max-width:700px) 60vw, 300px" /><div><h3>{v.name}<VehicleIcon t={v.type} /></h3><p>{v.use}</p><dl><div><dt>Seats</dt><dd>{v.seats}</dd></div><div><dt>Luggage</dt><dd>{v.bags}</dd></div></dl><p className="fleet-foot">{v.rate ? <strong>₹{v.rate}/km <small>round trip</small></strong> : <strong>Get a quote</strong>}<a href={wa(`Hello Safar Sathi, I would like to enquire about the ${v.name} for my trip.${v.rate ? ` Displayed round-trip rate: ₹${v.rate}/km. Please confirm final fare.` : ''}`)} target="_blank" rel="noopener noreferrer" aria-label={`Enquire about ${v.name} on WhatsApp`}>Enquire</a></p></div></article>)}</div>;
