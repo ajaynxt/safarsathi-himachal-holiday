@@ -1,0 +1,90 @@
+import type { ReactNode, CSSProperties } from 'react';
+import { BUSINESS, FLEET, PHOTO_CREDITS, wa } from './data/site';
+
+type Variants = Record<string, { src: string; width: number }[]>;
+let images: Variants = {};
+export const setImages = (v: Variants) => { images = v; };
+export const srcset = (src: string) => (images[src.replace(/^\//, '')] ?? []).map(v => `${v.src} ${v.width}w`).join(', ');
+
+export function Img({ src, alt, sizes = '100vw', eager, className, style }: { src: string; alt: string; sizes?: string; eager?: boolean; className?: string; style?: CSSProperties }) {
+  const v = images[src.replace(/^\//, '')];
+  const small = v?.find(x => x.width >= 640) ?? v?.at(-1);
+  return <img src={small?.src ?? src} srcSet={v ? srcset(src) : undefined} sizes={v ? sizes : undefined} alt={alt} className={className} style={style}
+    loading={eager ? 'eager' : 'lazy'} {...{ fetchpriority: eager ? 'high' : src.includes('/hotels/') ? 'low' : undefined }} decoding="async" referrerPolicy={src.startsWith('http') ? 'no-referrer' : undefined} />;
+}
+const paths: Record<string, string> = {
+  phone: 'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z',
+  chat: 'M4 20l1.4-4.2A8 8 0 1 1 8.500 18.800z', route: 'M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM8 17h7a3.500 3.500 0 0 0 0-7H9a3 3 0 0 1 0-6h7',
+  menu: 'M4 7h16M4 12h16M4 17h10', pin: 'M12 21s7-6.500 7-11.500a7 7 0 1 0-14 0C5 14.500 12 21 12 21zM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z', star: 'M12 3.500l2.600 5.400 5.900.800-4.300 4.100 1 5.900-5.200-2.800-5.200 2.800 1-5.900L3.500 9.700l5.900-.800z',
+};
+export const Icon = ({ n }: { n: string }) => <svg className="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[n]} /></svg>;
+
+export const WA = ({ msg, children, className = 'btn btn-green' }: { msg: string; children: ReactNode; className?: string }) => <a className={className} href={wa(msg)} target="_blank" rel="noopener noreferrer"><Icon n="chat" />{children}</a>;
+export const Call = ({ i = 0, className = 'btn btn-glass', children }: { i?: number; className?: string; children?: ReactNode }) => <a className={className} href={`tel:${BUSINESS.phones[i].number}`}><Icon n="phone" />{children ?? BUSINESS.phones[i].display}</a>;
+
+const NAV: [string, [string, string, string][]][] = [
+  ['Tours', [['/shimla-manali-tour/', 'Shimla and Manali', 'The classic 6-day road trip'], ['/spiti-valley-tour/', 'Spiti Valley', 'High villages and monasteries'], ['/himachal-tour-packages/', 'All Himachal tours', 'Routes across the state'], ['/kashmir-tour-packages/', 'Kashmir', 'Couple, group and houseboat plans'], ['/ladakh-tour-packages/', 'Ladakh', 'Leh, Nubra and Pangong'], ['/kerala-tour-packages/', 'Kerala', 'Tea hills and backwaters'], ['/honeymoon-packages/', 'Honeymoon', 'Private trips for two'], ['/india-tour-packages/', 'All India tours', 'Beyond the Himalaya']]],
+  ['Hotels', [['/shimla-hotels/', 'Shimla', 'Near Mall Road and Kufri'], ['/manali-hotels/', 'Manali', 'Riverside and valley views'], ['/amritsar-hotels/', 'Amritsar', 'Close to the Golden Temple'], ['/srinagar-hotels/', 'Srinagar', 'Hotels and houseboats'], ['/hotels/', 'All hotels', 'Compare every city']]],
+  ['Taxi', [['/shimla-taxi-service/', 'Shimla taxi', 'Kufri, Manali, Chandigarh'], ['/chandigarh-taxi-service/', 'Chandigarh taxi', 'To Shimla and Manali'], ['/manali-taxi-service/', 'Manali taxi', 'Solang and transfers'], ['/himachal-taxi-service/', 'All fares', 'Every route and vehicle']]],
+];
+
+export function Nav() {
+  return <>
+    <a className="skip" href="#main">Skip to content</a>
+    <header className="nav"><div className="nav-in glass">
+      <a className="logo" href="/" aria-label="Safar Sathi home"><img src="/images/logo.png" srcSet={srcset('/images/logo.png') || undefined} sizes="120px" alt="Safar Sathi" width="120" height="60" /></a>
+      <nav aria-label="Main">{NAV.map(([t, items]) => <details key={t}><summary>{t}</summary><div className="mega"><ul>{items.map(([h, n, d]) => <li key={h}><a href={h}><b>{n}</b><span>{d}</span></a></li>)}</ul></div></details>)}
+        <a href="/destinations/">Destinations</a><a href="/contact/">Contact</a></nav>
+      <a className="nav-call" href={`tel:${BUSINESS.phones[0].number}`}><Icon n="phone" />{BUSINESS.phones[0].display}</a>
+      <a className="btn btn-main nav-cta" href="/plan-my-trip/">Plan my trip</a>
+      <button className="nav-menu" type="button" data-menu-open aria-label="Open menu" aria-haspopup="dialog"><Icon n="menu" /></button>
+    </div></header>
+    <dialog id="menu" className="drawer" aria-label="Menu">
+      <div className="drawer-in"><button className="drawer-x" type="button" data-close aria-label="Close menu">×</button>
+        <a className="drawer-home" href="/">Home</a>
+        {NAV.map(([t, items]) => <details key={t}><summary>{t}</summary><ul>{items.map(([h, n]) => <li key={h}><a href={h}>{n}</a></li>)}</ul></details>)}
+        <a href="/destinations/">Destinations</a><a href="/contact/">Contact</a>
+        <a className="btn btn-main" href="/plan-my-trip/">Plan my trip</a><Call className="btn btn-line" />
+      </div></dialog>
+  </>;
+}
+
+export function Footer() {
+  return <footer className="foot"><div className="wrap">
+    <div className="foot-top">
+      <div><a className="foot-logo" href="/"><img src="/images/logo.png" srcSet={srcset('/images/logo.png') || undefined} sizes="150px" alt="Safar Sathi" width="150" height="75" loading="lazy" /></a>
+        <p>Himachal trips, hotels and private taxis, planned around your dates and budget.</p>
+        <p className="foot-addr"><Icon n="pin" />{BUSINESS.address}</p>
+        <p><a href={BUSINESS.maps} target="_blank" rel="noopener noreferrer">Find us on Google Maps</a></p></div>
+      {NAV.map(([t, items]) => <nav key={t} aria-label={`${t} pages`}><h2>{t}</h2><ul>{items.map(([h, n]) => <li key={h}><a href={h}>{n}</a></li>)}</ul></nav>)}
+    </div>
+    <ul className="foot-phones">{BUSINESS.phones.map(p => <li key={p.number}><a href={`tel:${p.number}`}>{p.display}</a><span>{p.role}</span></li>)}<li><a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a><span>Email</span></li><li><a href={BUSINESS.instagram} target="_blank" rel="noopener noreferrer">{BUSINESS.instagramHandle}</a><span>Instagram</span></li></ul>
+    <details className="credits"><summary>Photo credits</summary><ul>{PHOTO_CREDITS.map(([t, a, l, h]) => <li key={t}>{t}: <a href={h} target="_blank" rel="noopener noreferrer">{a}</a>, {l}, resized</li>)}<li>Rajasthan, Goa, Kaziranga and Delhi: Brijesh Gosai, Sajeev0101, Laavanya Sharma and Pavan2512, CC BY-SA 4.0, Wikimedia Commons. Uttarakhand: Unsplash.</li></ul></details>
+    <div className="foot-end"><p>© 2026 Safar Sathi. All rights reserved.</p><p><a href="/privacy/">Privacy notice</a></p><p>Website by <a href="https://ajaynxt.com" target="_blank" rel="noopener noreferrer">AJAYNXT</a></p></div>
+  </div></footer>;
+}
+export const ActionBar = ({ plan = '/plan-my-trip/' }: { plan?: string }) => <div className="bar glass"><a href={`tel:${BUSINESS.phones[0].number}`}><Icon n="phone" />Call</a><a href={wa('Hello Safar Sathi, I would like to enquire about a trip.')} target="_blank" rel="noopener noreferrer"><Icon n="chat" />WhatsApp</a><a className="bar-main" href={plan}><Icon n="route" />Enquire</a></div>;
+
+export const Crumbs = ({ items }: { items: [string, string?][] }) => <nav className="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li>{items.map(([n, h]) => <li key={n}>{h ? <a href={h}>{n}</a> : <span aria-current="page">{n}</span>}</li>)}</ol></nav>;
+
+export function Faqs({ items, open }: { items: string[][]; open?: boolean }) {
+  return <div className="faqs">{items.map(([q, a], i) => <details key={q} open={open && i === 0}><summary><h3>{q}</h3></summary><p>{a}</p></details>)}</div>;
+}
+export function Cta({ title, text, msg, image, label = 'Get a travel quote' }: { title: string; text: string; msg: string; image: string; label?: string }) {
+  return <section className="cta"><Img src={image} alt="" sizes="100vw" /><div className="wrap"><div className="cta-in glass-dark"><h2>{title}</h2><p>{text}</p><div className="actions"><WA msg={msg} className="btn btn-main">{label}</WA><a className="btn btn-glass" href="/plan-my-trip/">Build my own plan</a></div></div></div></section>;
+}
+
+// The altitude of the road, stop by stop: the one drawing every route page shares.
+export function Profile({ points, label }: { points: [string, number][]; label: string }) {
+  const W = 1000, H = 300, L = 60, R = 60, T = 62, B = 46;
+  const max = Math.max(...points.map(p => p[1])), min = Math.min(...points.map(p => p[1])), span = Math.max(300, max - min);
+  const xy = points.map(([, m], i) => [L + (W - L - R) * (points.length > 1 ? i / (points.length - 1) : .5), T + (H - T - B) * (1 - (m - min) / span)]);
+  const line = xy.map(([x, y], i) => { if (!i) return `M${x} ${y}`; const [px, py] = xy[i - 1], c = (x - px) / 2; return `C${px + c} ${py} ${x - c} ${y} ${x} ${y}`; }).join('');
+  return <figure className="profile" tabIndex={0} aria-label={`${label}. Scroll sideways on small screens.`}><svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${label}: ${points.map(([n, m]) => `${n} ${m} metres`).join(', ')}`}>
+    <path className="p-area" d={`${line}L${xy.at(-1)![0]} ${H - B + 22}L${xy[0][0]} ${H - B + 22}Z`} /><path className="p-line" pathLength={1} d={line} />
+    {xy.map(([x, y], i) => <g key={i}><line x1={x} x2={x} y1={y + 8} y2={H - B + 22} className="p-drop" /><circle cx={x} cy={y} r="6" /><text x={x} y={y - 32} className="p-name">{points[i][0]}</text><text x={x} y={y - 15} className="p-alt">{points[i][1].toLocaleString('en-IN')} m</text></g>)}
+  </svg><figcaption>{label}. Altitudes are approximate.</figcaption></figure>;
+}
+export const Days = ({ items, className = '' }: { items: string[]; className?: string }) => <ol className={`days ${className}`}>{items.map((x, i) => { const m = /^Day (\d+):\s*(.*)$/.exec(x); return <li key={i}><span className="day">{m ? `Day ${m[1]}` : `Step ${i + 1}`}</span><p>{(t => t[0].toUpperCase() + t.slice(1))(m ? m[2] : x)}</p></li>; })}</ol>;
+export const Gallery = ({ photos, set, className = '' }: { photos: string[]; set: string; className?: string }) => <div className={`gallery ${className}`}>{photos.map((p, i) => <a key={p} href={p} data-photo={`${set} stay photo ${i + 1}`} data-set={set}><Img src={p} alt={`${set} stay photo ${i + 1}`} sizes="(max-width:700px) 46vw, 25vw" /></a>)}</div>;
+export const Fleet = ({ items = FLEET }: { items?: typeof FLEET }) => <div className="fleet">{items.map(v => <article key={v.name}><Img src={`/images/fleet/${v.image}`} alt={`${v.name}, example vehicle`} sizes="(max-width:700px) 75vw, 300px" /><div><h3>{v.name}</h3><p>{v.use}</p><dl><div><dt>Seats</dt><dd>{v.seats}</dd></div><div><dt>Luggage</dt><dd>{v.bags}</dd></div></dl><p className="fleet-foot">{v.rate ? <strong>₹{v.rate}/km <small>round trip</small></strong> : <strong>Get a quote</strong>}<a href={wa(`Hello Safar Sathi, I would like to enquire about the ${v.name} for my trip.${v.rate ? ` Displayed round-trip rate: ₹${v.rate}/km. Please confirm final fare.` : ''}`)} target="_blank" rel="noopener noreferrer" aria-label={`Enquire about ${v.name} on WhatsApp`}>Enquire</a></p></div></article>)}</div>;
