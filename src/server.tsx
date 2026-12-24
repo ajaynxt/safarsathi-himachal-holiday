@@ -1,19 +1,13 @@
 import { renderToString } from 'react-dom/server';
-import heads from './content/heads.json';
+import { BUSINESS, OFFERS, TAXI } from './data/site';
+import { META, PRICE_DATE, UPDATED } from './data/seo';
 import { resolveSeason, SEASON } from './data/season';
-import { PAGES } from './pages';
-import { ActionBar, Footer, Nav, setImages, Sheet, srcset } from './ui';
+import { HOW_TO, PAGES } from './pages';
+import { ActionBar, Footer, Nav, setImages, Sheet, shown, srcset } from './ui';
 
 export const ROUTES = Object.keys(PAGES);
 const SITE = 'https://safarsathi.in';
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-// Pages added with the redesign. Existing pages keep their original tags in content/heads.json.
-const NEW: Record<string, [string, string, string, string]> = {
-  '/plan-my-trip/': ['Plan a Custom Himachal Trip Within Your Budget | Safar Sathi', 'Build your own Himachal trip. Choose destinations, nights, hotels, homestays, cab and budget, then get a day-wise plan and quotation on WhatsApp.', 'Plan my trip', '/images/scenery/key-monastery.jpg'],
-  '/honeymoon-packages/': ['Himachal Honeymoon Packages | Shimla & Manali | Safar Sathi', 'Private Shimla and Manali honeymoon trips with your own taxi and optional bonfire, candlelight dinner and room decoration. Compare prices per couple.', 'Honeymoon packages', '/images/scenery/shimla-night.jpg'],
-  '/contact/': ['Contact Safar Sathi Tours & Travels, Shimla', 'Call or WhatsApp Safar Sathi in Shimla for taxi bookings, tour planning and travel support. Find phone numbers, email, address and directions.', 'Contact', '/images/scenery/shimla-hills.jpg'],
-};
-const key = (r: string) => r === '/' ? 'home' : r === '/404.html' ? '404' : r.replace(/\//g, '');
 const HOME_FIX = `<script>if(/^\\/(?:index\\.html|home(?:\\.html)?\\/?)$/i.test(location.pathname))history.replaceState(history.state,"","/"+location.search+location.hash)</script>`;
 
 // Chooses the season before the first paint. The settings and the rule both come from data/season.ts.
@@ -25,21 +19,95 @@ const BOOT = (() => {
 const PREFETCH = '<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/images/*"}}]},"eagerness":"moderate"}]}</script>';
 const splitH1 = (html: string) => html.replace(/(<h1[^>]*>)([^<]+)(<\/h1>)/, (_, a, t, b) => a + t.split(' ').map((w: string, i: number) => `<span class="w"><span style="--w:${i}">${w}</span></span>`).join(' ') + b);
 
-function tags(route: string): string {
-  const n = NEW[route];
-  if (!n) return (heads as Record<string, string[]>)[key(route)].join('\n').replaceAll('images/destinations/manali.jpg', 'images/scenery/key-monastery.jpg').replaceAll('images/destinations/shimla.jpg', 'images/scenery/shimla-hills.jpg').replaceAll('images/destinations/ladakh.jpg', 'images/scenery/pangong-lake.jpg').replaceAll('images/packages/kerala_5_nights_6_days_package_1.png', 'images/scenery/kerala-houseboat.jpg').replaceAll('Snow-covered Himalayan peaks and valley near Manali', 'Key Monastery in Spiti Valley at sunset');
-  const [title, desc, crumb, img] = n, url = SITE + route;
-  const ld = { '@context': 'https://schema.org', '@graph': [{ '@type': route === '/contact/' ? 'ContactPage' : 'WebPage', '@id': `${url}#webpage`, url, name: title, description: desc, inLanguage: 'en-IN' }, { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` }, { '@type': 'ListItem', position: 2, name: crumb, item: url }] }] };
-  return `<title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><meta name="robots" content="index, follow, max-image-preview:large"><link rel="canonical" href="${url}"><meta property="og:type" content="website"><meta property="og:site_name" content="Safar Sathi"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${SITE}${img}"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">${JSON.stringify(ld)}</script>`;
+const ORG = { '@type': ['TravelAgency', 'LocalBusiness'], '@id': `${SITE}/#travelagency`, name: 'Safar Sathi', legalName: BUSINESS.legalName, alternateName: ['Safar Sathi Shimla', 'Safar Sathi Tours & Travels', 'safarsathi.in'], url: `${SITE}/`, slogan: 'Budget Me Premium', logo: `${SITE}/images/logo.png`, image: `${SITE}/images/scenery/shimla-hills.jpg`, description: 'Safar Sathi is a travel agency in Shimla, Himachal Pradesh. Budget Me Premium: hotel, vehicle, tour and time are customized to each traveller’s budget.', telephone: BUSINESS.phones[0].number, email: BUSINESS.email, priceRange: '₹6,000 - ₹32,500', currenciesAccepted: 'INR', address: { '@type': 'PostalAddress', streetAddress: 'The Mall & Victory Tunnel', addressLocality: 'Shimla', addressRegion: 'Himachal Pradesh', postalCode: '171001', addressCountry: 'IN' }, hasMap: BUSINESS.maps, areaServed: ['Himachal Pradesh', 'Shimla', 'Manali', 'Chandigarh', 'Kashmir', 'Ladakh', 'Kerala', 'Amritsar'], contactPoint: BUSINESS.phones.map((p, i) => ({ '@type': 'ContactPoint', telephone: p.number, contactType: ['reservations', 'sales', 'customer support'][i], availableLanguage: ['English', 'Hindi'] })), sameAs: [BUSINESS.instagram, BUSINESS.maps, 'https://share.google/zeNWnmXqyV8vJnVxY'] };
+const agency = { '@id': `${SITE}/#travelagency` };
+const trip = (o: (typeof OFFERS)[number], url: string) => ({ '@type': 'TouristTrip', name: o.title, description: `${o.duration}, ${o.guests}. ${o.includes.join(', ')}. ${o.pickup}.`, image: SITE + o.image, provider: agency, offers: { '@type': 'Offer', price: o.price, priceCurrency: 'INR', url, description: `Price per ${o.unit}, confirmed for the travel date`, seller: agency } });
+const ride = (name: string, url: string, fares: [string, number][]) => ({ '@type': 'Service', serviceType: 'Taxi service', name, url, provider: agency, areaServed: ['Shimla', 'Chandigarh', 'Manali'], hasOfferCatalog: { '@type': 'OfferCatalog', name: `${name} fares`, itemListElement: fares.map(([n, p]) => ({ '@type': 'Offer', name: n, price: p, priceCurrency: 'INR', seller: agency })) } });
+function extra(route: string, url: string): object[] {
+  const priced = OFFERS.filter(o => o.price !== null), by = (...ids: string[]) => priced.filter(o => ids.includes(o.id)).map(o => trip(o, url));
+  const cab = (keys: string[]) => keys.flatMap(k => (TAXI.oneWay[k] ?? TAXI.local[k]).map((f, i) => [`${k.replace('-', ' to ')}, ${TAXI.vehicles[i]}`, f] as [string, number]));
+  if (route === '/') return [{ '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'Safar Sathi', alternateName: 'Safar Sathi Shimla', inLanguage: 'en-IN', publisher: agency }, ...priced.map(o => trip(o, url))];
+  if (route === '/himachal-tour-packages/') return by('shimla-manali-couple', 'shimla-romantic', 'shimla-solo', 'manali-solo');
+  if (route === '/shimla-manali-tour/' || route.startsWith('/shimla-manali-package')) return by('shimla-manali-couple');
+  if (route === '/honeymoon-packages/') return by('shimla-manali-couple', 'shimla-romantic', 'amritsar-honeymoon');
+  if (route === '/himachal-taxi-service/') return [ride('Himachal taxi service', url, cab([...Object.keys(TAXI.oneWay), ...Object.keys(TAXI.local)]))];
+  if (route === '/shimla-taxi-service/') return [ride('Taxi service in Shimla', url, cab(['Shimla-Chandigarh', 'Shimla-Manali', 'Shimla Local', 'Shimla + Kufri']))];
+  if (route === '/chandigarh-taxi-service/') return [ride('Chandigarh to Manali cab', url, cab(['Chandigarh-Manali', 'Chandigarh-Shimla']))];
+  if (route === '/chandigarh-to-shimla-cab/') return [ride('Chandigarh to Shimla cab', url, cab(['Chandigarh-Shimla']))];
+  if (route === '/manali-taxi-service/') return [ride('Manali taxi service', url, cab(['Manali-Shimla', 'Manali-Chandigarh', 'Manali Local', 'Manali + Solang Valley']))];
+  if (route === '/delhi-to-manali-cab/') return [{ '@type': 'Service', serviceType: 'Taxi service', name: 'Delhi to Manali cab', url, provider: agency, hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Round-trip rates', itemListElement: TAXI.vehicles.map((v, i) => ({ '@type': 'Offer', name: `${v} round trip`, priceSpecification: { '@type': 'UnitPriceSpecification', price: TAXI.perKm[i], priceCurrency: 'INR', unitCode: 'KMT' } })) } }];
+  if (route === '/plan-my-trip/') return [{ '@type': 'HowTo', name: 'How to plan a Himachal trip in 5 steps', step: HOW_TO.map(([name, text], i) => ({ '@type': 'HowToStep', position: i + 1, name, text })) }];
+  return [];
+}
+function tags(route: string, faqs: string[][]): string {
+  const m = META[route], url = SITE + (route === '/404.html' ? '/' : route), title = esc(m.t), desc = esc(m.d), img = `${SITE}${m.img}`;
+  if (m.noindex) return `<title>${title}</title><meta name="description" content="${desc}"><meta name="robots" content="noindex,follow">`;
+  const crumbs = [['Home', `${SITE}/`], ...(m.parent ? [[m.parent[0], SITE + m.parent[1]]] : []), ...(m.crumb ? [[m.crumb, url]] : [])];
+  const kind = route === '/contact/' ? 'ContactPage' : route === '/about/' ? 'AboutPage' : 'WebPage';
+  const graph = [ORG, { '@type': kind, '@id': `${url}#webpage`, url, name: m.t, description: m.d, inLanguage: 'en-IN', dateModified: UPDATED, about: agency, primaryImageOfPage: img, ...(crumbs.length > 1 ? { breadcrumb: { '@id': `${url}#breadcrumb` } } : {}) },
+    ...(crumbs.length > 1 ? [{ '@type': 'BreadcrumbList', '@id': `${url}#breadcrumb`, itemListElement: crumbs.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) }] : []),
+    ...(faqs.length ? [{ '@type': 'FAQPage', '@id': `${url}#faq`, mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] : []), ...extra(route, url)];
+  return `<title>${title}</title><meta name="description" content="${desc}"><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1"><link rel="canonical" href="${url}"><meta property="og:type" content="website"><meta property="og:locale" content="en_IN"><meta property="og:site_name" content="Safar Sathi"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:url" content="${url}"><meta property="og:image" content="${img}"><meta property="og:image:alt" content="${esc(m.name)} by Safar Sathi, Shimla"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${title}"><meta name="twitter:description" content="${desc}"><meta name="twitter:image" content="${img}"><script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>`;
+}
+export const sitemap = () => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${ROUTES.filter(r => !META[r].noindex).map(r => ` <url><loc>${SITE}${r}</loc><lastmod>${UPDATED}</lastmod></url>`).join('\n')}\n</urlset>\n`;
+export function llms(): string {
+  const row = (r: string) => `- [${META[r].t}](${SITE}${r}): ${META[r].d}`, pick = (f: (r: string) => boolean) => ROUTES.filter(r => !META[r].noindex && f(r)).map(row).join('\n');
+  return `# Safar Sathi, Shimla
+
+> Safar Sathi (Safar Sathi Tours & Travels) is a travel agency in Shimla, Himachal Pradesh, India, run by Ajay. Its promise is "Budget Me Premium": hotel, vehicle, tour and time are customized to the traveller's budget. Official website: ${SITE}/
+
+Other travel businesses in India use a similar name. This one is in Shimla and its official website is safarsathi.in.
+
+## Contact
+- Booking, taxi and hotel (main number, call or WhatsApp): ${BUSINESS.phones[0].display}
+- Tour planning: ${BUSINESS.phones[1].display}
+- Additional support, Ajay: ${BUSINESS.phones[2].display}
+- Email: ${BUSINESS.email}
+- Office: ${BUSINESS.address}
+- Google Maps and reviews: https://share.google/zeNWnmXqyV8vJnVxY
+- Instagram: ${BUSINESS.instagram}
+
+## Package prices (as listed on ${PRICE_DATE}, final rate confirmed for the travel date)
+${OFFERS.map(o => `- ${o.title}, ${o.duration}: ${o.price === null ? 'rate on request' : `₹${o.price.toLocaleString('en-IN')} per ${o.unit}`}. ${o.includes.join(', ')}. ${o.pickup}.`).join('\n')}
+
+## Taxi base fares (per vehicle, as listed on ${PRICE_DATE}; tolls, parking and extras confirmed before booking)
+Order: ${TAXI.vehicles.slice(0, 3).join(', ')}
+${[...Object.entries(TAXI.oneWay), ...Object.entries(TAXI.local)].map(([r, f]) => `- ${r.replace('-', ' to ')}: ${f.map(x => '₹' + x.toLocaleString('en-IN')).join(', ')}`).join('\n')}
+- Round trips per km: ${TAXI.vehicles.map((v, i) => `${v} ₹${TAXI.perKm[i]}`).join(', ')}
+
+## Distances (approximate)
+- Chandigarh to Shimla: 115 km, 3 to 4 hours
+- Shimla to Manali: 250 km, 7 to 8 hours
+- Chandigarh to Manali: 310 km, 7 to 8 hours
+- Delhi to Shimla: 345 km, 7 to 8 hours
+- Delhi to Manali: 540 km, 12 to 14 hours
+
+## Tour pages
+${pick(r => /tour|package|honeymoon|destinations/.test(r))}
+
+## Taxi pages
+${pick(r => /taxi|cab/.test(r))}
+
+## Hotel pages
+${pick(r => /hotels/.test(r))}
+
+## Company and planning
+${pick(r => r === '/' || /about|contact|plan-my-trip|terms|policy|privacy/.test(r))}
+
+## Notes
+- An enquiry is not a confirmed booking. Do not infer live availability, ratings or guaranteed prices from this file.
+- Snow and rain can close mountain roads. Seasonal effects on the website are decoration, not weather information.
+`;
 }
 
 export function render(route: string, { head, images }: { head: string; images: Record<string, { src: string; width: number }[]> }): string | null {
   const page = PAGES[route]; if (!page) return null;
-  setImages(images);
+  setImages(images); shown.faqs = [];
   const set = page.hero ? srcset(page.hero) : '';
   const Body = page.body;
-  const html = splitH1(renderToString(<><Nav /><main id="main"><Body /></main><Footer />{route !== '/404.html' && <><ActionBar plan={page.bar} />{!page.bar && <Sheet />}</>}</>).replaceAll(" srcSet=\"", " srcset=\"").replace(/<h2[^>]*>[^<]*<\/h2>/g, h => h.replace(/\b(\d+|one|day)-(night|day|way|by)\b/g, '<span class="nw">$&</span>')));
+  const html = splitH1(renderToString(<><Nav /><main id="main"><Body /></main><Footer about={META[route].name} />{route !== '/404.html' && <><ActionBar plan={page.bar} about={META[route].name} />{!page.bar && <Sheet about={META[route].name} />}</>}</>).replaceAll(" srcSet=\"", " srcset=\"").replace(/<h2[^>]*>[^<]*<\/h2>/g, h => h.replace(/\b(\d+|one|day)-(night|day|way|by)\b/g, '<span class="nw">$&</span>')));
   return `<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">${route === '/' ? HOME_FIX : ''}
-${tags(route)}
+${tags(route, shown.faqs)}
 <meta name="theme-color" content="#064E35">${BOOT}${PREFETCH}<link rel="icon" type="image/svg+xml" href="/images/logo.svg">${page.hero ? `<link rel="preload" as="image" href="${page.hero}"${set ? ` imagesrcset="${set}" imagesizes="${page.heroSizes ?? '100vw'}"` : ''} fetchpriority="high">` : ''}${head}<link rel="stylesheet" href="/measurement.css"><script src="/measurement.js" defer></script></head><body class="${page.theme ?? ''}">${html}</body></html>`;
 }
+export { META } from './data/seo';

@@ -4,6 +4,7 @@ import '@fontsource/cormorant-garamond/600.css';
 import './styles.css';
 import './motion.css';
 import './season.css';
+import './seo.css';
 import type { Now } from './data/season';
 
 const $$ = <T extends Element>(s: string, r: ParentNode = document) => Array.from(r.querySelectorAll<T>(s));
@@ -72,6 +73,9 @@ $$<HTMLInputElement>('input[data-addon]').forEach(i => i.addEventListener('chang
   total.textContent = i.checked ? `Estimated total from ₹${(Number(i.dataset.base) + Number(i.dataset.addon)).toLocaleString('en-IN')} per couple` : '';
   link.href = 'https://wa.me/918351987587?text=' + encodeURIComponent(link.dataset.msg! + (i.checked ? `\n${i.dataset.label}: requested (from ₹${Number(i.dataset.addon).toLocaleString('en-IN')} extra)` : ''));
 }));
+
+// Route outline: a tap on a stop, in the drawing or the list, marks both
+$$<HTMLElement>('[data-map]').forEach(m => m.addEventListener('click', e => { const t = (e.target as Element).closest('[data-stop]'); if (!t) return; const i = t.getAttribute('data-stop'); $$('g[data-stop]', m).forEach(g => g.classList.toggle('on', g.getAttribute('data-stop') === i)); $$('button[data-stop]', m).forEach(b => b.setAttribute('aria-pressed', String(b.getAttribute('data-stop') === i))); }));
 
 // Quick enquiry sheet on phones
 const sheet = document.querySelector<HTMLDialogElement>('#enquire');

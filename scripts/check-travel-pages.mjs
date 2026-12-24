@@ -17,3 +17,4 @@ assert(existsSync('dist/measurement.js'));assert(existsSync('dist/privacy/index.
 for(const p of pages){const html=read(p);assert.equal((html.match(/<h1[ >]/g)||[]).length,1,'One H1 expected '+p);assert(/<title>[^<]{10,}/.test(html)&&/name="description"/.test(html),'Metadata missing '+p);
 for(const [,href] of html.matchAll(/href="([\/#][^"]*)"/g)){const [path,hash]=href.split('#');const target=(path||p).split('?')[0];const file='dist'+(target.endsWith('/')?target+'index.html':target);assert(existsSync(file),'Broken link '+href+' on '+p);if(hash&&target.endsWith('/'))assert(read(target).includes('id="'+hash+'"'),'Missing section '+href+' on '+p);}}
 console.log('Links, headings and metadata validated on '+pages.length+' pages');}
+await import('./check-seo.mjs');

@@ -2,7 +2,7 @@
 import fs from 'node:fs/promises';
 import { existsSync, readdirSync } from 'node:fs';
 import path from 'node:path';
-import { render, ROUTES } from '../.ssr/server.js';
+import { llms, render, ROUTES, sitemap } from '../.ssr/server.js';
 const manifest = JSON.parse(await fs.readFile('dist/.vite/manifest.json', 'utf8'));
 const entry = manifest['src/client.tsx'];
 const photos = 'dist/images/optimized/manifest.json';
@@ -14,5 +14,6 @@ for (const route of ROUTES) {
   await fs.mkdir(path.dirname(file), { recursive: true });
   await fs.writeFile(file, render(route, { head, images }));
 }
+await fs.writeFile('dist/sitemap.xml', sitemap()); await fs.writeFile('dist/llms.txt', llms());
 await fs.rm('dist/.vite', { recursive: true, force: true });
 console.log(`Rendered ${ROUTES.length} pages`);

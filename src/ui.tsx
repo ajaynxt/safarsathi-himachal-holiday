@@ -1,5 +1,6 @@
 import type { ReactNode, CSSProperties } from 'react';
 import { SEASON } from './data/season';
+import { PRICE_DATE } from './data/seo';
 import { BUSINESS, FLEET, PHOTO_CREDITS, wa } from './data/site';
 
 type Variants = Record<string, { src: string; width: number }[]>;
@@ -26,7 +27,7 @@ export const Call = ({ i = 0, className = 'btn btn-glass', children }: { i?: num
 const NAV: [string, [string, string, string][]][] = [
   ['Tours', [['/shimla-manali-tour/', 'Shimla and Manali', 'The classic 6-day road trip'], ['/spiti-valley-tour/', 'Spiti Valley', 'High villages and monasteries'], ['/himachal-tour-packages/', 'All Himachal tours', 'Routes across the state'], ['/kashmir-tour-packages/', 'Kashmir', 'Couple, group and houseboat plans'], ['/ladakh-tour-packages/', 'Ladakh', 'Leh, Nubra and Pangong'], ['/kerala-tour-packages/', 'Kerala', 'Tea hills and backwaters'], ['/honeymoon-packages/', 'Honeymoon', 'Private trips for two'], ['/india-tour-packages/', 'All India tours', 'Beyond the Himalaya']]],
   ['Hotels', [['/shimla-hotels/', 'Shimla', 'Near Mall Road and Kufri'], ['/manali-hotels/', 'Manali', 'Riverside and valley views'], ['/amritsar-hotels/', 'Amritsar', 'Close to the Golden Temple'], ['/srinagar-hotels/', 'Srinagar', 'Hotels and houseboats'], ['/hotels/', 'All hotels', 'Compare every city']]],
-  ['Taxi', [['/shimla-taxi-service/', 'Shimla taxi', 'Kufri, Manali, Chandigarh'], ['/chandigarh-taxi-service/', 'Chandigarh taxi', 'To Shimla and Manali'], ['/manali-taxi-service/', 'Manali taxi', 'Solang and transfers'], ['/himachal-taxi-service/', 'All fares', 'Every route and vehicle']]],
+  ['Taxi', [['/shimla-taxi-service/', 'Shimla taxi', 'Kufri, Manali, Chandigarh'], ['/chandigarh-to-shimla-cab/', 'Chandigarh to Shimla cab', 'From ₹2,800 one way'], ['/chandigarh-taxi-service/', 'Chandigarh to Manali cab', 'From ₹5,000 one way'], ['/delhi-to-manali-cab/', 'Delhi to Manali cab', 'From ₹18 per km'], ['/manali-taxi-service/', 'Manali taxi', 'Solang and transfers'], ['/himachal-taxi-service/', 'All fares', 'Every route and vehicle']]],
 ];
 
 export function Nav() {
@@ -35,8 +36,8 @@ export function Nav() {
     <header className="nav"><div className="nav-in glass">
       <a className="logo" href="/" aria-label="Safar Sathi home"><img src="/images/logo.png" srcSet={srcset('/images/logo.png') || undefined} sizes="120px" alt="Safar Sathi" width="120" height="60" /></a>
       <nav aria-label="Main">{NAV.map(([t, items]) => <details key={t}><summary>{t}</summary><div className="mega"><ul>{items.map(([h, n, d]) => <li key={h}><a href={h}><b>{n}</b><span>{d}</span></a></li>)}</ul></div></details>)}
-        <a href="/destinations/">Destinations</a><a href="/contact/">Contact</a></nav>
-      <a className="nav-call" href={`tel:${BUSINESS.phones[0].number}`}><Icon n="phone" />{BUSINESS.phones[0].display}</a>
+        <a href="/destinations/">Destinations</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
+      <a className="nav-call" href={`tel:${BUSINESS.phones[0].number}`} aria-label={`Call ${BUSINESS.phones[0].display}`}><Icon n="phone" /><span>{BUSINESS.phones[0].display}</span></a>
       <a className="btn btn-main nav-cta" href="/plan-my-trip/">Plan my trip</a>
       <button className="nav-menu" type="button" data-menu-open aria-label="Open menu" aria-haspopup="dialog"><Icon n="menu" /></button>
     </div></header>
@@ -44,39 +45,62 @@ export function Nav() {
       <div className="drawer-in"><button className="drawer-x" type="button" data-close aria-label="Close menu">×</button>
         <a className="drawer-home" href="/">Home</a>
         {NAV.map(([t, items]) => <details key={t}><summary>{t}</summary><ul>{items.map(([h, n]) => <li key={h}><a href={h}>{n}</a></li>)}</ul></details>)}
-        <a href="/destinations/">Destinations</a><a href="/contact/">Contact</a>
+        <a href="/destinations/">Destinations</a><a href="/about/">About us</a><a href="/contact/">Contact</a>
         <a className="btn btn-main" href="/plan-my-trip/">Plan my trip</a><Call className="btn btn-line" />
       </div></dialog>
   </>;
 }
 
-export function Footer() {
+const MORE: [string, string][] = [['/shimla-manali-package-from-mumbai/', 'Shimla Manali from Mumbai'], ['/shimla-manali-package-from-bengaluru/', 'Shimla Manali from Bengaluru'], ['/shimla-manali-package-from-ahmedabad/', 'Shimla Manali from Ahmedabad'], ['/plan-my-trip/', 'Plan my trip'], ['/about/', 'About us'], ['/contact/', 'Contact']];
+const POLICY: [string, string][] = [['/terms/', 'Booking terms'], ['/cancellation-policy/', 'Cancellation'], ['/refund-policy/', 'Refunds'], ['/privacy/', 'Privacy']];
+export function Footer({ about }: { about: string }) {
+  const [main, ...rest] = BUSINESS.phones;
   return <footer className="foot"><div className="wrap">
+    <div className="foot-call"><div><p className="foot-tag">Budget Me Premium. Jo Aayega, Ghum Ke Jayega.</p><a className="foot-main" href={`tel:${main.number}`}>{main.display}</a><p>Call or WhatsApp for hotel, taxi and tour booking</p></div>
+      <div className="foot-act"><WA msg={`Hello Safar Sathi, I would like to enquire about: ${about}.`}>WhatsApp</WA><Call className="btn btn-main">Call now</Call><a className="btn btn-glass" href={BUSINESS.directions} target="_blank" rel="noopener noreferrer"><Icon n="pin" />Get directions</a><a className="btn btn-glass" href={BUSINESS.maps} target="_blank" rel="noopener noreferrer"><Icon n="star" />Read Google reviews</a><a className="btn btn-glass" href={BUSINESS.writeReview} target="_blank" rel="noopener noreferrer"><Icon n="star" />Write a review</a></div></div>
     <div className="foot-top">
       <div><a className="foot-logo" href="/"><img src="/images/logo.png" srcSet={srcset('/images/logo.png') || undefined} sizes="150px" alt="Safar Sathi" width="150" height="75" loading="lazy" /></a>
-        <p>Himachal trips, hotels and private taxis, planned around your dates and budget.</p>
-        <p className="foot-addr"><Icon n="pin" />{BUSINESS.address}</p>
-        <p><a href={BUSINESS.maps} target="_blank" rel="noopener noreferrer">Find us on Google Maps</a></p></div>
+        <p>Safar Sathi, Shimla (safarsathi.in) is a travel agency run by Ajay. Budget Me Premium: hotel, gaadi, tour aur time, sab customized.</p>
+        <p className="foot-addr"><Icon n="pin" />{BUSINESS.address}</p></div>
       {NAV.map(([t, items]) => <nav key={t} aria-label={`${t} pages`}><h2>{t}</h2><ul>{items.map(([h, n]) => <li key={h}><a href={h}>{n}</a></li>)}</ul></nav>)}
+      <nav aria-label="More pages"><h2>More</h2><ul>{MORE.map(([h, n]) => <li key={h}><a href={h}>{n}</a></li>)}</ul></nav>
     </div>
-    <ul className="foot-phones">{BUSINESS.phones.map(p => <li key={p.number}><a href={`tel:${p.number}`}>{p.display}</a><span>{p.role}</span></li>)}<li><a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a><span>Email</span></li><li><a href={BUSINESS.instagram} target="_blank" rel="noopener noreferrer">{BUSINESS.instagramHandle}</a><span>Instagram</span></li></ul>
+    <ul className="foot-phones">{rest.map(p => <li key={p.number}><a href={`tel:${p.number}`}>{p.display}</a><span>{p.role}</span></li>)}<li><a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a><span>Email</span></li><li><a href={BUSINESS.instagram} target="_blank" rel="noopener noreferrer">{BUSINESS.instagramHandle}</a><span>Instagram</span></li></ul>
     <details className="credits"><summary>Photo credits</summary><ul>{PHOTO_CREDITS.map(([t, a, l, h]) => <li key={t}>{t}: <a href={h} target="_blank" rel="noopener noreferrer">{a}</a>, {l}, resized</li>)}<li>Rajasthan, Goa, Kaziranga and Delhi: Brijesh Gosai, Sajeev0101, Laavanya Sharma and Pavan2512, CC BY-SA 4.0, Wikimedia Commons. Uttarakhand: Unsplash.</li></ul></details>
-    <button type="button" className="season-toggle" data-season-toggle aria-pressed="true" hidden><span>Seasonal effects: on</span></button><div className="foot-end"><p>© 2026 Safar Sathi. All rights reserved.</p><p><a href="/privacy/">Privacy notice</a></p><p>Website by <a href="https://ajaynxt.com" target="_blank" rel="noopener noreferrer">AJAYNXT</a></p></div>
+    <button type="button" className="season-toggle" data-season-toggle aria-pressed="true" hidden><span>Seasonal effects: on</span></button><div className="foot-end"><p>© 2026 Safar Sathi, Shimla. All rights reserved.</p><p className="foot-pol">{POLICY.map(([h, n]) => <a key={h} href={h}>{n}</a>)}</p><p>Website by <a href="https://ajaynxt.com" target="_blank" rel="noopener noreferrer">AJAYNXT</a></p></div>
   </div></footer>;
 }
-export const ActionBar = ({ plan = '/plan-my-trip/' }: { plan?: string }) => <div className="bar glass"><a href={`tel:${BUSINESS.phones[0].number}`}><Icon n="phone" />Call</a><a href={wa('Hello Safar Sathi, I would like to enquire about a trip.')} target="_blank" rel="noopener noreferrer"><Icon n="chat" />WhatsApp</a><a className="bar-main" href={plan} data-sheet={plan === '/plan-my-trip/' ? '' : undefined}><Icon n="route" />Enquire</a></div>;
+export const ActionBar = ({ plan = '/plan-my-trip/', about }: { plan?: string; about: string }) => <div className="bar glass"><a href={`tel:${BUSINESS.phones[0].number}`}><Icon n="phone" />Call</a><a href={wa(`Hello Safar Sathi, I would like to enquire about: ${about}.`)} target="_blank" rel="noopener noreferrer"><Icon n="chat" />WhatsApp</a><a className="bar-main" href={plan} data-sheet={plan === '/plan-my-trip/' ? '' : undefined}><Icon n="route" />Enquire</a></div>;
 
 // Quick enquiry that slides up on phones. Without JavaScript the button still opens the planner page.
-export const Sheet = () => <dialog id="enquire" className="sheet" aria-label="Quick enquiry"><div className="sheet-in"><div className="sheet-top"><p className="sheet-title">Tell us your plan</p><button type="button" data-close aria-label="Close enquiry">×</button></div><EnquiryForm /><p className="sheet-more"><a href="/plan-my-trip/">Build a detailed plan instead</a></p></div></dialog>;
+export const Sheet = ({ about }: { about: string }) => <dialog id="enquire" className="sheet" aria-label="Quick enquiry"><div className="sheet-in"><div className="sheet-top"><p className="sheet-title">Tell us your plan</p><button type="button" data-close aria-label="Close enquiry">×</button></div><EnquiryForm about={about} /><p className="sheet-more"><a href="/plan-my-trip/">Build a detailed plan instead</a></p></div></dialog>;
 export const EnquiryForm = ({ about = '' }: { about?: string }) => <form className="panel-form" data-wa={`Hello Safar Sathi, I have a travel enquiry${about ? ` about ${about}` : ''}.`}><label className="f">Your name<input name="Name" required autoComplete="name" /></label><label className="f">Phone number<input name="Phone" type="tel" required autoComplete="tel" pattern="[0-9+\s\-]{8,16}" title="Enter a valid phone number" /></label><label className="f">Travel date<input name="Travel date" type="date" /></label><label className="f">Travellers<input name="Travellers" type="number" min="1" max="60" defaultValue="2" /></label><label className="f wide">Where do you want to go?<input name="Destination" placeholder="Shimla, Manali, Spiti…" /></label><button className="btn btn-main wide" type="submit">Send on WhatsApp</button><p className="hint wide" data-status role="status">Opens WhatsApp with your message. An enquiry is not a booking.</p></form>;
 
 export const Crumbs = ({ items }: { items: [string, string?][] }) => <nav className="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li>{items.map(([n, h]) => <li key={n}>{h ? <a href={h}>{n}</a> : <span aria-current="page">{n}</span>}</li>)}</ol></nav>;
 
+// Questions shown on a page are collected here, so the search data always matches the visible text.
+export const shown: { faqs: string[][] } = { faqs: [] };
 export function Faqs({ items, open }: { items: string[][]; open?: boolean }) {
+  shown.faqs.push(...items);
   return <div className="faqs">{items.map(([q, a], i) => <details key={q} open={open && i === 0}><summary><h3>{q}</h3></summary><p>{a}</p></details>)}</div>;
 }
-export function Cta({ title, text, msg, image, label = 'Get a travel quote', place }: { place?: string; title: string; text: string; msg: string; image: string; label?: string }) {
-  return <section className="cta" data-place={place}><Img src={image} alt="" sizes="100vw" /><div className="wrap"><div className="cta-in glass-dark"><h2>{title}</h2><p>{text}</p><div className="actions"><WA msg={msg} className="btn btn-main">{label}</WA><a className="btn btn-glass" href="/plan-my-trip/">Build my own plan</a></div></div></div></section>;
+// Moving Himalayan winter scene in four drawn layers. The snow comes from the seasonal engine and always falls here.
+export const SnowScene = () => <div className="snow-scene" data-place="himachal" data-kind="snow" aria-hidden="true">{['peaks-far', 'peaks', 'forest', 'village'].map((n, i) => <img key={n} className={`sc-${i}`} src={`/images/scene/${n}.svg`} alt="" width="1600" height="900" loading="lazy" decoding="async" />)}<i className="sc-mist" /></div>;
+export function Cta({ title, text, msg, image, label = 'Get a travel quote', place }: { place?: string; title: string; text: string; msg: string; image?: string; label?: string }) {
+  return <section className="cta" data-place={image ? place : undefined}>{image ? <Img src={image} alt="" sizes="100vw" /> : <SnowScene />}<div className="wrap"><div className="cta-in glass-dark"><h2>{title}</h2><p>{text}</p><div className="actions"><WA msg={msg} className="btn btn-main">{label}</WA><a className="btn btn-glass" href="/plan-my-trip/">Build my own plan</a></div></div></div></section>;
+}
+
+// The date sits under every price. Change it in data/seo.ts whenever rates are checked again.
+export const RateNote = ({ className = 'fine' }: { className?: string }) => <p className={`rate-note ${className}`}>Rates as listed on {PRICE_DATE}. The final rate is confirmed for your date. <b>Budget kam hai to bhi baat karo, plan budget me ban jayega.</b></p>;
+// A tappable outline of the route, drawn from real coordinates. Google Maps opens the live road map.
+export function RouteMap({ stops, title }: { stops: [string, number, number, string][]; title: string }) {
+  const la = stops.map(x => x[1]), lo = stops.map(x => x[2]), k = Math.cos((Math.max(...la) + Math.min(...la)) / 2 * Math.PI / 180);
+  const w = (Math.max(...lo) - Math.min(...lo)) * k || .1, h = Math.max(...la) - Math.min(...la) || .1, z = Math.min(300 / w, 320 / h), W = 480, H = 420;
+  const at = stops.map(([, a, o]) => [W / 2 + ((o - (Math.max(...lo) + Math.min(...lo)) / 2) * k) * z, H / 2 - (a - (Math.max(...la) + Math.min(...la)) / 2) * z]);
+  const d = at.map(([x, y], i) => { if (!i) return `M${x.toFixed(1)} ${y.toFixed(1)}`; const [px, py] = at[i - 1], bend = i % 2 ? 22 : -22; return `Q${((px + x) / 2 + bend).toFixed(1)} ${((py + y) / 2).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}`; }).join('');
+  const enc = encodeURIComponent, g = `https://www.google.com/maps/dir/?api=1&origin=${enc(stops[0][0])}&destination=${enc(stops.at(-1)![0])}${stops.length > 2 ? `&waypoints=${enc(stops.slice(1, -1).map(x => x[0]).join('|'))}` : ''}`;
+  return <div className="rmap" data-map><svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${title}: ${stops.map(x => x[0]).join(', ')}`}><path className="r-hill" d="M0 360L90 250l60 60 90-150 80 110 60-70 100 160v60H0Z" /><path className="r-line" d={d} pathLength={1} />{at.map(([x, y], i) => <g key={i} data-stop={i} className={i ? '' : 'on'}><circle cx={x} cy={y} r="22" className="r-hit" /><circle cx={x} cy={y} r="8" className="r-dot" /><text x={x + 16} y={y + 5}>{stops[i][0]}</text></g>)}</svg>
+    <div><h3>{title}</h3><ol>{stops.map(([n, , , t], i) => <li key={i}><button type="button" data-stop={i} aria-pressed={i === 0}><b>{n}</b><span>{t}</span></button></li>)}</ol><a className="btn btn-line" href={g} target="_blank" rel="noopener noreferrer">Open live map in Google Maps</a></div></div>;
 }
 
 // The seasonal booking banner. A few lines in the page head choose the words before the first paint, so nothing jumps.
@@ -94,7 +118,7 @@ export function Profile({ points, label }: { points: [string, number][]; label: 
   </svg><figcaption>{label}. Altitudes are approximate.</figcaption></figure>;
 }
 export const Days = ({ items, className = '' }: { items: string[]; className?: string }) => <ol className={`days ${className}`}>{items.map((x, i) => { const m = /^Day (\d+):\s*(.*)$/.exec(x); return <li key={i}><span className="day">{m ? `Day ${m[1]}` : `Step ${i + 1}`}</span><p>{(t => t[0].toUpperCase() + t.slice(1))(m ? m[2] : x)}</p></li>; })}</ol>;
-export const Gallery = ({ photos, set, className = '' }: { photos: string[]; set: string; className?: string }) => <div className={`gallery ${className}`}>{photos.map((p, i) => <a key={p} href={p} data-photo={`${set} stay photo ${i + 1}`} data-set={set}><Img src={p} alt={`${set} stay photo ${i + 1}`} sizes="(max-width:700px) 46vw, 25vw" /></a>)}</div>;
+export const Gallery = ({ photos, set, className = '' }: { photos: string[]; set: string; className?: string }) => <div className={`gallery ${className}`}>{photos.map((p, i) => <a key={p} href={p} data-photo={`${set} stay photo ${i + 1}`} data-set={set}><Img src={p} alt={`${set} hotel booking photo ${i + 1}`} sizes="(max-width:700px) 46vw, 25vw" /></a>)}</div>;
 const VEHICLE: Record<string, [string, number, number]> = { Hatchback: ['M4 15v-3l5-1 4-4h8l5 5v3h-1M4 15h2m7 0h6', 9, 22], Sedan: ['M2 15v-3l6-1 5-4h9l6 4 6 1v3h-3M2 15h4m7 0h11', 9, 27], 'SUV / MUV': ['M2 15v-4l6-1 4-5h17l3 5v5h-2M2 15h4m7 0h10M20 5v5', 9, 26], Group: ['M3 15V5q0-2 2-2h26l4 6v6h-3M3 15h3m7 0h12M3 9h31M12 3v6M21 3v6', 9, 28] };
 const VehicleIcon = ({ t }: { t: string }) => { const [d, a, b] = VEHICLE[t]; return <svg className="v-ic" viewBox="0 0 38 19" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /><circle cx={a} cy="15" r="3" /><circle cx={b} cy="15" r="3" /></svg>; };
 export const Fleet = ({ items = FLEET }: { items?: typeof FLEET }) => <div className="fleet">{items.map(v => <article key={v.name}><Img src={`/images/fleet/${v.image}`} alt={`${v.name}, example vehicle`} sizes="(max-width:700px) 75vw, 300px" /><div><h3>{v.name}<VehicleIcon t={v.type} /></h3><p>{v.use}</p><dl><div><dt>Seats</dt><dd>{v.seats}</dd></div><div><dt>Luggage</dt><dd>{v.bags}</dd></div></dl><p className="fleet-foot">{v.rate ? <strong>₹{v.rate}/km <small>round trip</small></strong> : <strong>Get a quote</strong>}<a href={wa(`Hello Safar Sathi, I would like to enquire about the ${v.name} for my trip.${v.rate ? ` Displayed round-trip rate: ₹${v.rate}/km. Please confirm final fare.` : ''}`)} target="_blank" rel="noopener noreferrer" aria-label={`Enquire about ${v.name} on WhatsApp`}>Enquire</a></p></div></article>)}</div>;
