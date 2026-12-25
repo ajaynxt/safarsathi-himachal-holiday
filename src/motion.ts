@@ -1,4 +1,4 @@
-// Framing, cursor and scroll motion. Uses only browser features, no animation library.
+// Framing, pointer and scroll motion. Uses only browser features, no animation library.
 const $$ = <T extends HTMLElement>(s: string, r: ParentNode = document) => Array.from(r.querySelectorAll<T>(s));
 const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
 
@@ -51,28 +51,22 @@ export function startScroll() {
   addEventListener('scroll', tick, { passive: true }); addEventListener('resize', tick); run();
 }
 
-// A ring that trails the normal pointer and says what a photo will do. The real cursor always stays.
-const HINTS: [string, string][] = [['.doors a', 'View gallery'], ['a[data-photo]', 'View photo'], ['.combo-list a[href*="combo="],.bento a[href*="combo="]', 'View route'], ['.mosaic a,.stagger a,.bento a', 'Explore'], ['.rail,.fleet,.gallery.g-d', 'Drag']];
+// Buttons and cards react to the mouse. The visitor's own cursor is never decorated.
 export function startPointer() {
   if (!fine) return;
-  const ring = document.createElement('div'); ring.className = 'ring'; ring.setAttribute('aria-hidden', 'true'); ring.innerHTML = '<i></i><span></span>'; document.body.append(ring);
-  const text = ring.querySelector('span')!; let x = 0, y = 0, rx = 0, ry = 0, raf = 0, last: Element | null = null, near: HTMLElement | null = null, card: HTMLElement | null = null;
+  let x = 0, y = 0, raf = 0, last: Element | null = null, near: HTMLElement | null = null, card: HTMLElement | null = null;
   const paint = () => {
-    rx += (x - rx) * .2; ry += (y - ry) * .2; ring.style.transform = `translate3d(${rx}px,${ry}px,0)`;
+    raf = 0;
     if (near) { const b = near.getBoundingClientRect(), k = b.width > 260 ? .05 : .1; near.style.setProperty('--gx', `${x - b.left}px`); near.style.setProperty('--gy', `${y - b.top}px`); near.style.translate = `${((x - b.left - b.width / 2) * k).toFixed(1)}px ${((y - b.top - b.height / 2) * .14).toFixed(1)}px`; }
     if (card) { const b = card.getBoundingClientRect(), px = (x - b.left) / b.width, py = (y - b.top) / b.height; card.style.setProperty('--gx', `${px * 100}%`); card.style.setProperty('--gy', `${py * 100}%`); if (card.matches('.tilt')) card.style.transform = `perspective(1100px) rotateX(${((.5 - py) * 2.4).toFixed(2)}deg) rotateY(${((px - .5) * 2.8).toFixed(2)}deg)`; }
-    raf = Math.abs(x - rx) + Math.abs(y - ry) > .3 ? requestAnimationFrame(paint) : 0;
   };
   const inside = (t: Element) => {
-    const hide = t.closest('input,select,textarea,label,dialog,.safar-privacy,.planner,.fare,p,h1,li>p'); const btn = t.closest<HTMLElement>('.btn'); const hit = btn ? undefined : HINTS.find(([s]) => t.closest(s));
-    const label = hit && !(hit[1] === 'Drag' && t.closest('a,button,summary')) ? hit[1] : ''; if (label) text.textContent = label;
-    ring.classList.toggle('say', !!label); ring.classList.toggle('gone', !label && !!(hide || btn)); ring.classList.toggle('link', !label && !!t.closest('a,button,summary'));
-    if (near !== btn) { if (near) near.style.translate = ''; near = btn; }
+    const btn = t.closest<HTMLElement>('.btn'); if (near !== btn) { if (near) near.style.translate = ''; near = btn; }
     const c = t.closest<HTMLElement>('.tilt,.glass,.glass-dark,.ticket'); if (c !== card) { if (card) card.style.transform = ''; card = c; }
   };
   $$('.offer,.pack,.tickets article,.cta-in').forEach(c => c.classList.add('tilt'));
-  addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; if (!ring.classList.contains('ready')) { rx = e.clientX; ry = e.clientY; ring.classList.add('ready'); } x = e.clientX; y = e.clientY; const t = e.target as Element; if (t !== last && t instanceof Element) { last = t; inside(t); } if (!raf) raf = requestAnimationFrame(paint); }, { passive: true });
-  document.documentElement.addEventListener('pointerleave', () => { ring.classList.remove('ready'); if (near) near.style.translate = ''; if (card) card.style.transform = ''; near = card = null; last = null; });
+  addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; x = e.clientX; y = e.clientY; const t = e.target as Element; if (t !== last && t instanceof Element) { last = t; inside(t); } if (!raf) raf = requestAnimationFrame(paint); }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', () => { if (near) near.style.translate = ''; if (card) card.style.transform = ''; near = card = null; last = null; });
 }
 
 // Sideways galleries can be dragged with a mouse. Touch keeps the phone's own scrolling.
