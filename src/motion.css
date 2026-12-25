@@ -25,11 +25,8 @@ a.btn:not(:has(.ic)):not(.nav-cta)::after{content:"";width:16px;height:11px;flex
 .glass,.glass-dark{position:relative}.quick.glass,.cta-in,.hero-city .glass-dark,.cards a,.contact-split>.glass-dark{background-image:radial-gradient(420px circle at var(--gx,20%) var(--gy,-20%),#ffffff2e,transparent 65%),var(--g,none)}.glass{--g:var(--glass)}.glass-dark{--g:var(--glass-dark)}.price.glass,.mosaic .glass{position:absolute}.bar.glass{position:fixed}
 .tilt{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s;will-change:auto}@media(hover:hover){.tilt:hover{transition-duration:.12s,.5s}.offer:hover{box-shadow:0 1px 0 #fff inset,0 34px 60px -38px #3d2a0b}}
 
-/* Trailing ring */
-.ring{position:fixed;left:0;top:0;z-index:98;pointer-events:none;opacity:0;transition:opacity .25s}.ring.ready{opacity:1}.ring.ready.gone{opacity:0}
-.ring i{position:absolute;width:34px;height:34px;margin:-17px;border-radius:50%;border:1.5px solid #c9964a;box-shadow:0 0 0 1px #ffffff73;transition:width .3s,height .3s,margin .3s,background .3s}.ring.link i{width:46px;height:46px;margin:-23px}
-.ring span{position:absolute;transform:translate(-50%,-50%) scale(.6);opacity:0;font:700 .82rem/1.15 var(--sans);text-align:center;width:72px;color:#12332a;transition:opacity .2s,transform .3s}.ring.say i{width:92px;height:92px;margin:-46px;background:#fff8edeb;border-color:#d9b77a}.ring.say span{opacity:1;transform:translate(-50%,-50%)}
-.rail,.fleet,.gallery.g-d{user-select:none}@media(hover:hover) and (pointer:fine){.rail,.fleet,.gallery.g-d{cursor:grab}}.dragging{scroll-snap-type:none!important;cursor:grabbing!important}.dragging *{pointer-events:none}
+/* Galleries that can be dragged sideways with a mouse */
+.rail,.fleet,.gallery.g-d{user-select:none}.dragging{scroll-snap-type:none!important}.dragging *{pointer-events:none}
 
 /* Entrances. Added by script only to things below the first screen. */
 .rv{--e:cubic-bezier(.22,.75,.2,1);transition:clip-path .7s var(--e),transform .7s var(--e),opacity .45s;transition-delay:calc(var(--i,0)*45ms)}
