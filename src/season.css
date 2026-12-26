@@ -22,5 +22,5 @@
 [data-festival=diwali] .season{background:linear-gradient(100deg,#4a1f12,#2a1230);--a:#ffc86b}[data-festival=valentine] .season{background:linear-gradient(100deg,#6b2536,#3d1524);--a:#ffc9d1}
 [data-festival=holi] .season::before{background:radial-gradient(30% 90% at 12% 10%,#e0568c80,transparent),radial-gradient(28% 90% at 45% 100%,#f7c94866,transparent),radial-gradient(30% 90% at 85% 10%,#4f8fe066,transparent)}
 /* Room for the hanging greeting on small screens. Set before the first paint, so nothing jumps. */
-@media(max-width:900px){:is([data-festival=christmas],[data-festival=newyear]) .hero-home{padding-top:168px}[data-festival=christmas] .hero-form{margin-top:104px}}
+@media(max-width:900px){:is([data-festival=christmas],[data-festival=newyear]) .hero-home{padding-top:168px}[data-festival=newyear] .hero-home{padding-top:182px}[data-festival=christmas] .hero-form{margin-top:104px}}
 @media(max-width:760px){.season .wrap{grid-template-columns:1fr}.season-act .btn{flex:1 1 auto}}
