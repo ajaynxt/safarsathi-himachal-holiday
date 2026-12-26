@@ -9,14 +9,17 @@ type Scene = { host: HTMLElement; cv: HTMLCanvasElement; g: CanvasRenderingConte
 const rnd = (a: number, b: number) => a + Math.random() * (b - a);
 const sprite = (w: number, h: number, draw: (g: CanvasRenderingContext2D) => void) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d')!); return c; };
 
+// These festivals drop petals in every season.
+const PETALS: Record<string, string[]> = { holi: ['#f39ac0', '#f7c948', '#7cc6a4', '#8fb6ee'], love: ['#d9657c', '#eaa0ac'], marigold: ['#f7a823', '#e8641b', '#ffd766'] };
+
 // Particles are drawn once, sharp to soft, and then only copied.
-function sprites(kind: Particle, festival: string): HTMLCanvasElement[][] {
+function sprites(kind: Particle, look: string): HTMLCanvasElement[][] {
   const dot = (soft: number, rgb: string) => sprite(64, 64, g => { const a = g.createRadialGradient(32, 32, 0, 32, 32, 31); a.addColorStop(0, `rgba(${rgb},1)`); a.addColorStop(1 - soft, `rgba(${rgb},.85)`); a.addColorStop(1, `rgba(${rgb},0)`); g.fillStyle = a; g.fillRect(0, 0, 64, 64); });
   const shape = (rgb: string[], path: string, blur: number) => rgb.map(f => sprite(64, 64, g => { if (blur) g.filter = `blur(${blur}px)`; g.fillStyle = f; g.fill(new Path2D(path)); }));
   const petal = 'M32 8C48 18 52 38 32 56C12 38 16 18 32 8Z', leaf = 'M32 5C50 16 54 36 34 53L32 60L30 53C10 36 14 16 32 5Z';
-  if (kind === 'snow') { const gold = festival === 'newyear' || festival === 'christmas'; return [.75, .5, .9].map((s, i) => [dot(s, '255,255,255'), dot(s, i === 1 && gold ? '255,221,160' : '238,246,255')]); }
+  if (kind === 'snow') { const gold = /^(newyear|christmas|diwali|gold|eid)$/.test(look); return [.75, .5, .9].map((s, i) => [dot(s, '255,255,255'), dot(s, i === 1 && gold ? '255,221,160' : '238,246,255')]); }
   if (kind === 'mote') return [.8, .6, .95].map(s => [dot(s, '255,236,190'), dot(s, '255,214,140')]);
-  if (kind === 'petal') { const c = festival === 'holi' ? ['#f39ac0', '#f7c948', '#7cc6a4', '#8fb6ee'] : festival === 'valentine' ? ['#d9657c', '#eaa0ac'] : ['#fbd3dc', '#fff1f0']; return [1, 0, 5].map(b => shape(c, petal, b)); }
+  if (kind === 'petal') { const c = PETALS[look] ?? ['#fbd3dc', '#fff1f0']; return [1, 0, 5].map(b => shape(c, petal, b)); }
   if (kind === 'leaf') return [1, 0, 5].map(b => shape(['#d98a2b', '#b9551f', '#e2b13c'], leaf, b));
   return [.35, .5, .22].map(a => [sprite(4, 64, g => { const l = g.createLinearGradient(0, 0, 0, 64); l.addColorStop(0, 'rgba(220,235,245,0)'); l.addColorStop(1, `rgba(220,235,245,${a})`); g.fillStyle = l; g.fillRect(1, 0, 1.5, 64); })]);
 }
@@ -25,7 +28,7 @@ const KEY = 'safar_season_off';
 const saved = () => { try { return localStorage.getItem(KEY) === '1'; } catch { return false; } };
 
 export function startSeason(now: Now) {
-  const def = SEASON.seasons[now.season], kind = now.festival === 'valentine' ? 'petal' : def.particle, art = sprites(kind, now.festival);
+  const def = SEASON.seasons[now.season], kind = PETALS[now.look] ? 'petal' : def.particle, art = sprites(kind, now.look);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const save = (navigator as Navigator & { connection?: { saveData?: boolean }; deviceMemory?: number });
   const weak = !!save.connection?.saveData || (save.deviceMemory ?? 8) <= 2;

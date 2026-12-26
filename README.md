@@ -36,7 +36,8 @@ GitHub Pages must have its source set to "GitHub Actions" (Settings > Pages). Un
 
 ## Where to change things
 
-- Season, snowfall and festival dates: `src/data/season.ts` (add new Holi and Diwali dates each year)
+- Festival wishes: `src/data/festivals.ts`. 50 festivals, India and world, with dates to the end of 2029, plus Christmas and New Year every year in `src/data/season.ts`. Each one shows by itself on its day. Add `?festival=diwali` (or any id in the file) to an address to see it early. After changing a date run `npm run test:festivals` (needs Node 22). Eid follows the moon, so check it close to the day
+- Season and snowfall: `src/data/season.ts`
 - Titles, descriptions, keywords and the "rates as listed on" date: `src/data/seo.ts`
 - Prices, phone numbers and address: `src/data/site.ts`
 - City and cab pages: `src/data/landing.ts`
