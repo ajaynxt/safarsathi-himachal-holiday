@@ -1,6 +1,8 @@
-// Seasonal look of the whole website. This is the only file to edit.
+// Seasonal look of the whole website. Festival dates and wishes are in festivals.ts.
 // Dates are read in Indian Standard Time in the visitor's browser, so nothing needs publishing when a season changes.
 // These effects are decoration. They never describe today's weather.
+
+import type { Festival } from './festivals';
 
 export type SeasonName = 'winter' | 'spring' | 'summer' | 'monsoon' | 'autumn';
 export type Particle = 'snow' | 'petal' | 'mote' | 'rain' | 'leaf';
@@ -11,7 +13,7 @@ export const SEASON = {
   enabled: true,
   /** null follows the calendar. Write 'winter', 'spring', 'summer', 'monsoon' or 'autumn' to hold one season. */
   override: null as SeasonName | null,
-  /** Set to false to ignore the festivals below. */
+  /** Set to false to ignore every festival. */
   festivals: true,
 
   /** 1 is normal. 0.5 is half, 1.5 is stronger. */
@@ -29,15 +31,11 @@ export const SEASON = {
     autumn: { months: [10, 11], particle: 'leaf', wind: .8, title: 'Autumn in', text: 'Share your dates and group size and we will plan the route, stay and cab around them.', cta: 'Plan an autumn trip' },
   } as Record<SeasonName, { months: number[]; particle: Particle; wind: number; title: string; text: string; cta: string }>,
 
-  /** Month-day repeats every year. A full year-month-day runs once: add new Holi and Diwali dates each year. The first match wins. */
+  /** These repeat every year, read in Indian time. Every other festival, with its yearly dates, is in festivals.ts. */
   festivalDates: [
     { id: 'christmas', from: '12-20', to: '12-25', greeting: 'Merry Christmas from Shimla' },
     { id: 'newyear', from: '12-26', to: '12-31', greeting: 'The new year is coming soon. Where will you start it?' },
     { id: 'newyear', from: '01-01', to: '01-05', greeting: 'Happy New Year from the hills' },
-    { id: 'valentine', from: '02-10', to: '02-14', greeting: "Happy Valentine's Day, you two" },
-    { id: 'holi', from: '2027-03-20', to: '2027-03-23', greeting: 'Happy Holi from Shimla' },
-    { id: 'holi', from: '2028-03-09', to: '2028-03-12', greeting: 'Happy Holi from Shimla' },
-    { id: 'diwali', from: '2027-10-25', to: '2027-10-31', greeting: 'Happy Diwali from Shimla' },
   ],
 
   /** Strength of the effect at each place, by season. A season that is left out shows no particles there. */
@@ -57,13 +55,21 @@ export const SEASON = {
   } as Record<string, Place>,
 };
 
-export interface Now { on: boolean; season: SeasonName; festival: string; greeting: string }
-/** Works out the season and festival. It must stay self-contained: the build also copies it into the page head. */
-export function resolveSeason(c: typeof SEASON, at: number): Now {
-  const d = new Date(at + 19800000), y = d.getUTCFullYear(), m = d.getUTCMonth() + 1;
-  const md = String(m).padStart(2, '0') + '-' + String(d.getUTCDate()).padStart(2, '0'), ymd = y + '-' + md;
+export interface Now { on: boolean; season: SeasonName; festival: string; look: string; greeting: string }
+type Rules = Pick<typeof SEASON, 'enabled' | 'override' | 'festivals' | 'festivalDates'> & { seasons: Record<string, { months: number[] }>; wishes: Pick<Festival, 'id' | 'look' | 'where' | 'wish' | 'dates'>[] };
+/** Works out the season and festival. want is a festival id to preview. It must stay self-contained: the build also copies it into the page head. */
+export function resolveSeason(c: Rules, at: number, zone: string, want: string): Now {
+  const two = (n: number) => String(n).padStart(2, '0'), d = new Date(at + 19800000), m = d.getUTCMonth() + 1, md = two(m) + '-' + two(d.getUTCDate());
   let season = c.override as string | null;
-  if (!season) for (const k in c.seasons) if ((c.seasons as Record<string, { months: number[] }>)[k].months.indexOf(m) > -1) season = k;
-  const f = c.festivals ? c.festivalDates.filter(x => { const v = x.from.length > 5 ? ymd : md; return x.from <= x.to ? v >= x.from && v <= x.to : v >= x.from || v <= x.to; })[0] : undefined;
-  return { on: c.enabled, season: season as SeasonName, festival: f ? f.id : '', greeting: f ? f.greeting : '' };
+  if (!season) for (const k in c.seasons) if (c.seasons[k].months.indexOf(m) > -1) season = k;
+  const now: Now = { on: c.enabled, season: season as SeasonName, festival: '', look: '', greeting: '' };
+  if (!c.festivals) return now;
+  const set = (id: string, look: string, greeting: string) => { now.festival = id; now.look = look; now.greeting = greeting; return now; };
+  const wish = (w: Rules['wishes'][0]) => set(w.id, w.look, w.wish + (w.wish.indexOf(',') > -1 ? '' : ' from Shimla'));
+  if (want) { const w = c.wishes.filter(x => x.id === want)[0], f = c.festivalDates.filter(x => x.id === want)[0]; if (w) return wish(w); if (f) return set(f.id, f.id, f.greeting); }
+  const f = c.festivalDates.filter(x => md >= x.from && md <= x.to)[0]; if (f) return set(f.id, f.id, f.greeting);
+  // The visitor's own calendar day, so a guest abroad gets the wish on their day.
+  const l = new Date(at), day = l.getFullYear() + '-' + two(l.getMonth() + 1) + '-' + two(l.getDate()), today = c.wishes.filter(x => x.dates.indexOf(day) > -1);
+  const other = /^Asia\/(Kolkata|Calcutta)$/.test(zone) ? 'world' : 'india', w = today.filter(x => x.where !== other)[0] || today[0];
+  return w ? wish(w) : now;
 }

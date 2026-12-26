@@ -1,6 +1,7 @@
 import { renderToString } from 'react-dom/server';
 import { BUSINESS, OFFERS, TAXI } from './data/site';
 import { META, PRICE_DATE } from './data/seo';
+import { FESTIVALS } from './data/festivals';
 import { resolveSeason, SEASON } from './data/season';
 import { BLOG_PAGES, POSTS } from './blog';
 import { HOW_TO, PAGES as SITE_PAGES } from './pages';
@@ -14,8 +15,8 @@ const HOME_FIX = `<script>if(/^\\/(?:index\\.html|home(?:\\.html)?\\/?)$/i.test(
 
 // Chooses the season before the first paint. The settings and the rule both come from data/season.ts.
 const BOOT = (() => {
-  const c = { enabled: SEASON.enabled, override: SEASON.override, festivals: SEASON.festivals, festivalDates: SEASON.festivalDates, seasons: Object.fromEntries(Object.entries(SEASON.seasons).map(([k, v]) => [k, { months: v.months, title: v.title, text: v.text, cta: v.cta }])) };
-  return `<script>(function(){var c=${JSON.stringify(c)},n=(${resolveSeason.toString()})(c,Date.now()),r=document.documentElement;if(!n.on)return;r.dataset.season=n.season;if(n.festival)r.dataset.festival=n.festival;var s=c.seasons[n.season];window.safarSeason={now:n,fill:function(e){var q=function(x){return e.querySelector(x)};q(".greet").textContent=n.greeting;q("h2").textContent=s.title+" "+e.dataset.name;q(".s-text").textContent=s.text;q(".btn").textContent=s.cta}}})()</script>`;
+  const c = { enabled: SEASON.enabled, override: SEASON.override, festivals: SEASON.festivals, festivalDates: SEASON.festivalDates, wishes: FESTIVALS.map(({ id, look, where, wish, dates }) => ({ id, look, where, wish, dates })), seasons: Object.fromEntries(Object.entries(SEASON.seasons).map(([k, v]) => [k, { months: v.months, title: v.title, text: v.text, cta: v.cta }])) };
+  return `<script>(function(){var c=${JSON.stringify(c)},n=(${resolveSeason.toString()})(c,Date.now(),Intl.DateTimeFormat().resolvedOptions().timeZone||"",(/[?&]festival=([\\w-]+)/.exec(location.search)||[])[1]||""),r=document.documentElement;if(!n.on)return;r.dataset.season=n.season;if(n.festival){r.dataset.festival=n.festival;r.dataset.look=n.look}var s=c.seasons[n.season];window.safarSeason={now:n,fill:function(e){var q=function(x){return e.querySelector(x)};q(".greet").textContent=n.greeting;q("h2").textContent=s.title+" "+e.dataset.name;q(".s-text").textContent=s.text;q(".btn").textContent=s.cta}}})()</script>`;
 })();
 // Fetches a page when a visitor points at its link, so it opens at once. It does not run the page or count a visit.
 const PREFETCH = '<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/images/*"}}]},"eagerness":"moderate"}]}</script>';

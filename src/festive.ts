@@ -1,7 +1,9 @@
 import './festive.css';
+import { FESTIVALS } from './data/festivals';
 import type { Now } from './data/season';
 // Dresses the homepage hero. Christmas: a pine frame with lights, a hanging greeting and Santa in the sky.
 // New Year: strings of lights, gold balloon numbers where the old year floats away, a countdown, and fireworks. Both: snow on the enquiry card.
+// Every other festival: a hanging sign with the wish, and a decoration chosen by its look. Colours are in season.css.
 // Decoration only. It never takes a click and is hidden from screen readers. The greeting is repeated as text just below the hero.
 const make = (tag: string, cls: string, html = '') => { const e = document.createElement(tag); e.className = cls; e.innerHTML = html; return e; };
 const LIGHTS = '<i class="a"></i><i class="b"></i>';
@@ -17,11 +19,11 @@ async function christmas(hero: HTMLElement) {
 
 const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 async function newYear(hero: HTMLElement) {
-  const ist = (t: number) => new Date(t + 198e5), today = ist(Date.now()), year = today.getUTCFullYear() + (today.getUTCMonth() === 11 ? 1 : 0), midnight = Date.UTC(year, 0, 1) - 198e5, old = (year - 1) % 10;
-  const digits = [...String(year)], ok = await load([...new Set([...digits, String(old)])].map(d => 'gold-' + d)); await load(['wire', 'wire-a', 'wire-b', 'hang-gold']);
+  const ist = (t: number) => new Date(t + 198e5), today = ist(Date.now()), year = today.getUTCFullYear() + (today.getUTCMonth() === 11 ? 1 : 0), midnight = Date.UTC(year, 0, 1) - 198e5, old = String(year - 1);
+  const digits = [...String(year)], ok = await load([...new Set([...digits, ...old])].map(d => 'gold-' + d)); await load(['wire', 'wire-a', 'wire-b', 'hang-gold']);
   const pic = (d: string | number, cls = '') => `<img src="/images/festival/gold-${d}.webp" alt="" class="${cls}">`;
   // A new digit needs its own gold-N.webp. Until it is there, the words and the countdown stand alone.
-  const numbers = ok.every(Boolean) ? `<div class="ny-year">${digits.map((d, i) => `<span>${i === 3 ? pic(old, 'old') : ''}${pic(d)}</span>`).join('')}</div>` : '';
+  const numbers = ok.every(Boolean) ? `<div class="ny-year">${digits.map((d, i) => `<span>${old[i] !== d ? pic(old[i], 'old') : ''}${pic(d)}</span>`).join('')}</div>` : '';
   const frame = make('div', 'festive', `<i class="ny-wire">${LIGHTS}</i><div class="ny"><i class="ny-stars"></i>${numbers}<div class="ny-words"><strong></strong><p></p><div class="ny-left"><span><b></b>days</span><span><b></b>hours</span><span><b></b>min</span><span><b></b>sec</span></div></div></div>`);
   const [title, line] = [frame.querySelector('strong')!, frame.querySelector('.ny-words p')!], cells = [...frame.querySelectorAll('b')]; let arrived = false, clock = 0;
   const tick = () => { const s = Math.floor((midnight - Date.now()) / 1000); arrived = s < 0; frame.classList.toggle('here', arrived);
@@ -29,6 +31,31 @@ async function newYear(hero: HTMLElement) {
     if (arrived) return clearInterval(clock); [s / 86400, s % 86400 / 3600, s % 3600 / 60, s % 60].forEach((v, i) => { const t = String(Math.floor(v)).padStart(2, '0'); if (cells[i].textContent !== t) cells[i].textContent = t; }); };
   clock = window.setInterval(tick, 1000); tick();
   const sky = make('div', 'festive festive-sky', '<canvas></canvas>'); hero.append(sky, frame); if (!still()) fireworks(hero, sky, () => arrived); return [frame, sky];
+}
+
+// The decoration of each look: a picture, a row of pennants across the hero, or leaves on strings.
+const ART: Record<string, string> = { diwali: 'hang-diyas', kites: 'hang-kites', lunar: 'hang-lunar', marigold: 'hang-toran', love: 'hang-hearts', eid: 'hang-eid', easter: 'hang-eggs', gold: 'hang-gold', halloween: 'hang-pumpkins' };
+const PENNANTS: Record<string, string[]> = { tricolour: ['#ff9933', '#ffffff', '#138808'], holi: ['#e5177b', '#f5b700', '#0ea5e9', '#22b455', '#8b4bd8'], 'flag-canada': ['#d52b1e', '#ffffff'], 'flag-usa': ['#c8303f', '#ffffff', '#2c4489'], 'flag-singapore': ['#e0243f', '#ffffff'], 'flag-germany': ['#1c1c1c', '#dd2222', '#ffce00'], 'flag-uae': ['#e11b22', '#ffffff', '#0b8f45', '#1c1c1c'] };
+const LEAVES: Record<string, string[]> = { leaf: ['#7fce7a', '#3f9d57', '#cfe58a'], autumn: ['#f2a73b', '#d9571e', '#ffd487'] };
+const LIT = ['diwali', 'eid', 'gold', 'lunar', 'love'];
+
+/** Pennants on a sagging string. One tile, repeated across the hero. */
+function pennants(colours: string[]) {
+  const n = colours.length * Math.ceil(9 / colours.length), W = n * 42, y = (x: number) => 6 + 34 * Math.sin(Math.PI * x / W);
+  const flags = Array.from({ length: n }, (_, i) => { const a = i * 42 + 4, b = a + 34, m = (a + b) / 2; return `<path d="M${a} ${y(a)}L${b} ${y(b)}L${m} ${y(m) + 44}Z" fill="${colours[i % colours.length]}"/><path d="M${m} ${y(m)}L${b} ${y(b)}L${m} ${y(m) + 44}Z" fill="#000" opacity=".12"/>`; }).join('');
+  return { W, url: `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} 96" width="${W}" height="96">${flags}<path d="M0 6Q${W / 2} 74 ${W} 6" fill="none" stroke="#f3e3c0" stroke-width="2"/></svg>`)}")` };
+}
+/** Leaves on strings, in the same arch as the pictures. */
+const leaves = (colours: string[]) => `<svg class="f-art" viewBox="0 0 600 248">${[[34, 160, 1.1], [62, 104, 1.5], [94, 132, .8], [126, 74, 1.3], [164, 90, .8], [212, 48, .7], [270, 32, .5], [330, 34, .5], [388, 46, .7], [436, 92, .8], [474, 70, 1.3], [506, 136, .8], [538, 102, 1.6], [566, 164, 1.1]].map(([x, y, k], i) => `<path d="M${x} 0V${y}" stroke="#e9dcb8" stroke-opacity=".7"/><g transform="translate(${x} ${y}) rotate(${i % 2 ? 14 : -12}) scale(${k})"><path d="M0 0C17 9 18 29 0 46C-18 29 -17 9 0 0Z" fill="${colours[i % 3]}"/><path d="M0 0C17 9 18 29 0 46Z" fill="#000" opacity=".12"/><path d="M0 2V42M0 16L8 10M0 16L-8 10M0 27L9 20M0 27L-9 20" stroke="#fff" stroke-opacity=".45" fill="none"/></g>`).join('')}</svg>`;
+
+async function wish(hero: HTMLElement, now: Now) {
+  const f = FESTIVALS.find(x => x.id === now.festival); if (!f) return [];
+  const art = ART[f.look], flags = PENNANTS[f.look], lit = LIT.includes(f.look);
+  await load([...(art ? [art] : []), ...(lit ? ['wire', 'wire-a', 'wire-b'] : [])]);
+  const frame = make('div', `festive f-day${flags ? ' f-row' : ''}`, `${lit ? `<i class="ny-wire">${LIGHTS}</i>` : ''}${flags ? '<i class="f-flags"></i>' : ''}<div class="f-place">${art ? `<img class="f-art" src="/images/festival/${art}.webp" alt="">` : LEAVES[f.look] ? leaves(LEAVES[f.look]) : ''}<div class="f-hang f-board"><b><span></span><small></small></b></div></div>`);
+  frame.querySelector('b span')!.textContent = f.wish; frame.querySelector('small')!.textContent = f.line;
+  if (flags) { const p = pennants(flags), row = frame.querySelector<HTMLElement>('.f-flags')!; row.style.backgroundImage = p.url; row.style.setProperty('--w', p.W + 'px'); }
+  hero.append(frame); return [frame];
 }
 
 /** Bursts over the peaks: one now and then before midnight, many after it. */
@@ -49,11 +76,11 @@ function fireworks(hero: HTMLElement, sky: HTMLElement, party: () => boolean) {
 }
 
 export async function dress(hero: HTMLElement, now: Now) {
-  const parts: Element[] = await (now.festival === 'christmas' ? christmas(hero) : newYear(hero)), frame = parts[0]; parts.forEach(p => p.setAttribute('aria-hidden', 'true'));
+  const parts: Element[] = await (now.festival === 'christmas' ? christmas(hero) : now.festival === 'newyear' ? newYear(hero) : wish(hero, now)), frame = parts[0]; if (!frame) return; parts.forEach(p => p.setAttribute('aria-hidden', 'true'));
 
   // Snow that has settled along the top of the card, drawn to its real width.
   const card = hero.querySelector<HTMLElement>('.hero-form');
-  if (card) {
+  if (card && (now.festival === 'christmas' || now.festival === 'newyear')) {
     const snow = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); snow.setAttribute('class', 'f-snow'); snow.setAttribute('aria-hidden', 'true');
     const heights = Array.from({ length: 60 }, (_, i) => 5.5 + 3.4 * Math.sin(i * 1.7) + 2.6 * Math.sin(i * .63 + 2)); let width = 0;
     const lane = () => { hero.style.setProperty('--lane', `${card.offsetTop - 52}px`); hero.style.setProperty('--card', `${card.offsetTop}px`); };

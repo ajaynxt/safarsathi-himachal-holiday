@@ -124,6 +124,6 @@ const later = (f: () => void) => 'requestIdleCallback' in window ? requestIdleCa
 const ready = () => later(() => {
   if (!calm) void import('./motion').then(m => { m.startReveals(); m.startScroll(); m.startPointer(); m.startDrag(); });
   const now = (window as unknown as { safarSeason?: { now: Now } }).safarSeason?.now; if (now?.on) void import('./season').then(m => m.startSeason(now));
-  const stage = document.querySelector<HTMLElement>('.hero-home'); if (stage && now?.on && /^(christmas|newyear)$/.test(now.festival)) void import('./festive').then(m => m.dress(stage, now));
+  const stage = document.querySelector<HTMLElement>('.hero-home'); if (stage && now?.on && now.festival) void import('./festive').then(m => m.dress(stage, now));
 });
 if (document.readyState === 'complete') ready(); else addEventListener('load', ready);
