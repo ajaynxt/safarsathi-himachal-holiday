@@ -108,12 +108,23 @@ ${pick(r => r === '/' || /about|contact|plan-my-trip|terms|policy|privacy/.test(
 `;
 }
 
+function tourPlanLink(route: string): string | undefined {
+  if (route.startsWith('/blog/') || !(/tour|package|honeymoon|destinations/.test(route)) || /cab|taxi|hotel/.test(route)) return undefined;
+  const combo = /kashmir/.test(route) ? 'kashmir' : /spiti/.test(route) ? 'spiti' : /ladakh/.test(route) ? 'ladakh' : /kerala/.test(route) ? 'kerala' : /amritsar/.test(route) ? 'amritsar' : /shimla-manali|honeymoon/.test(route) ? 'shimla-manali' : '';
+  const q = new URLSearchParams({ about: META[route].name });
+  if (combo) q.set('combo', combo);
+  return '/plan-my-trip/?' + q.toString();
+}
+function TourCustomize({ href }: { href: string }) {
+  return <section className="sec mint" id="customize-tour"><div className="wrap"><div className="custom-trip-box"><div><h2>Customize your holiday</h2><p>Choose dates, stops, days, travellers, hotel, meals and private transport around your budget. We will confirm the itinerary and offer a personalized quotation.</p><div className="actions"><a className="btn btn-main" href={href}>Customize your trip and get best quote</a></div></div><ul className="custom-steps"><li><b>Choose</b> your route and dates</li><li><b>Select</b> hotel, cab and activities</li><li><b>Send</b> your budget and preferences on WhatsApp</li><li>Final rate and availability confirmed before booking.</li></ul></div></div></section>;
+}
 export function render(route: string, { head, images, date }: { head: string; images: Record<string, { src: string; width: number }[]>; date?: string }): string | null {
   const page = PAGES[route]; if (!page) return null;
   setImages(images); shown.faqs = [];
   const set = page.hero ? srcset(page.hero) : '';
   const Body = page.body;
-  const html = splitH1(renderToString(<><Nav /><main id="main"><Body /></main><Footer about={META[route].name} />{route !== '/404.html' && <><ActionBar plan={page.bar} about={META[route].name} />{!page.bar && <Sheet about={META[route].name} />}</>}</>).replaceAll(" srcSet=\"", " srcset=\"").replace(/<h2[^>]*>[^<]*<\/h2>/g, h => h.replace(/\b(\d+|one|day)-(night|day|way|by)\b/g, '<span class="nw">$&</span>')));
+  const tourPlan = tourPlanLink(route);
+  const html = splitH1(renderToString(<><Nav /><main id="main"><Body />{tourPlan && <TourCustomize href={tourPlan} />}</main><Footer about={META[route].name} />{route !== '/404.html' && <><ActionBar plan={tourPlan ?? page.bar} about={META[route].name} />{!page.bar && <Sheet about={META[route].name} />}</>}</>).replaceAll(" srcSet=\"", " srcset=\"").replace(/<h2[^>]*>[^<]*<\/h2>/g, h => h.replace(/\b(\d+|one|day)-(night|day|way|by)\b/g, '<span class="nw">$&</span>')));
   return `<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">${route === '/' ? HOME_FIX : ''}
 ${tags(route, shown.faqs, date)}
 <meta name="theme-color" content="#064E35">${BOOT}${PREFETCH}<link rel="icon" type="image/svg+xml" href="/images/logo.svg">${page.hero ? `<link rel="preload" as="image" href="${page.hero}"${set ? ` imagesrcset="${set}" imagesizes="${phoneSizes(page.heroSizes ?? '100vw')}"` : ''} fetchpriority="high">` : ''}${route === '/' || route === '/destinations/' ? '<link rel="preconnect" href="https://commons.wikimedia.org"><link rel="preconnect" href="https://upload.wikimedia.org">' : ''}${head}<link rel="stylesheet" href="/measurement.css"><script src="/measurement.js" defer></script></head><body class="${page.theme ?? ''}">${html}</body></html>`;
