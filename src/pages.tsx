@@ -13,7 +13,6 @@ import { FAQ_HIMACHAL, FAQ_HOME, FAQ_HONEYMOON, FAQ_SHIMLA_MANALI, LANDING, MORE
 import { META } from './data/seo';
 
 const S = '/images/scenery/', H = '/images/hotels/';
-const COMMONS = 'https://commons.wikimedia.org/wiki/Special:FilePath/';
 const PlannerIsland = () => <div data-island="planner"><Planner /></div>;
 const FareIsland = ({ city }: { city?: string }) => <div data-island="fare" data-props={JSON.stringify({ city })}><FareFinder city={city} /></div>;
 
@@ -57,8 +56,8 @@ const MAG_PLACE: Record<string, string> = { 'shimla-manali': 'shimla-manali', 's
 const DEST: [string, string, string, string][] = [
   ['shimla-manali', 'Shimla and Manali', S + 'solang-camera.jpg', '/shimla-manali-tour/'], ['spiti-valley', 'Spiti Valley', S + 'key-monastery.jpg', '/spiti-valley-tour/'],
   ['kashmir', 'Jammu and Kashmir', S + 'pahalgam-camera.jpg', '/kashmir-tour-packages/'], ['ladakh', 'Leh and Ladakh', S + 'nubra-camera.jpg', '/ladakh-tour-packages/'], ['kerala', 'Kerala', S + 'munnar-camera.jpg', '/kerala-tour-packages/'],
-  ['rajasthan', 'Rajasthan', COMMONS + 'Jaipur-Hawa-Mahal.jpg?width=960', '/destinations/#rajasthan'], ['uttarakhand', 'Uttarakhand', 'https://images.unsplash.com/photo-1618661057370-7cf87dfad271?auto=format&fit=crop&fm=jpg&q=80&w=1000', '/destinations/#uttarakhand'],
-  ['goa', 'Goa', COMMONS + 'Goa_beach_view.jpg?width=960', '/destinations/#goa'], ['north-east-india', 'North East India', COMMONS + 'Kaziranga_National_Park.jpg?width=960', '/destinations/#north-east-india'], ['delhi-ncr', 'Delhi and NCR', COMMONS + 'Delhi_india_gate.jpg?width=960', '/destinations/#delhi-ncr'],
+  ['rajasthan', 'Rajasthan', S + 'rajasthan-camera.jpg', '/destinations/#rajasthan'], ['uttarakhand', 'Uttarakhand', S + 'uttarakhand-camera.jpg', '/destinations/#uttarakhand'],
+  ['goa', 'Goa', S + 'goa-camera.jpg', '/destinations/#goa'], ['north-east-india', 'North East India', S + 'kaziranga-camera.jpg', '/destinations/#north-east-india'], ['delhi-ncr', 'Delhi and NCR', S + 'delhi-camera.jpg', '/destinations/#delhi-ncr'],
 ];
 
 function HotelDoors() {

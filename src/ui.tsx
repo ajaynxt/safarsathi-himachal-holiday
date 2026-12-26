@@ -3,7 +3,7 @@ import { Brand } from './brand';
 export { Brand };
 import { SEASON } from './data/season';
 import { PRICE_DATE } from './data/seo';
-import { BUSINESS, FLEET, PHOTO_CREDITS, wa } from './data/site';
+import { BUSINESS, FLEET, wa } from './data/site';
 
 type Variants = Record<string, { src: string; width: number; tiny?: string }[]>;
 let images: Variants = {};
@@ -82,7 +82,7 @@ export function Footer({ about }: { about: string }) {
       <nav aria-label="More pages"><h2>More</h2><ul>{MORE.map(([h, n]) => <li key={h}><a href={h}>{n}</a></li>)}</ul></nav>
     </div>
     <ul className="foot-phones">{rest.map(p => <li key={p.number}><a href={`tel:${p.number}`}>{p.display}</a><span>{p.role}</span></li>)}<li><a href={`mailto:${BUSINESS.email}`}><Brand n="gmail" />{BUSINESS.email}</a><span>Email</span></li><li><a href={BUSINESS.instagram} target="_blank" rel="noopener noreferrer"><Brand n="instagram" />{BUSINESS.instagramHandle}</a><span>Instagram</span></li></ul>
-    <details className="credits"><summary>Photo credits</summary><ul>{PHOTO_CREDITS.map(([t, a, l, h]) => <li key={t}>{t}: <a href={h} target="_blank" rel="noopener noreferrer">{a}</a>, <a href={l === 'CC0' ? 'https://creativecommons.org/publicdomain/zero/1.0/' : `https://creativecommons.org/licenses/${l.startsWith('CC BY-SA') ? 'by-sa' : 'by'}/${l.split(' ').at(-1)}/`} target="_blank" rel="noopener noreferrer">{l}</a>, resized / cropped for display</li>)}<li>Rajasthan, Goa, Kaziranga and Delhi: Brijesh Gosai, Sajeev0101, Laavanya Sharma and Pavan2512, CC BY-SA 4.0, Wikimedia Commons. Uttarakhand: Unsplash.</li></ul></details>
+    <div className="credits"><a href="/media-licenses.html">Media licenses</a></div>
     <button type="button" className="season-toggle" data-season-toggle aria-pressed="true" hidden><span>Seasonal effects: on</span></button><div className="foot-end"><p>© 2026 Safar Sathi, Shimla. All rights reserved.</p><p className="foot-pol">{POLICY.map(([h, n]) => <a key={h} href={h}>{n}</a>)}</p><p>Website by <a href="https://ajaynxt.com" target="_blank" rel="noopener noreferrer">AJAYNXT</a></p></div>
   </div></footer>;
 }
