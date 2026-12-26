@@ -25,7 +25,7 @@ async function newYear(hero: HTMLElement) {
   const frame = make('div', 'festive', `<i class="ny-wire">${LIGHTS}</i><div class="ny"><i class="ny-stars"></i>${numbers}<div class="ny-words"><strong></strong><p></p><div class="ny-left"><span><b></b>days</span><span><b></b>hours</span><span><b></b>min</span><span><b></b>sec</span></div></div></div>`);
   const [title, line] = [frame.querySelector('strong')!, frame.querySelector('.ny-words p')!], cells = [...frame.querySelectorAll('b')]; let arrived = false, clock = 0;
   const tick = () => { const s = Math.floor((midnight - Date.now()) / 1000); arrived = s < 0; frame.classList.toggle('here', arrived);
-    title.textContent = arrived ? `Happy New Year ${year}` : `${year}, coming soon`; line.textContent = arrived ? 'Start it in the mountains.' : `Goodbye ${year - 1}. Happy New Year!`;
+    title.textContent = arrived ? `Happy New Year ${year}` : 'Happy New Year'; line.textContent = arrived ? 'Start it in the mountains.' : `Goodbye ${year - 1}. ${year} is coming soon.`;
     if (arrived) return clearInterval(clock); [s / 86400, s % 86400 / 3600, s % 3600 / 60, s % 60].forEach((v, i) => { const t = String(Math.floor(v)).padStart(2, '0'); if (cells[i].textContent !== t) cells[i].textContent = t; }); };
   clock = window.setInterval(tick, 1000); tick();
   const sky = make('div', 'festive festive-sky', '<canvas></canvas>'); hero.append(sky, frame); if (!still()) fireworks(hero, sky, () => arrived); return [frame, sky];
@@ -34,11 +34,11 @@ async function newYear(hero: HTMLElement) {
 /** Bursts over the peaks: one now and then before midnight, many after it. */
 function fireworks(hero: HTMLElement, sky: HTMLElement, party: () => boolean) {
   const cv = sky.querySelector('canvas')!, g = cv.getContext('2d')!, small = innerWidth < 900, R = Math.min(devicePixelRatio || 1, small ? 1 : 1.5), rnd = (a: number, b: number) => a + Math.random() * (b - a);
-  const COLORS = ['#ffd27a', '#ff9d42', '#fff3d0', '#7fd6a4', '#ff7f7f']; let W = 0, H = 0, last = 0, wait = .6, shots: number[][] = [], sparks: number[][] = [], flash: number[][] = [];
+  const COLORS = ['#ffd27a', '#ffe9b8', '#f0b04a']; let W = 0, H = 0, last = 0, wait = .6, shots: number[][] = [], sparks: number[][] = [], flash: number[][] = [];
   const fit = () => { W = hero.clientWidth; H = hero.clientHeight; cv.width = W * R; cv.height = H * R; }; fit(); new ResizeObserver(fit).observe(hero);
   const burst = (x: number, y: number) => { const n = small ? 40 : 78, c = Math.random() * COLORS.length | 0, c2 = Math.random() * COLORS.length | 0, v = rnd(230, 340) * (small ? .6 : 1); for (let i = 0; i < n; i++) { const a = i / n * 6.283 + rnd(-.05, .05), s = v * (i % 3 ? rnd(.82, 1) : rnd(.35, .6)); sparks.push([x, y, Math.cos(a) * s, Math.sin(a) * s, 0, rnd(1.3, 2.3), i % 3 ? c : c2]); } flash.push([x, y, 1]); };
   const step = (t: number) => { requestAnimationFrame(step); const gap = t - last; if (gap < (small ? 32 : 15)) return; last = t; if (document.hidden || sky.classList.contains('rest') || document.documentElement.classList.contains('season-off')) return; const d = Math.min(.05, gap / 1000);
-    if ((wait -= d) < 0 && shots.length < 3) { wait = party() ? rnd(.5, 1.2) : rnd(1.1, 2.3); const x = W * (small ? rnd(.12, .88) : Math.random() < .5 ? rnd(.5, .62) : rnd(.87, .98)); // clear of the numbers and the countdown
+    if ((wait -= d) < 0 && shots.length < 3) { wait = party() ? rnd(.5, 1.2) : rnd(2.4, 4.2); const x = W * (small ? rnd(.12, .88) : Math.random() < .5 ? rnd(.5, .62) : rnd(.87, .98)); // clear of the numbers and the countdown
       shots.push([x + rnd(-40, 40), H * .74, x, small ? H * rnd(.2, .4) : H * rnd(.3, .54), 0]); }
     g.setTransform(R, 0, 0, R, 0, 0); g.clearRect(0, 0, W, H); g.lineCap = 'round'; g.globalCompositeOperation = 'lighter';
     shots = shots.filter(s => { s[4] += d / .85; const e = 1 - (1 - Math.min(1, s[4])) ** 2, x = s[0] + (s[2] - s[0]) * e, y = s[1] + (s[3] - s[1]) * e; if (s[4] >= 1) { burst(s[2], s[3]); return false; } g.globalAlpha = .8 * (1 - e * .6); g.strokeStyle = '#ffe2a0'; g.lineWidth = 2; g.beginPath(); g.moveTo(x, y); g.lineTo(x - (s[2] - s[0]) * .05, y + 26 * (1 - e) + 5); g.stroke(); return true; });
