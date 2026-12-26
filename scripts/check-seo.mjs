@@ -36,8 +36,7 @@ for (const r of routes) {
   if (r !== '/' && !(graph.some(g => g['@type'] === 'BreadcrumbList') && main.includes('class="crumbs"'))) problems.push(`Breadcrumb missing: ${r}`);
   const faq = graph.find(g => g['@type'] === 'FAQPage'); for (const q of faq?.mainEntity ?? []) if (!body.includes(flat(q.name)) || !body.includes(flat(q.acceptedAnswer.text))) problems.push(`Question not visible on ${r}: ${q.name}`);
   for (const x of all.matchAll(/"price":(\d+)/g)) if (!html.includes('₹' + Number(x[1]).toLocaleString('en-IN'))) problems.push(`Price ${x[1]} in search data is not on ${r}`);
-  if (r.startsWith('/blog/') && r !== '/blog/' && !r.startsWith('/blog/topic/') && !graph.some(g => g['@type'] === 'BlogPosting')) problems.push('BlogPosting missing: ' + r);
-  if (r.startsWith('/blog/topic/') && !graph.some(g => g['@type'] === 'CollectionPage')) problems.push('CollectionPage missing: ' + r);
+  if (r.startsWith('/blog/') && r !== '/blog/' && !graph.some(g => g['@type'] === 'BlogPosting')) problems.push('BlogPosting missing: ' + r);
   for (const [, href] of html.matchAll(/href="(tel:[^"]+|https:\/\/wa\.me\/[^"]+)"/g)) { const u = new URL(href.replace(/&amp;/g, '&')); const n = u.pathname.replace(/\D/g, ''); if (u.host === 'wa.me' && !n) continue; if (!PHONES.includes(n)) problems.push(`Wrong number ${n} on ${r}`); if (u.protocol === 'tel:') calls++; else { chats++; if ((u.searchParams.get('text') ?? '').length < 20) problems.push(`Empty WhatsApp text on ${r}`); } }
   for (const [, e] of html.matchAll(/mailto:([^"?]+)/g)) if (e !== 'safarsathi.india@gmail.com') problems.push(`Wrong email ${e} on ${r}`);
   const bar = /class="bar glass"[\s\S]*?wa\.me\/918351987587\?text=([^"]+)/.exec(html); if (!bar || !decodeURIComponent(bar[1]).includes(m.name)) problems.push(`WhatsApp bar does not name the page: ${r}`);

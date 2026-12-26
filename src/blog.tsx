@@ -31,12 +31,12 @@ export const TOPICS = [...new Set(POSTS.map(p => p.category))].sort();
 const topicUrl = (c: string) => `/blog/topic/${id(c)}/`;
 const day = (d: string) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const latest = POSTS.reduce((a, p) => p.updated > a ? p.updated : a, '');
-const TOPIC_TEXT: Record<string, string> = { Seasons: 'When to go, what the weather does and what to pack.', 'Roads and transport': 'Distances, trains, passes and permits, explained simply.', Planning: 'Budgets, day plans and the choices that shape a trip.', 'Customized tours': 'Choose your own route, dates, stays, transport and budget for a personalized quotation.' };
+const TOPIC_TEXT: Record<string, string> = { Seasons: 'When to go, what the weather does and what to pack.', 'Roads and transport': 'Distances, trains, passes and permits, explained simply.', Planning: 'Budgets, day plans and the choices that shape a trip.' };
 
 // Search data for the blog. A topic page is offered to Google only when it has at least five articles, so it is never a thin page.
 export const BLOG_META: Record<string, Meta> = {
-  '/blog/': { t: 'Himachal Travel Blog: Roads, Seasons, Budget | Safar Sathi', d: `${POSTS.length} practical guides on Himachal and destinations across India: routes, stays, seasons and customized tour planning.`, k: ['himachal travel blog'], crumb: 'Blog', img: '/images/scenery/sangla-snow.jpg', name: 'Himachal trip advice', u: latest },
-  ...Object.fromEntries(TOPICS.map(c => [topicUrl(c), { t: `${c}: Travel Guides | Safar Sathi`, d: `Travel guides on ${c.toLowerCase()}. ${TOPIC_TEXT[c] ?? ''}`.trim(), k: [], crumb: c, parent: ['Blog', '/blog/'] as [string, string], img: POSTS.find(p => p.category === c)!.image, name: 'Himachal trip advice', noindex: POSTS.filter(p => p.category === c).length < 5, u: latest }])),
+  '/blog/': { t: 'Himachal Travel Blog: Roads, Seasons, Budget | Safar Sathi', d: `${POSTS.length} short, practical guides on Shimla, Manali and Spiti: best months, snowfall, distances, permits, packing and real trip costs.`, k: ['himachal travel blog'], crumb: 'Blog', img: '/images/scenery/sangla-snow.jpg', name: 'Himachal trip advice', u: latest },
+  ...Object.fromEntries(TOPICS.map(c => [topicUrl(c), { t: `${c}: Himachal Travel Guides | Safar Sathi`, d: `Himachal guides on ${c.toLowerCase()}. ${TOPIC_TEXT[c] ?? ''}`.trim(), k: [], crumb: c, parent: ['Blog', '/blog/'] as [string, string], img: POSTS.find(p => p.category === c)!.image, name: 'Himachal trip advice', noindex: POSTS.filter(p => p.category === c).length < 5, u: latest }])),
   ...Object.fromEntries(POSTS.map(p => [p.url, { t: p.metaTitle, d: p.description, k: [p.keyword], crumb: p.title, parent: ['Blog', '/blog/'] as [string, string], img: p.image, name: p.title, u: p.updated }])),
 };
 Object.assign(META, BLOG_META);
@@ -47,14 +47,14 @@ const Card = ({ p, big, top }: { p: Post; big?: boolean; /** The card sits right
 
 export function BlogHome() {
   const top = POSTS.find(p => p.slug === FEATURED) ?? POSTS[0];
-  return <><section className="hero-blog"><div className="wrap"><Crumbs items={[['Blog']]} /><h1>Himachal Travel Blog</h1><p className="lead">Straight answers before you travel, from Himachal to other destinations across India. Choose your route, dates, stays and budget.</p></div>
+  return <><section className="hero-blog"><div className="wrap"><Crumbs items={[['Blog']]} /><h1>Himachal Travel Blog</h1><p className="lead">Straight answers before you travel: which month, which road, how much money and what to carry.</p></div>
     <div className="wrap"><Card p={top} big /></div></section>
     <section className="sec ivory"><div className="wrap"><div className="head head-row"><div><h2>All guides</h2></div><div className="post-find"><label className="f">Search the guides<input type="search" data-post-search placeholder="Snow, permit, budget…" /></label><div className="filter" data-filter="posts" role="group" aria-label="Filter by topic">{['All', ...TOPICS].map((x, i) => <button type="button" key={x} data-value={x} aria-pressed={i === 0}>{x}</button>)}</div></div></div>
       <p className="hint" role="status" data-post-count /><div className="posts">{POSTS.filter(p => p !== top).map(p => <Card key={p.slug} p={p} />)}</div></div></section>
     <section className="sec mint"><div className="wrap"><div className="head"><h2>Browse by topic</h2></div><ul className="combo-list">{TOPICS.map(c => <li key={c}><a href={topicUrl(c)}><b>{c}</b><span>{POSTS.filter(p => p.category === c).length} guides</span></a></li>)}</ul></div></section>
     <section className="sec pine"><div className="wrap split-text"><div><h2>Ready to turn it into a trip?</h2><p>Send your dates and budget. We reply with a day-wise plan and a written quotation.</p></div><div className="actions"><WA msg="Hello Safar Sathi, I read your blog and want to plan a Himachal trip." className="btn btn-main">Ask on WhatsApp</WA><a className="btn btn-glass" href="/plan-my-trip/">Use the trip planner</a></div></div></section></>;
 }
-export const Topic = ({ c }: { c: string }) => <><section className="hero-blog hero-topic"><div className="wrap"><Crumbs items={[['Blog', '/blog/'], [c]]} /><h1>{c}: Travel Guides</h1><p className="lead">{TOPIC_TEXT[c]}</p></div></section><section className="sec ivory"><div className="wrap"><div className="posts">{POSTS.filter(p => p.category === c).map(p => <Card top key={p.slug} p={p} />)}</div><div className="actions"><a className="btn btn-line" href="/blog/">See all guides</a></div></div></section></>;
+export const Topic = ({ c }: { c: string }) => <><section className="hero-blog hero-topic"><div className="wrap"><Crumbs items={[['Blog', '/blog/'], [c]]} /><h1>{c}: Himachal Guides</h1><p className="lead">{TOPIC_TEXT[c]}</p></div></section><section className="sec ivory"><div className="wrap"><div className="posts">{POSTS.filter(p => p.category === c).map(p => <Card top key={p.slug} p={p} />)}</div><div className="actions"><a className="btn btn-line" href="/blog/">See all guides</a></div></div></section></>;
 
 export function Article({ p }: { p: Post }) {
   const link = 'https://safarsathi.in' + p.url, e = encodeURIComponent; const names = (u: string) => META[u]?.crumb ?? META[u]?.name ?? u;

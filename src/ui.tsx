@@ -36,22 +36,12 @@ const NAV: [string, [string, string, string][]][] = [
   ['Taxi', [['/shimla-taxi-service/', 'Shimla taxi', 'Kufri, Manali, Chandigarh'], ['/chandigarh-to-shimla-cab/', 'Chandigarh to Shimla cab', 'From ₹2,800 one way'], ['/chandigarh-taxi-service/', 'Chandigarh to Manali cab', 'From ₹5,000 one way'], ['/delhi-to-manali-cab/', 'Delhi to Manali cab', 'From ₹18 per km'], ['/manali-taxi-service/', 'Manali taxi', 'Solang and transfers'], ['/himachal-taxi-service/', 'All fares', 'Every route and vehicle']]],
 ];
 
-const TOUR_NAV_IMAGES: Record<string, string> = {
-  '/shimla-manali-tour/': '/images/scenery/solang-camera.jpg',
-  '/spiti-valley-tour/': '/images/scenery/key-monastery.jpg',
-  '/himachal-tour-packages/': '/images/scenery/sangla-snow.jpg',
-  '/kashmir-tour-packages/': '/images/scenery/pahalgam-camera.jpg',
-  '/ladakh-tour-packages/': '/images/scenery/nubra-camera.jpg',
-  '/kerala-tour-packages/': '/images/scenery/munnar-camera.jpg',
-  '/honeymoon-packages/': '/images/scenery/shimla-hills.jpg',
-  '/india-tour-packages/': '/images/scenery/amritsar-camera.jpg',
-};
 export function Nav() {
   return <>
     <a className="skip" href="#main">Skip to content</a>
     <header className="nav"><div className="nav-in glass">
       <a className="logo" href="/" aria-label="Safar Sathi home"><img src="/images/logo.png" srcSet={srcset('/images/logo.png') || undefined} sizes="120px" alt="Safar Sathi" width="120" height="60" /></a>
-      <nav aria-label="Main">{NAV.map(([t, items]) => <details key={t}><summary>{t}</summary><div className={t === 'Tours' ? 'mega mega-photos' : 'mega'}><ul>{items.map(([h, n, d]) => <li key={h}><a href={h}>{t === 'Tours' && TOUR_NAV_IMAGES[h] && <Img src={TOUR_NAV_IMAGES[h]} alt="" sizes="96px" className="nav-thumb" />}<div><b>{n}</b><span>{d}</span></div></a></li>)}</ul>{t === 'Tours' && <a className="mega-custom" href="/plan-my-trip/">Customize any trip and get a quote</a>}</div></details>)}
+      <nav aria-label="Main">{NAV.map(([t, items]) => <details key={t}><summary>{t}</summary><div className="mega"><ul>{items.map(([h, n, d]) => <li key={h}><a href={h}><b>{n}</b><span>{d}</span></a></li>)}</ul></div></details>)}
         <a href="/destinations/">Destinations</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
       <a className="nav-call" href={`tel:${BUSINESS.phones[0].number}`} aria-label={`Call ${BUSINESS.phones[0].display}`}><Icon n="phone" /><span>{BUSINESS.phones[0].display}</span></a>
       <a className="btn btn-main nav-cta" href="/plan-my-trip/">Plan my trip</a>
@@ -60,7 +50,7 @@ export function Nav() {
     <dialog id="menu" className="drawer" aria-label="Menu">
       <div className="drawer-in"><button className="drawer-x" type="button" data-close aria-label="Close menu">×</button>
         <a className="drawer-home" href="/">Home</a>
-        {NAV.map(([t, items]) => <details key={t}><summary>{t}</summary><ul>{items.map(([h, n]) => <li key={h}><a href={h} className={t === 'Tours' ? 'drawer-tour' : undefined}>{t === 'Tours' && TOUR_NAV_IMAGES[h] && <Img src={TOUR_NAV_IMAGES[h]} alt="" sizes="72px" className="nav-thumb" />}{n}</a></li>)}</ul></details>)}
+        {NAV.map(([t, items]) => <details key={t}><summary>{t}</summary><ul>{items.map(([h, n]) => <li key={h}><a href={h}>{n}</a></li>)}</ul></details>)}
         <a href="/destinations/">Destinations</a><a href="/blog/">Blog</a><a href="/about/">About us</a><a href="/contact/">Contact</a>
         <a className="btn btn-main" href="/plan-my-trip/">Plan my trip</a><Call className="btn btn-line" />
       </div></dialog>
@@ -82,7 +72,7 @@ export function Footer({ about }: { about: string }) {
       <nav aria-label="More pages"><h2>More</h2><ul>{MORE.map(([h, n]) => <li key={h}><a href={h}>{n}</a></li>)}</ul></nav>
     </div>
     <ul className="foot-phones">{rest.map(p => <li key={p.number}><a href={`tel:${p.number}`}>{p.display}</a><span>{p.role}</span></li>)}<li><a href={`mailto:${BUSINESS.email}`}><Brand n="gmail" />{BUSINESS.email}</a><span>Email</span></li><li><a href={BUSINESS.instagram} target="_blank" rel="noopener noreferrer"><Brand n="instagram" />{BUSINESS.instagramHandle}</a><span>Instagram</span></li></ul>
-    <div className="credits"><a href="/media-licenses.html">Media licenses</a></div>
+    <details className="credits"><summary>Photo credits</summary><ul><li><a href="/media-licenses.html">Media licenses</a></li></ul></details>
     <button type="button" className="season-toggle" data-season-toggle aria-pressed="true" hidden><span>Seasonal effects: on</span></button><div className="foot-end"><p>© 2026 Safar Sathi, Shimla. All rights reserved.</p><p className="foot-pol">{POLICY.map(([h, n]) => <a key={h} href={h}>{n}</a>)}</p><p>Website by <a href="https://ajaynxt.com" target="_blank" rel="noopener noreferrer">AJAYNXT</a></p></div>
   </div></footer>;
 }

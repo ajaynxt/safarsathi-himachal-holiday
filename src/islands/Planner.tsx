@@ -66,7 +66,7 @@ export function Planner() {
   const edit = (i: number, c: Partial<Plan['stops'][number]>) => set({ stops: p.stops.map((s, k) => k === i ? { ...s, ...c } : s) });
   const toggle = (s: Service) => set({ services: has(p, s) ? p.services.filter(x => x !== s) : [...p.services, s] });
   const seats = SEATS[p.vehicle];
-  const seasonal = p.stops.some(s => /Spiti|Kinnaur|Kashmir|Ladakh/.test(REGION_OF[s.place] ?? '') || ['Sach Pass', 'Jalori Pass', 'Chanshal Pass', 'Solang Valley', 'Pangi Valley', 'Manimahesh'].includes(s.place));
+  const seasonal = p.stops.some(s => /Spiti|Kinnaur|Ladakh/.test(REGION_OF[s.place] ?? '') || ['Sach Pass', 'Jalori Pass', 'Chanshal Pass', 'Solang Valley', 'Pangi Valley', 'Manimahesh'].includes(s.place));
   const fits = OFFERS.filter(o => o.price !== null && o.price <= Number(p.budget) && (o.unit === 'person' ? people === 1 : people === 2));
 
   const submit = (e: React.FormEvent) => {
@@ -137,7 +137,7 @@ export function Planner() {
           {has(p, 'stay') && <div><label className="f">Stay<select value={p.stay} onChange={e => set({ stay: e.target.value })}>{STAYS.map(x => <option key={x}>{x}</option>)}</select></label>
             <label className="check"><input type="checkbox" checked={perStop} onChange={e => { setPerStop(e.target.checked); if (!e.target.checked) set({ stops: p.stops.map(s => ({ ...s, stay: '' })) }); }} />Choose a different stay for each destination</label></div>}
           {has(p, 'cab') && <label className="f">Vehicle<select value={p.vehicle} onChange={e => set({ vehicle: e.target.value })}>{VEHICLES.map(x => <option key={x}>{x}</option>)}</select></label>}
-          {has(p, 'meals') && <label className="f">Meals<select value={p.meals} onChange={e => set({ meals: e.target.value })}>{['Room only (no meals)', 'Breakfast only', 'Breakfast and dinner', 'All meals', 'Vegetarian, all meals', 'Discuss with me'].map(x => <option key={x}>{x}</option>)}</select></label>}
+          {has(p, 'meals') && <label className="f">Meals<select value={p.meals} onChange={e => set({ meals: e.target.value })}>{['Breakfast only', 'Breakfast and dinner', 'All meals', 'Vegetarian, all meals', 'Discuss with me'].map(x => <option key={x}>{x}</option>)}</select></label>}
         </div>
         {has(p, 'stay') && (p.stay === 'Other' || p.stops.some(s => s.stay === 'Other')) && <label className="f">Describe the other stay<input value={p.otherStay} maxLength={80} onChange={e => set({ otherStay: e.target.value })} /></label>}
         {has(p, 'cab') && p.vehicle === 'Other' && <label className="f">Name the other vehicle<input value={p.otherVehicle} maxLength={60} onChange={e => set({ otherVehicle: e.target.value })} /></label>}
