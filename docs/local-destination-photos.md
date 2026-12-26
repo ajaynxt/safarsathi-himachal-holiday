@@ -9,3 +9,5 @@ All new files below are actual destination photographs downloaded at 1280px widt
 - `uttarakhand-camera.jpg` — Photos Worldwide, CC0 1.0, https://commons.wikimedia.org/wiki/File:The_serene_Deoria_Tal_Uttarakhand_India.jpg
 
 Required attributions for older photos are in `public/media-licenses.html`. Do not remove them while using attribution-required photos.
+
+- `public/images/hotels/manali/manali_resort_13.jpeg` — genuine Manali mountain and wooded-hill photograph, Sudarshan Bhat (Nikon D5200), CC0 1.0; downloaded at 1920 × 1080 from https://commons.wikimedia.org/wiki/File:Granite_mountains_among_hills_(Unsplash).jpg. Replacement for the single requested image; not a photo of a specific hotel property.
