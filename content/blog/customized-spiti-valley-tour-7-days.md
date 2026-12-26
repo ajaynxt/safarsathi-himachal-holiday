@@ -1,7 +1,7 @@
 ---
 title: Customize a Spiti Valley tour around your dates and route
 metaTitle: Customized Spiti Valley Tour Planner | Safar Sathi
-description: Request a personalized Spiti Valley itinerary covering Kinnaur, Kaza, Tabo and nearby villages with suitable stays, private transport and seasonal route options.
+description: Customize your Spiti Valley itinerary through Kinnaur, Kaza, Tabo and nearby villages. Choose suitable stays, private transport and a seasonal route.
 keyword: customized Spiti Valley tour package
 secondary: Spiti 7 day private tour, Kinnaur Spiti custom trip
 category: Customized tours
@@ -12,7 +12,7 @@ updated: 2026-12-26
 related: customized-kashmir-tour-7-days, custom-shimla-manali-holiday-planner, customized-leh-ladakh-tour-planner
 tours: /spiti-valley-tour/, /plan-my-trip/
 ---
-A customized Spiti Valley trip begins with the route rather than a fixed sightseeing checklist. A six-night, seven-day request is a useful starting point, but the final itinerary must allow appropriate acclimatisation, comfortable driving days and suitable overnight stops. Longer trips may be more appropriate for some guests.
+A customized Spiti Valley tour package begins with the route rather than a fixed sightseeing checklist. A six-night, seven-day request is a useful starting point, but the final itinerary must allow appropriate acclimatisation, comfortable driving days and suitable overnight stops. Longer trips may be more appropriate for some guests.
 
 ## Build a route through Kinnaur and Spiti
 

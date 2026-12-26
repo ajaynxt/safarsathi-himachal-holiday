@@ -1,7 +1,7 @@
 ---
 title: How to customize a 7-day Kashmir tour for your group
 metaTitle: Customized Kashmir Tour: 6 Nights 7 Days | Safar Sathi
-description: Plan a customized Kashmir holiday around Srinagar, Gulmarg, Pahalgam and Sonamarg. Choose pickup, rooms, cab, meal plan and budget before requesting a quote.
+description: Customize a Kashmir holiday around Srinagar, Gulmarg, Pahalgam and Sonamarg. Choose pickup, rooms, cab, meals and budget before requesting a quote.
 keyword: customized Kashmir tour package 7 days
 secondary: Kashmir group holiday, tailor-made Kashmir itinerary
 category: Customized tours
