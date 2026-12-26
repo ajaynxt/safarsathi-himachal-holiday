@@ -1,5 +1,6 @@
-# Draws the pine garland, lights, ornaments and flying sleigh for the homepage at Christmas and New Year.
-# Run: pip install cairocffi pillow && python3 scripts/draw-christmas.py
+# Draws the homepage decorations: pine garland, ornaments and sleigh for Christmas, light strings for New Year.
+# The gold balloon numbers and hanging stars (gold-*.webp, hang-gold.webp) come from Ajay's own AJAYNXT website.
+# Run: pip install cairocffi pillow && python3 scripts/draw-festive.py
 import math, random, io
 import cairocffi as cairo
 from PIL import Image
@@ -176,4 +177,21 @@ def sleigh():
         for i, x in enumerate((191, 238, 285)): deer(c, x + 8, 60 - i * 3.6, 1.04, ph + i * 1.1, near)
         sled(c, 126, 65, 1.2, ph); c.restore()
     save(s, 'sleigh', 74)
-swag(); side(); corner(); ornaments(); sleigh()
+
+# 6. New Year: two strings of lights, repeating along the top edge
+def wire():
+    long, short = (lambda x: 8 + 50 * math.sin(math.pi * ((x % W) / W))), (lambda x: 6 + 26 * math.sin(math.pi * (((x + W / 2) % W) / W)))
+    s, c = canvas(W, H)
+    for f in (short, long):
+        c.move_to(0, f(0)); [c.line_to(x, f(x)) for x in range(1, W + 1)]; c.set_line_width(1.5); ink(c, '#2a1c10', .9); c.stroke(); c.move_to(0, f(0) - .5); [c.line_to(x, f(x) - .5) for x in range(1, W + 1)]; c.set_line_width(.5); ink(c, '#d9a94e', .8); c.stroke()
+    spots = [(x, long(x)) for x in range(19, W, 38)] + [(x, short(x)) for x in range(0, W, 38)]
+    for x, y in spots: ink(c, '#3a2816'); c.rectangle(x - 1.5, y - 1, 3, 4); c.fill(); c.arc(x, y + 5.5, 2.8, 0, TAU); ink(c, '#f4c56b', .75); c.fill()
+    save(s, 'wire')
+    for n, name in enumerate(('wire-a', 'wire-b')):
+        s, c = canvas(W, H)
+        for i, (x, y) in enumerate(spots):
+            if i % 2 == n:
+                for o in (-W, 0, W): light(c, x + o, y + 5.5, warm=i % 3 != 1, size=.95)
+        save(s, name)
+
+swag(); side(); corner(); ornaments(); sleigh(); wire()

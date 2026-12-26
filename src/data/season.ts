@@ -31,8 +31,9 @@ export const SEASON = {
 
   /** Month-day repeats every year. A full year-month-day runs once: add new Holi and Diwali dates each year. The first match wins. */
   festivalDates: [
-    { id: 'christmas', from: '12-20', to: '12-26', greeting: 'Merry Christmas from Shimla' },
-    { id: 'newyear', from: '12-27', to: '01-03', greeting: 'Happy New Year from the hills' },
+    { id: 'christmas', from: '12-20', to: '12-25', greeting: 'Merry Christmas from Shimla' },
+    { id: 'newyear', from: '12-26', to: '12-31', greeting: 'The new year is coming soon. Where will you start it?' },
+    { id: 'newyear', from: '01-01', to: '01-05', greeting: 'Happy New Year from the hills' },
     { id: 'valentine', from: '02-10', to: '02-14', greeting: "Happy Valentine's Day, you two" },
     { id: 'holi', from: '2027-03-20', to: '2027-03-23', greeting: 'Happy Holi from Shimla' },
     { id: 'holi', from: '2028-03-09', to: '2028-03-12', greeting: 'Happy Holi from Shimla' },
