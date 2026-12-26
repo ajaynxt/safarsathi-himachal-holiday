@@ -79,4 +79,11 @@ export const PHOTO_CREDITS = [
   ['Pangong Lake', 'Harry 27', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Pangong_lake_scenic.jpg'],
   ['Golden Temple', 'Bernard Gagnon', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Golden_Temple,_Amritsar_01.jpg'],
   ['Kerala houseboats', 'Vyacheslav Argenberg', 'CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:Kerala_backwaters,_Houseboats,_India.jpg'],
+  ["Solang Valley, Manali", "TulikaPriyadarshini", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Solang_valley_in_manali.jpg"],
+  ["Munnar tea plantations", "© 2011 Jee & Rani Nature Photography", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:View_of_tea_plantations_in_Munnar.jpg"],
+  ["Nubra Valley, Ladakh", "Raghavan V", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Nubra_Sand_Dunes.jpg"],
+  ["Aru Valley, Pahalgam", "Harshruti", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Aru_Valley1.jpg"],
+  ["Golden Temple sunrise, Amritsar", "Maharajaking84", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Shri_Harmandir_Sahib_,_Golden_Temple._Amritsar_,_Punjab_,_India.jpg"],
+  ["Traditional shikara, Dal Lake", "Jyoti Chiring", "CC0", "https://commons.wikimedia.org/wiki/File:Traditional_shikara_on_Dal_lake_in_Srinagar,_Jammu_and_Kashmir,_India.jpg"],
+  ["Houseboats at Nigeen Lake", "Doniv79", "CC BY-SA 2.5", "https://commons.wikimedia.org/wiki/File:Kashmir_houseboats.jpg"],
 ];

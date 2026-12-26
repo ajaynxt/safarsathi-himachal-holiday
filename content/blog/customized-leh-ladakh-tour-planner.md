@@ -5,8 +5,8 @@ description: Personalize a Leh Ladakh holiday with Leh, Nubra Valley and Pangong
 keyword: customized Leh Ladakh tour planner
 secondary: personalized Ladakh tour, private Ladakh holiday
 category: Customized tours
-image: /images/scenery/pangong-lake.jpg
-alt: Pangong Lake surrounded by mountains in Ladakh
+image: /images/scenery/nubra-camera.jpg
+alt: Sand dunes and mountains in Nubra Valley, Ladakh
 published: 2026-12-26
 updated: 2026-12-26
 related: customized-kashmir-tour-7-days, customized-spiti-valley-tour-7-days, custom-shimla-manali-holiday-planner

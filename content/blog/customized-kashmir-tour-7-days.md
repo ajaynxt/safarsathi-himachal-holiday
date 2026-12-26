@@ -5,8 +5,8 @@ description: Plan a customized Kashmir holiday around Srinagar, Gulmarg, Pahalga
 keyword: customized Kashmir tour package 7 days
 secondary: Kashmir group holiday, tailor-made Kashmir itinerary
 category: Customized tours
-image: /images/scenery/dal-lake.jpg
-alt: A shikara on Dal Lake in Srinagar
+image: /images/scenery/pahalgam-camera.jpg
+alt: Snow-covered mountains above pine forest in Aru Valley, Pahalgam
 published: 2026-12-26
 updated: 2026-12-26
 related: customized-spiti-valley-tour-7-days, custom-shimla-manali-holiday-planner, customized-leh-ladakh-tour-planner

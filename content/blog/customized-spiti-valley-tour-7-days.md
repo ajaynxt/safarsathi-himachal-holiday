@@ -5,8 +5,8 @@ description: Request a personalized Spiti Valley itinerary covering Kinnaur, Kaz
 keyword: customized Spiti Valley tour package
 secondary: Spiti 7 day private tour, Kinnaur Spiti custom trip
 category: Customized tours
-image: /images/scenery/dhankar-spiti.jpg
-alt: Dhankar monastery above the Spiti valley
+image: /images/scenery/key-monastery.jpg
+alt: Key Monastery and mountains in Spiti Valley
 published: 2026-12-26
 updated: 2026-12-26
 related: customized-kashmir-tour-7-days, custom-shimla-manali-holiday-planner, customized-leh-ladakh-tour-planner

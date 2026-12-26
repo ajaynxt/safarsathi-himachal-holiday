@@ -5,8 +5,8 @@ description: Plan your own Kerala holiday with Kochi, Munnar, Thekkady and Allep
 keyword: customized Kerala holiday planner
 secondary: private Kerala tour, bespoke Kerala family holiday
 category: Customized tours
-image: /images/scenery/kerala-houseboat.jpg
-alt: Houseboats on Kerala's backwaters
+image: /images/scenery/munnar-camera.jpg
+alt: Tea plantations and green mountains in Munnar, Kerala
 published: 2026-12-26
 updated: 2026-12-26
 related: customized-kashmir-tour-7-days, customized-spiti-valley-tour-7-days, custom-shimla-manali-holiday-planner

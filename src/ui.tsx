@@ -37,14 +37,14 @@ const NAV: [string, [string, string, string][]][] = [
 ];
 
 const TOUR_NAV_IMAGES: Record<string, string> = {
-  '/shimla-manali-tour/': '/images/scenery/shimla-hills.jpg',
-  '/spiti-valley-tour/': '/images/scenery/dhankar-spiti.jpg',
+  '/shimla-manali-tour/': '/images/scenery/solang-camera.jpg',
+  '/spiti-valley-tour/': '/images/scenery/key-monastery.jpg',
   '/himachal-tour-packages/': '/images/scenery/sangla-snow.jpg',
-  '/kashmir-tour-packages/': '/images/scenery/dal-lake.jpg',
-  '/ladakh-tour-packages/': '/images/scenery/pangong-lake.jpg',
-  '/kerala-tour-packages/': '/images/scenery/kerala-houseboat.jpg',
-  '/honeymoon-packages/': '/images/hotels/shimla/shimla_12.jpeg',
-  '/india-tour-packages/': '/images/scenery/key-monastery.jpg',
+  '/kashmir-tour-packages/': '/images/scenery/pahalgam-camera.jpg',
+  '/ladakh-tour-packages/': '/images/scenery/nubra-camera.jpg',
+  '/kerala-tour-packages/': '/images/scenery/munnar-camera.jpg',
+  '/honeymoon-packages/': '/images/scenery/shimla-hills.jpg',
+  '/india-tour-packages/': '/images/scenery/amritsar-camera.jpg',
 };
 export function Nav() {
   return <>
@@ -82,7 +82,7 @@ export function Footer({ about }: { about: string }) {
       <nav aria-label="More pages"><h2>More</h2><ul>{MORE.map(([h, n]) => <li key={h}><a href={h}>{n}</a></li>)}</ul></nav>
     </div>
     <ul className="foot-phones">{rest.map(p => <li key={p.number}><a href={`tel:${p.number}`}>{p.display}</a><span>{p.role}</span></li>)}<li><a href={`mailto:${BUSINESS.email}`}><Brand n="gmail" />{BUSINESS.email}</a><span>Email</span></li><li><a href={BUSINESS.instagram} target="_blank" rel="noopener noreferrer"><Brand n="instagram" />{BUSINESS.instagramHandle}</a><span>Instagram</span></li></ul>
-    <details className="credits"><summary>Photo credits</summary><ul>{PHOTO_CREDITS.map(([t, a, l, h]) => <li key={t}>{t}: <a href={h} target="_blank" rel="noopener noreferrer">{a}</a>, {l}, resized</li>)}<li>Rajasthan, Goa, Kaziranga and Delhi: Brijesh Gosai, Sajeev0101, Laavanya Sharma and Pavan2512, CC BY-SA 4.0, Wikimedia Commons. Uttarakhand: Unsplash.</li></ul></details>
+    <details className="credits"><summary>Photo credits</summary><ul>{PHOTO_CREDITS.map(([t, a, l, h]) => <li key={t}>{t}: <a href={h} target="_blank" rel="noopener noreferrer">{a}</a>, <a href={l === 'CC0' ? 'https://creativecommons.org/publicdomain/zero/1.0/' : `https://creativecommons.org/licenses/${l.startsWith('CC BY-SA') ? 'by-sa' : 'by'}/${l.split(' ').at(-1)}/`} target="_blank" rel="noopener noreferrer">{l}</a>, resized / cropped for display</li>)}<li>Rajasthan, Goa, Kaziranga and Delhi: Brijesh Gosai, Sajeev0101, Laavanya Sharma and Pavan2512, CC BY-SA 4.0, Wikimedia Commons. Uttarakhand: Unsplash.</li></ul></details>
     <button type="button" className="season-toggle" data-season-toggle aria-pressed="true" hidden><span>Seasonal effects: on</span></button><div className="foot-end"><p>© 2026 Safar Sathi, Shimla. All rights reserved.</p><p className="foot-pol">{POLICY.map(([h, n]) => <a key={h} href={h}>{n}</a>)}</p><p>Website by <a href="https://ajaynxt.com" target="_blank" rel="noopener noreferrer">AJAYNXT</a></p></div>
   </div></footer>;
 }

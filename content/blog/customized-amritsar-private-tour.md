@@ -5,8 +5,8 @@ description: Customize an Amritsar city break with your preferred sightseeing, r
 keyword: customized Amritsar private tour
 secondary: Amritsar family private trip, Amritsar city break planner
 category: Customized tours
-image: /images/scenery/golden-temple.jpg
-alt: Golden Temple in Amritsar
+image: /images/scenery/amritsar-camera.jpg
+alt: Golden Temple at sunrise in Amritsar
 published: 2026-12-26
 updated: 2026-12-26
 related: customized-kashmir-tour-7-days, customized-spiti-valley-tour-7-days, custom-shimla-manali-holiday-planner

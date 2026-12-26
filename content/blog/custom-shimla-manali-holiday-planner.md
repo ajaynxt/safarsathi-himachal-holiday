@@ -5,8 +5,8 @@ description: Choose your own Shimla Manali tour duration, hotels, pickup, meals 
 keyword: customized Shimla Manali holiday planner
 secondary: custom Himachal holiday, personalized Shimla Manali trip
 category: Customized tours
-image: /images/scenery/shimla-ridge.jpg
-alt: The Ridge in Shimla at sunset
+image: /images/scenery/solang-camera.jpg
+alt: Snow covered Solang Valley near Manali
 published: 2026-12-26
 updated: 2026-12-26
 related: customized-kashmir-tour-7-days, customized-spiti-valley-tour-7-days, customized-leh-ladakh-tour-planner
