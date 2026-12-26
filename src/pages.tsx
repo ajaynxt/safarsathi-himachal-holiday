@@ -80,7 +80,7 @@ const HeroForm = () => <form className="hero-form glass" id="enquiry" data-wa="H
 
 function Home() {
   return <>
-    <section className="hero-home" data-place="himachal"><Img src={S + 'solang-camera.jpg'} alt="Snow-covered meadows and mountain forest in Solang Valley, Himachal Pradesh" eager className="hero-bg" />
+    <section className="hero-home" data-place="himachal"><Img src={S + 'spiti-hero-poster.jpg'} alt="Key Monastery surrounded by mountains in Spiti Valley, Himachal Pradesh" eager className="hero-bg hero-video-poster" /><video className="hero-bg hero-video" autoPlay muted loop playsInline preload="metadata" poster={S + 'spiti-hero-poster.jpg'} aria-hidden="true"><source src="/videos/spiti-hero.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)" /></video>
       <div className="wrap"><div className="hero-copy"><h1>Budget Me Premium Himachal Tour Packages</h1><p>Hotel, gaadi, tour aur time, sab aapke budget ke hisab se. <b>Jo Aayega, Ghum Ke Jayega.</b></p></div>
         <HeroForm /></div></section>
     <Season place="himachal" plan="#enquiry" />
@@ -352,7 +352,7 @@ const Policy = ({ k }: { k: string }) => { const p = POLICIES[k]; return <articl
 
 export interface Page { body: () => ReactNode; theme?: string; hero?: string; heroSizes?: string; bar?: string }
 export const PAGES: Record<string, Page> = {
-  '/': { body: Home, theme: 'over', hero: S + 'solang-camera.jpg', bar: '#enquiry' },
+  '/': { body: Home, theme: 'over', hero: S + 'spiti-hero-poster.jpg', bar: '#enquiry' },
   '/himachal-tour-packages/': { body: Himachal, theme: 'over t-himachal', hero: S + 'sangla-snow.jpg' },
   '/shimla-manali-tour/': { body: ShimlaManali, theme: 't-shimla' },
   '/spiti-valley-tour/': { body: Spiti, theme: 'over t-spiti', hero: S + 'key-monastery.jpg' },
