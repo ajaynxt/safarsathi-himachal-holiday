@@ -36,12 +36,22 @@ const NAV: [string, [string, string, string][]][] = [
   ['Taxi', [['/shimla-taxi-service/', 'Shimla taxi', 'Kufri, Manali, Chandigarh'], ['/chandigarh-to-shimla-cab/', 'Chandigarh to Shimla cab', 'From ₹2,800 one way'], ['/chandigarh-taxi-service/', 'Chandigarh to Manali cab', 'From ₹5,000 one way'], ['/delhi-to-manali-cab/', 'Delhi to Manali cab', 'From ₹18 per km'], ['/manali-taxi-service/', 'Manali taxi', 'Solang and transfers'], ['/himachal-taxi-service/', 'All fares', 'Every route and vehicle']]],
 ];
 
+const TOUR_NAV_IMAGES: Record<string, string> = {
+  '/shimla-manali-tour/': '/images/scenery/shimla-hills.jpg',
+  '/spiti-valley-tour/': '/images/scenery/dhankar-spiti.jpg',
+  '/himachal-tour-packages/': '/images/scenery/sangla-snow.jpg',
+  '/kashmir-tour-packages/': '/images/scenery/dal-lake.jpg',
+  '/ladakh-tour-packages/': '/images/scenery/pangong-lake.jpg',
+  '/kerala-tour-packages/': '/images/scenery/kerala-houseboat.jpg',
+  '/honeymoon-packages/': '/images/hotels/shimla/shimla_12.jpeg',
+  '/india-tour-packages/': '/images/scenery/key-monastery.jpg',
+};
 export function Nav() {
   return <>
     <a className="skip" href="#main">Skip to content</a>
     <header className="nav"><div className="nav-in glass">
       <a className="logo" href="/" aria-label="Safar Sathi home"><img src="/images/logo.png" srcSet={srcset('/images/logo.png') || undefined} sizes="120px" alt="Safar Sathi" width="120" height="60" /></a>
-      <nav aria-label="Main">{NAV.map(([t, items]) => <details key={t}><summary>{t}</summary><div className="mega"><ul>{items.map(([h, n, d]) => <li key={h}><a href={h}><b>{n}</b><span>{d}</span></a></li>)}</ul></div></details>)}
+      <nav aria-label="Main">{NAV.map(([t, items]) => <details key={t}><summary>{t}</summary><div className={t === 'Tours' ? 'mega mega-photos' : 'mega'}><ul>{items.map(([h, n, d]) => <li key={h}><a href={h}>{t === 'Tours' && TOUR_NAV_IMAGES[h] && <Img src={TOUR_NAV_IMAGES[h]} alt="" sizes="96px" className="nav-thumb" />}<div><b>{n}</b><span>{d}</span></div></a></li>)}</ul>{t === 'Tours' && <a className="mega-custom" href="/plan-my-trip/">Customize any trip and get a quote</a>}</div></details>)}
         <a href="/destinations/">Destinations</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
       <a className="nav-call" href={`tel:${BUSINESS.phones[0].number}`} aria-label={`Call ${BUSINESS.phones[0].display}`}><Icon n="phone" /><span>{BUSINESS.phones[0].display}</span></a>
       <a className="btn btn-main nav-cta" href="/plan-my-trip/">Plan my trip</a>
@@ -50,7 +60,7 @@ export function Nav() {
     <dialog id="menu" className="drawer" aria-label="Menu">
       <div className="drawer-in"><button className="drawer-x" type="button" data-close aria-label="Close menu">×</button>
         <a className="drawer-home" href="/">Home</a>
-        {NAV.map(([t, items]) => <details key={t}><summary>{t}</summary><ul>{items.map(([h, n]) => <li key={h}><a href={h}>{n}</a></li>)}</ul></details>)}
+        {NAV.map(([t, items]) => <details key={t}><summary>{t}</summary><ul>{items.map(([h, n]) => <li key={h}><a href={h} className={t === 'Tours' ? 'drawer-tour' : undefined}>{t === 'Tours' && TOUR_NAV_IMAGES[h] && <Img src={TOUR_NAV_IMAGES[h]} alt="" sizes="72px" className="nav-thumb" />}{n}</a></li>)}</ul></details>)}
         <a href="/destinations/">Destinations</a><a href="/blog/">Blog</a><a href="/about/">About us</a><a href="/contact/">Contact</a>
         <a className="btn btn-main" href="/plan-my-trip/">Plan my trip</a><Call className="btn btn-line" />
       </div></dialog>
