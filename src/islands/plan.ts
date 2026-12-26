@@ -13,7 +13,7 @@ export const STAYS = ['Budget hotel', 'Homestay', '2-star hotel', '3-star hotel'
 export const VEHICLES = ['Suggest the best vehicle within budget', 'Hatchback', 'Sedan', 'SUV', 'Ertiga', 'Innova', 'Innova Crysta', 'Tempo Traveller', 'Volvo bus', 'Other'];
 export const SEATS: Record<string, number> = { Hatchback: 4, Sedan: 4, SUV: 6, Ertiga: 6, Innova: 7, 'Innova Crysta': 7, 'Tempo Traveller': 17 };
 export const PRIORITIES = ['Balanced trip', 'Lowest cost', 'Better stay', 'More comfortable transport', 'Maximum sightseeing', 'Luxury'];
-export const TYPES = ['Family', 'Honeymoon', 'Solo', 'Friends or group', 'Corporate'];
+export const TYPES = ['Family', 'Couple', 'Honeymoon', 'Solo', 'Friends or group', 'Corporate'];
 export interface Stop { place: string; nights: number; stay: string }
 export interface Plan {
   services: Service[]; stops: Stop[]; pickup: string; drop: string; date: string; flexible: boolean; adults: number; children: number;

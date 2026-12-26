@@ -10,7 +10,7 @@ export const PLACES: Record<string, string[]> = {
   'Solan district': ['Solan', 'Kasauli', 'Chail', 'Barog', 'Dagshai', 'Parwanoo', 'Arki'],
   'Sirmaur district': ['Nahan', 'Renuka Ji', 'Paonta Sahib', 'Haripurdhar', 'Churdhar', 'Rajgarh'],
   'Bilaspur, Hamirpur and Una': ['Bilaspur', 'Naina Devi', 'Sujanpur Tira', 'Nadaun', 'Deotsidh', 'Chintpurni'],
-  'Jammu, Kashmir and Ladakh': ['Srinagar', 'Gulmarg', 'Pahalgam', 'Sonamarg', 'Leh', 'Nubra Valley', 'Pangong Lake', 'Kargil'],
+  'Jammu, Kashmir and Ladakh': ['Srinagar', 'Dal Lake', 'Gulmarg', 'Pahalgam', 'Sonamarg', 'Tangmarg', 'Doodhpathri', 'Yusmarg', 'Gurez Valley', 'Jammu', 'Leh', 'Nubra Valley', 'Pangong Lake', 'Kargil'],
   'Punjab, Chandigarh and Delhi': ['Amritsar', 'Chandigarh', 'Delhi'],
   'Uttarakhand': ['Mussoorie', 'Rishikesh', 'Haridwar', 'Nainital', 'Auli', 'Dehradun'],
   'Rajasthan': ['Jaipur', 'Udaipur', 'Jodhpur', 'Jaisalmer', 'Pushkar', 'Ajmer'],
@@ -32,5 +32,9 @@ export const COMBOS: { id: string; name: string; length: 'Short' | 'Medium' | 'L
   { id: 'kangra-chamba', name: 'Amritsar, Dalhousie and Dharamshala', length: 'Medium', stops: [['Amritsar', 1], ['Dalhousie', 2], ['Khajjiar', 0], ['Dharamshala', 2]] },
   { id: 'devi', name: 'Devi Darshan: Naina Devi to Chamunda', length: 'Medium', stops: [['Naina Devi', 1], ['Chintpurni', 1], ['Jwala Ji', 1], ['Chamunda Devi', 1]] },
   { id: 'spiti', name: 'Spiti Valley circuit', length: 'Long', stops: [['Kalpa', 1], ['Tabo', 1], ['Kaza', 3], ['Chandratal', 1], ['Manali', 1]], seasonal: true },
+  { id: 'kashmir', name: 'Kashmir: Srinagar, Gulmarg, Pahalgam and Sonamarg', length: 'Medium', stops: [['Srinagar', 4], ['Gulmarg', 0], ['Pahalgam', 2], ['Sonamarg', 0]], seasonal: true },
+  { id: 'ladakh', name: 'Ladakh: Leh, Nubra and Pangong', length: 'Long', stops: [['Leh', 4], ['Nubra Valley', 1], ['Pangong Lake', 1]], seasonal: true },
+  { id: 'kerala', name: 'Kerala: Kochi, Munnar, Thekkady and Alleppey', length: 'Medium', stops: [['Kochi', 1], ['Munnar', 2], ['Thekkady', 1], ['Alleppey', 1]] },
+  { id: 'amritsar', name: 'Amritsar city and heritage', length: 'Short', stops: [['Amritsar', 2]] },
   { id: 'grand-himachal', name: 'Himachal grand circuit', length: 'Long', stops: [['Shimla', 2], ['Manali', 2], ['Dharamshala', 2], ['Dalhousie', 2]] },
 ];
