@@ -19,12 +19,12 @@ taxis: /himachal-taxi-service/
 
 | Trip | Length | Quotation |
 |---|---|---|
-| Shimla-only group sharing | 2 nights 3 days | From ₹6,000 per person, subject to group size and dates |
+| Shimla-only triple sharing (3 people) | 2 nights 3 days | From ₹6,000 per person for 3 people sharing one room, subject to dates and availability |
 | Shimla for two | 2 nights 3 days | Custom quotation |
 | Manali | 3 nights 4 days | Custom quotation |
 | Shimla and Manali | 5 nights 6 days | Custom quotation |
 
-The group starting rate applies only to the Shimla itinerary. Confirm transport, meals, stay, pickup and inclusions before booking. Other routes and private trips are individually quoted.
+The group starting rate applies only to the Shimla itinerary for 3 people sharing a room. Other occupancies receive a custom quotation. Confirm transport, meals, stay, pickup and inclusions before booking. Other routes and private trips are individually quoted.
 
 ## The five costs people forget
 

@@ -22,7 +22,7 @@ await import('./check-seo.mjs');
 // Guard against misleading whole-destination prices and unapproved package rates.
 const himachal=readFileSync('dist/himachal-tour-packages/index.html','utf8');
 assert(!/<h1[^>]*>[^<]*₹/.test(himachal),'Himachal H1 must not advertise a fixed package price');
-assert(himachal.includes('Shimla group, 2N/3D')&&himachal.includes('From ₹6,000 per person'),'Shimla group-only offer missing');
+assert(himachal.includes('Shimla group, 2N/3D')&&himachal.includes('From ₹6,000 per person')&&himachal.includes('Triple sharing (3 people)'),'Shimla triple-sharing offer missing');
 for(const p of ['/','/himachal-tour-packages/','/shimla-manali-tour/','/honeymoon-packages/','/shimla-manali-package-from-mumbai/','/shimla-manali-package-from-bengaluru/','/shimla-manali-package-from-ahmedabad/','/about/','/blog/himachal-trip-budget/']){
  const html=readFileSync('dist'+p+'index.html','utf8');assert(!/₹(?:32,500|9,500|12,000)/.test(html),'Old package rate on '+p);
 }
