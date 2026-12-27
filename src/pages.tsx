@@ -11,6 +11,7 @@ import { Brand, Call, Crumbs, Cta, Days, Faqs, Fleet, Gallery, Icon, Img, Profil
 import { EnquiryForm } from './ui';
 import { FAQ_HIMACHAL, FAQ_HOME, FAQ_HONEYMOON, FAQ_SHIMLA_MANALI, LANDING, MORE_FAQ } from './data/landing';
 import { META } from './data/seo';
+import { HomeHeroPhotos, HOME_SLIDES } from './home-hero';
 
 const S = '/images/scenery/', H = '/images/hotels/';
 const PlannerIsland = () => <div data-island="planner"><Planner /></div>;
@@ -80,7 +81,7 @@ const HeroForm = () => <form className="hero-form glass" id="enquiry" data-wa="H
 
 function Home() {
   return <>
-    <section className="hero-home" data-place="himachal"><Img src={S + 'spiti-hero-4k-poster.jpg'} alt="Key Monastery surrounded by mountains in Spiti Valley, Himachal Pradesh" eager className="hero-bg hero-video-poster" /><video className="hero-bg hero-video" autoPlay muted loop playsInline preload="metadata" poster={S + 'spiti-hero-4k-poster.jpg'} aria-hidden="true"><source src="/videos/spiti-hero-4k.mp4" type="video/mp4" media="(min-width: 900px) and (prefers-reduced-motion: no-preference)" /><source src="/videos/spiti-hero-enhanced-1080.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)" /></video>
+    <section className="hero-home" data-place="himachal"><HomeHeroPhotos />
       <div className="wrap"><div className="hero-copy"><h1>Budget Me Premium Himachal Tour Packages</h1><p>Hotel, gaadi, tour aur time, sab aapke budget ke hisab se. <b>Jo Aayega, Ghum Ke Jayega.</b></p></div>
         <HeroForm /></div></section>
     <Season place="himachal" plan="#enquiry" />
@@ -352,7 +353,7 @@ const Policy = ({ k }: { k: string }) => { const p = POLICIES[k]; return <articl
 
 export interface Page { body: () => ReactNode; theme?: string; hero?: string; heroSizes?: string; bar?: string }
 export const PAGES: Record<string, Page> = {
-  '/': { body: Home, theme: 'over', hero: S + 'spiti-hero-4k-poster.jpg', bar: '#enquiry' },
+  '/': { body: Home, theme: 'over', hero: HOME_SLIDES[0].desktop, bar: '#enquiry' },
   '/himachal-tour-packages/': { body: Himachal, theme: 'over t-himachal', hero: S + 'sangla-snow.jpg' },
   '/shimla-manali-tour/': { body: ShimlaManali, theme: 't-shimla' },
   '/spiti-valley-tour/': { body: Spiti, theme: 'over t-spiti', hero: S + 'key-monastery.jpg' },

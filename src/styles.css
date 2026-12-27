@@ -159,6 +159,15 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 @media print{.nav,.bar,.cta{display:none}}
 
-/* Homepage video uses the existing hero geometry; preserve its poster when motion is reduced. */
-.hero-home .hero-bg.hero-video,.hero-home .hero-bg.hero-video-poster{object-position:50% 50%;animation:none}
-@media(prefers-reduced-motion:reduce){.hero-home .hero-video{display:none}}
+
+
+/* Local responsive photography replaces the homepage video without altering the layout. */
+.hero-photo-stage{position:absolute;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+.hero-photo{position:absolute;inset:0;display:block;opacity:0;transition:opacity .85s ease-in-out}
+.hero-photo.is-current{opacity:1}
+.hero-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.hero-photo-toggle{position:absolute;right:max(1rem,calc((100vw - 1360px)/2));top:125px;z-index:2;width:42px;height:42px;border:1px solid #ffffff8c;border-radius:50%;background:#10251f75;color:white;backdrop-filter:blur(8px);cursor:pointer;font-size:20px;line-height:1;display:grid;place-items:center}
+.hero-photo-toggle[hidden]{display:none}
+.hero-photo-toggle:focus-visible{outline:2px solid white;outline-offset:4px}
+@media(max-width:700px){.hero-photo-toggle{top:104px;right:16px;width:38px;height:38px}.hero-photo img{object-position:50% 50%!important}}
+@media(prefers-reduced-motion:reduce){.hero-photo{transition:none}.hero-photo-toggle{display:none}}

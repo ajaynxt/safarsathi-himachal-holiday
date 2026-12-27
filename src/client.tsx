@@ -127,3 +127,43 @@ const ready = () => later(() => {
   const stage = document.querySelector<HTMLElement>('.hero-home'); if (stage && now?.on && now.festival) void import('./festive').then(m => m.dress(stage, now));
 });
 if (document.readyState === 'complete') ready(); else addEventListener('load', ready);
+
+// Rotate only homepage background photos; the next slide downloads on demand.
+const photoStage = document.querySelector<HTMLElement>('[data-home-photos]');
+const photoToggle = document.querySelector<HTMLButtonElement>('[data-hero-toggle]');
+const savePhotos = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+if (photoStage && photoToggle && !calm && !savePhotos) {
+  type PhotoSlide = { desktop: string; mobile: string; position: string; desktopSet: string; mobileSet: string };
+  const slides: PhotoSlide[] = JSON.parse(photoStage.dataset.homePhotos || '[]');
+  let current = 0, timer = 0, paused = false, inView = true, busy = false;
+  const schedule = () => {
+    window.clearTimeout(timer);
+    if (!paused && inView && !document.hidden && !busy && slides.length > 1) timer = window.setTimeout(advance, 6500);
+  };
+  async function advance() {
+    if (paused || !inView || document.hidden || busy || !photoStage) return;
+    busy = true;
+    const next = (current + 1) % slides.length, slide = slides[next];
+    const picture = document.createElement('picture'), source = document.createElement('source'), img = new Image();
+    picture.className = 'hero-photo';
+    source.media = '(max-width: 700px)'; source.srcset = slide.mobileSet; source.sizes = '100vw';
+    img.alt = ''; img.decoding = 'async'; img.sizes = '100vw';
+    img.style.objectPosition = slide.position; picture.append(source, img); photoStage.append(picture);
+    img.srcset = slide.desktopSet; img.src = slide.desktop;
+    try { await img.decode(); } catch { /* keep the existing photo if the next image cannot load */ }
+    if (img.naturalWidth && !paused && inView && !document.hidden) {
+      const old = photoStage.querySelector('.is-current');
+      requestAnimationFrame(() => { picture.classList.add('is-current'); window.setTimeout(() => old?.remove(), 950); });
+      current = next;
+    } else { picture.remove(); }
+    busy = false; schedule();
+  }
+  const sync = () => {
+    photoToggle.textContent = paused ? '▶' : 'Ⅱ';
+    const label = paused ? 'Play background slideshow' : 'Pause background slideshow';
+    photoToggle.setAttribute('aria-label', label); photoToggle.title = label; schedule();
+  };
+  photoToggle.hidden = false; photoToggle.addEventListener('click', () => { paused = !paused; sync(); });
+  new IntersectionObserver(entries => { inView = entries.some(e => e.isIntersecting); schedule(); }).observe(photoStage);
+  document.addEventListener('visibilitychange', schedule); sync();
+}

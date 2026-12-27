@@ -4,6 +4,7 @@ import { META, PRICE_DATE } from './data/seo';
 import { FESTIVALS } from './data/festivals';
 import { resolveSeason, SEASON } from './data/season';
 import { BLOG_PAGES, POSTS } from './blog';
+import { HOME_SLIDES } from './home-hero';
 import { HOW_TO, PAGES as SITE_PAGES } from './pages';
 import { ActionBar, Footer, Nav, phoneSizes, setImages, Sheet, shown, srcset } from './ui';
 
@@ -29,7 +30,7 @@ const ride = (name: string, url: string, fares: [string, number][]) => ({ '@type
 function extra(route: string, url: string): object[] {
   const post = POSTS.find(p => p.url === route), editor = { '@type': 'Organization', '@id': `${SITE}/#travelagency`, name: 'Safar Sathi, Shimla', url: `${SITE}/about/#editorial` };
   if (post) return [{ '@type': 'BlogPosting', '@id': `${url}#article`, headline: post.title, description: post.description, image: SITE + post.image, datePublished: post.published, dateModified: post.updated, author: editor, publisher: agency, mainEntityOfPage: { '@id': `${url}#webpage` }, inLanguage: 'en-IN', articleSection: post.category, keywords: [post.keyword, ...post.secondary].join(', '), wordCount: post.words }];
-  if (route === '/blog/') return [{ '@type': 'Blog', '@id': `${url}#blog`, name: 'Safar Sathi Himachal travel blog', url, publisher: agency, blogPost: POSTS.map(p => ({ '@type': 'BlogPosting', headline: p.title, url: SITE + p.url, datePublished: p.published, dateModified: p.updated, image: SITE + p.image, author: editor })) }];
+  if (route === '/blog/') return [{ '@type': 'Blog', '@id': `${url}#blog`, name: 'Safar Sathi Himalayan travel blog', url, publisher: agency, blogPost: POSTS.map(p => ({ '@type': 'BlogPosting', headline: p.title, url: SITE + p.url, datePublished: p.published, dateModified: p.updated, image: SITE + p.image, author: editor })) }];
   const priced = OFFERS.filter(o => o.price !== null), by = (...ids: string[]) => priced.filter(o => ids.includes(o.id)).map(o => trip(o, url));
   const cab = (keys: string[]) => keys.flatMap(k => (TAXI.oneWay[k] ?? TAXI.local[k]).map((f, i) => [`${k.replace('-', ' to ')}, ${TAXI.vehicles[i]}`, f] as [string, number]));
   if (route === '/') return [{ '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'Safar Sathi', alternateName: 'Safar Sathi Shimla', inLanguage: 'en-IN', publisher: agency }, ...priced.map(o => trip(o, url))];
@@ -116,6 +117,6 @@ export function render(route: string, { head, images, date }: { head: string; im
   const html = splitH1(renderToString(<><Nav /><main id="main"><Body /></main><Footer about={META[route].name} />{route !== '/404.html' && <><ActionBar plan={page.bar} about={META[route].name} />{!page.bar && <Sheet about={META[route].name} />}</>}</>).replaceAll(" srcSet=\"", " srcset=\"").replace(/<h2[^>]*>[^<]*<\/h2>/g, h => h.replace(/\b(\d+|one|day)-(night|day|way|by)\b/g, '<span class="nw">$&</span>')));
   return `<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">${route === '/' ? HOME_FIX : ''}
 ${tags(route, shown.faqs, date)}
-<meta name="theme-color" content="#064E35">${BOOT}${PREFETCH}<link rel="icon" type="image/svg+xml" href="/images/logo.svg">${page.hero ? `<link rel="preload" as="image" href="${page.hero}"${set ? ` imagesrcset="${set}" imagesizes="${phoneSizes(page.heroSizes ?? '100vw')}"` : ''} fetchpriority="high">` : ''}${head}<link rel="stylesheet" href="/measurement.css"><script src="/measurement.js" defer></script></head><body class="${page.theme ?? ''}">${html}</body></html>`;
+<meta name="theme-color" content="#064E35">${BOOT}${PREFETCH}<link rel="icon" type="image/svg+xml" href="/images/logo.svg">${route === '/' ? HOME_SLIDES.slice(0, 1).flatMap(p => [[p.mobile, '(max-width:700px)'], [p.desktop, '(min-width:701px)']]).map(([photo, media]) => { const set = srcset(photo); return `<link rel="preload" as="image" href="${photo}" media="${media}"${set ? ` imagesrcset="${set}" imagesizes="100vw"` : ''} fetchpriority="high">`; }).join('') : page.hero ? `<link rel="preload" as="image" href="${page.hero}"${set ? ` imagesrcset="${set}" imagesizes="${phoneSizes(page.heroSizes ?? '100vw')}"` : ''} fetchpriority="high">` : ''}${head}<link rel="stylesheet" href="/measurement.css"><script src="/measurement.js" defer></script></head><body class="${page.theme ?? ''}">${html}</body></html>`;
 }
 export { META } from './data/seo';
