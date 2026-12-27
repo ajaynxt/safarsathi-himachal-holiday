@@ -41,7 +41,7 @@ Pick one town and stay longer. The Shimla to Manali road is about 250 km, and ra
 
 ## How many days to keep
 
-Five nights are enough for both towns: two in Shimla and three in Manali. With three nights or less, choose one. The [Shimla Manali package](/shimla-manali-tour/) follows the five-night plan and is listed at ₹32,500 per couple.
+Five nights are enough for both towns: two in Shimla and three in Manali. With three nights or less, choose one. The [Shimla Manali package](/shimla-manali-tour/) follows the five-night plan and is customized for your dates and preferences.
 
 ## Questions
 

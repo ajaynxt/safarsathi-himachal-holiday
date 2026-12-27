@@ -2,7 +2,6 @@ import type { ReactNode, CSSProperties } from 'react';
 import { Brand } from './brand';
 export { Brand };
 import { SEASON } from './data/season';
-import { PRICE_DATE } from './data/seo';
 import { BUSINESS, FLEET, wa } from './data/site';
 
 type Variants = Record<string, { src: string; width: number; tiny?: string }[]>;
@@ -97,7 +96,7 @@ export function Cta({ title, text, msg, image, label = 'Get a travel quote', pla
 }
 
 // The date sits under every price. Change it in data/seo.ts whenever rates are checked again.
-export const RateNote = ({ className = 'fine' }: { className?: string }) => <p className={`rate-note ${className}`}>Rates as listed on {PRICE_DATE}. The final rate is confirmed for your date. <b>Budget kam hai to bhi baat karo, plan budget me ban jayega.</b></p>;
+export const RateNote = ({ className = 'fine' }: { className?: string }) => <p className={`rate-note ${className}`}>Advertised starting rates are indicative. Your final rate is confirmed for your dates and requirements. <b>Budget kam hai to bhi baat karo, plan budget me ban jayega.</b></p>;
 // A tappable outline of the route, drawn from real coordinates. Google Maps opens the live road map.
 export function RouteMap({ stops, title }: { stops: [string, number, number, string][]; title: string }) {
   const la = stops.map(x => x[1]), lo = stops.map(x => x[2]), k = Math.cos((Math.max(...la) + Math.min(...la)) / 2 * Math.PI / 180);

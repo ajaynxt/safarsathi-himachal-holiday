@@ -39,7 +39,7 @@ Pony rides and activity packages are sold hard here. You do not need one to enjo
 
 ## What it costs to get around
 
-Shimla with Kufri is listed from ₹2,500 for the whole car in a Dzire or Etios. A Shimla-only day is from ₹1,800. If you want stay, meals and taxi together, the listed Shimla trip for two is ₹9,500 for 2 nights 3 days. Details are on the [Himachal packages page](/himachal-tour-packages/#shimla-tour-package).
+Shimla with Kufri is listed from ₹2,500 for the whole car in a Dzire or Etios. A Shimla-only day is from ₹1,800. If you want stay, meals and taxi together, request a customized Shimla trip for two, for 2 nights and 3 days. Details are on the [Himachal packages page](/himachal-tour-packages/#shimla-tour-package).
 
 ## If you have half a day more
 

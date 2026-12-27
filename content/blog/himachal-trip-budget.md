@@ -1,30 +1,30 @@
 ---
 title: Himachal trip budget: how much to keep for 3, 6 and 9 days
 metaTitle: Himachal Trip Budget for 3, 6 and 9 Days | Safar Sathi
-description: Plan a Himachal trip budget with real listed prices: Shimla from ₹6,000 per person, Shimla Manali at ₹32,500 per couple, and costs people forget.
+description: Plan your Himachal trip budget for Shimla, Manali and longer circuits. Compare itinerary options and costs to confirm in your personalized quotation.
 keyword: himachal trip budget
 secondary: shimla manali trip cost, himachal trip kitne me hoga, budget trip to manali for couple
 category: Planning
 image: /images/hotels/manali/manali_resort_12.jpeg
 alt: Garden with a mountain view in Manali, a stay for a budget Himachal trip
 published: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-27
 related: best-time-to-visit-shimla-manali, shimla-kufri-2-day-plan, shimla-to-manali-by-road
 tours: /himachal-tour-packages/, /shimla-manali-tour/
 taxis: /himachal-taxi-service/
 ---
-**For a couple, start with about ₹9,500 for 3 days in Shimla or ₹32,500 for 6 days in Shimla and Manali, then add your travel to the hills, lunch and activities.** Those two are listed package prices. The rest of this guide shows where the other money goes.
+**Your Himachal trip cost depends on dates, hotel category, vehicle, pickup city and group size.** Start by choosing a route and ask for a written quotation rather than relying on a single advertised rate.
 
-## Listed prices you can start from
+## Choose the right itinerary
 
-| Trip | Length | Listed price |
+| Trip | Length | Quotation |
 |---|---|---|
-| Shimla solo, sharing | 2 nights 3 days | ₹6,000 per person |
-| Shimla for two | 2 nights 3 days | ₹9,500 per couple |
-| Manali solo, sharing | 3 nights 4 days | ₹9,500 per person |
-| Shimla and Manali for two | 5 nights 6 days | ₹32,500 per couple |
+| Shimla-only group sharing | 2 nights 3 days | From ₹6,000 per person, subject to group size and dates |
+| Shimla for two | 2 nights 3 days | Custom quotation |
+| Manali | 3 nights 4 days | Custom quotation |
+| Shimla and Manali | 5 nights 6 days | Custom quotation |
 
-Rates as listed on 24 December 2026. They include the stay, taxi, breakfast and dinner, and are confirmed for your dates. A nine-day circuit with Dharamshala and Dalhousie has no fixed price, so ask for a dated quotation.
+The group starting rate applies only to the Shimla itinerary. Confirm transport, meals, stay, pickup and inclusions before booking. Other routes and private trips are individually quoted.
 
 ## The five costs people forget
 
@@ -53,11 +53,11 @@ Write three figures: your total amount, your travel to Chandigarh, and a 10% res
 
 ### Himachal trip kitne me ho jayega?
 
-Couple ke liye Shimla ka 3 din ka package ₹9,500 aur Shimla Manali ka 6 din ka package ₹32,500 me listed hai. Isme ghar se Chandigarh ka ticket, lunch aur activity alag hoti hai. Budget kam ho to din kam karo ya simple hotel lo, plan phir bhi achha ban sakta hai.
+Shimla ka short trip ya Shimla Manali ka 6 din ka trip aapke hotel, gaadi, dates aur travellers ke hisab se quote hota hai. Ghar se pickup, meals aur activities ki cost quotation me confirm karo.
 
 ### Is ₹20,000 enough for a couple in Himachal?
 
-Yes, for a short trip. The listed Shimla package for two is ₹9,500 for 2 nights 3 days, which leaves room for travel, lunch and one activity. For both Shimla and Manali, the listed price is higher, so ask for a simpler version with your exact amount.
+It may be possible for a short trip, depending on dates, pickup, lodging and transport. Share your total budget and preferences so the team can quote suitable options without promising an unconfirmed rate.
 
 ### Should I pay the full amount in advance?
 
@@ -65,5 +65,5 @@ Pay only after you have a written quotation with hotel names or category, vehicl
 
 ## Sources
 
-- [Safar Sathi package prices](/himachal-tour-packages/)
+- [Safar Sathi customized packages](/himachal-tour-packages/)
 - [Safar Sathi taxi fares](/himachal-taxi-service/)

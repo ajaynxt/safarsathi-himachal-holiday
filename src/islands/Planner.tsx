@@ -35,7 +35,7 @@ export function Planner() {
       const combo = COMBOS.find(c => c.id === q.get('combo'));
       const stops = offer?.stops ?? combo?.stops;
       if (stops) next.stops = stops.map(([place, nights]) => ({ place, nights, stay: '' }));
-      if (offer) { next.packageName = offer.title; next.adults = offer.unit === 'person' ? 1 : 2; next.type = offer.kind === 'Solo' ? 'Solo' : 'Honeymoon'; if (offer.price) next.budget = String(offer.price); }
+      if (offer) { next.packageName = offer.title; next.adults = offer.kind === 'Group' ? 2 : offer.unit === 'person' ? 1 : 2; next.type = offer.kind === 'Group' ? 'Friends or group' : offer.kind === 'Solo' ? 'Solo' : 'Honeymoon'; }
       if (combo) next.packageName = combo.name;
       const place = q.get('place');
       if (place) next.stops = place.split(',').map(x => ({ place: x.trim(), nights: 2, stay: '' })).filter(x => x.place);
@@ -67,7 +67,7 @@ export function Planner() {
   const toggle = (s: Service) => set({ services: has(p, s) ? p.services.filter(x => x !== s) : [...p.services, s] });
   const seats = SEATS[p.vehicle];
   const seasonal = p.stops.some(s => /Spiti|Kinnaur|Ladakh/.test(REGION_OF[s.place] ?? '') || ['Sach Pass', 'Jalori Pass', 'Chanshal Pass', 'Solang Valley', 'Pangi Valley', 'Manimahesh'].includes(s.place));
-  const fits = OFFERS.filter(o => o.price !== null && o.price <= Number(p.budget) && (o.unit === 'person' ? people === 1 : people === 2));
+  const fits = OFFERS.filter(o => o.kind === 'Group' && o.price !== null && people > 1 && p.type === 'Friends or group' && o.price * people <= Number(p.budget));
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -150,7 +150,7 @@ export function Planner() {
         <div className="budget"><input type="range" aria-label="Total trip budget" min={5000} max={200000} step={1000} value={Math.min(200000, Math.max(5000, Number(p.budget) || 5000))} onChange={e => set({ budget: e.target.value })} />
           <label className="rupee"><span>₹</span><input inputMode="numeric" aria-label="Type your total budget" value={p.budget} onChange={e => set({ budget: e.target.value.replace(/\D/g, '').slice(0, 9) })} /></label></div>
         <label className="f">What matters most?<select value={p.priority} onChange={e => set({ priority: e.target.value })}>{PRIORITIES.map(x => <option key={x}>{x}</option>)}</select></label>
-        {fits.length > 0 && <div className="fits"><p>Listed packages within {inr(Number(p.budget))}</p>{fits.map(o => <button type="button" key={o.id} onClick={() => set({ packageName: o.title, stops: o.stops.map(([place, n]) => ({ place, nights: n, stay: '' })) })}><b>{o.title}</b><span>{inr(o.price!)} per {o.unit}</span></button>)}</div>}
+        {fits.length > 0 && <div className="fits"><p>Indicative group options for your total budget of {inr(Number(p.budget))}</p>{fits.map(o => <button type="button" key={o.id} onClick={() => set({ packageName: o.title, stops: o.stops.map(([place, n]) => ({ place, nights: n, stay: '' })) })}><b>{o.title}</b><span>From {inr(o.price!)} per {o.unit} (group sharing; confirm availability)</span></button>)}</div>}
       </fieldset>
     </div>
 

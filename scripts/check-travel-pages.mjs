@@ -18,3 +18,12 @@ for(const p of pages){const html=read(p);assert.equal((html.match(/<h1[ >]/g)||[
 for(const [,href] of html.matchAll(/href="([\/#][^"]*)"/g)){const [path,hash]=href.split('#');const target=(path||p).split('?')[0];const file='dist'+(target.endsWith('/')?target+'index.html':target);assert(existsSync(file),'Broken link '+href+' on '+p);if(hash&&target.endsWith('/'))assert(read(target).includes('id="'+hash+'"'),'Missing section '+href+' on '+p);}}
 console.log('Links, headings and metadata validated on '+pages.length+' pages');}
 await import('./check-seo.mjs');
+
+// Guard against misleading whole-destination prices and unapproved package rates.
+const himachal=readFileSync('dist/himachal-tour-packages/index.html','utf8');
+assert(!/<h1[^>]*>[^<]*₹/.test(himachal),'Himachal H1 must not advertise a fixed package price');
+assert(himachal.includes('Shimla group, 2N/3D')&&himachal.includes('From ₹6,000 per person'),'Shimla group-only offer missing');
+for(const p of ['/','/himachal-tour-packages/','/shimla-manali-tour/','/honeymoon-packages/','/shimla-manali-package-from-mumbai/','/shimla-manali-package-from-bengaluru/','/shimla-manali-package-from-ahmedabad/','/about/','/blog/himachal-trip-budget/']){
+ const html=readFileSync('dist'+p+'index.html','utf8');assert(!/₹(?:32,500|9,500|12,000)/.test(html),'Old package rate on '+p);
+}
+console.log('Customized package pricing and separate Shimla group rate validated');
