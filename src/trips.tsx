@@ -68,7 +68,7 @@ const MOODS: [string, string, string, string, string][] = [
   ['Slow', 'Nowhere to be', 'Forest walks, river sounds and two nights where others stay one.', S + 'sangla-snow.jpg', 'Snow on the mountains above Sangla in Kinnaur'],
   ['Pilgrimage', 'A journey for darshan', 'Unhurried temple visits, with the quieter hours kept for elders.', '/images/rajasthan/pushkar.webp', 'Pushkar lake and its ghats in Rajasthan'],
   ['Heritage', 'Forts and old cities', 'Palaces in the morning, bazaars in the evening. Cooler months are far more comfortable.', '/images/rajasthan/jodhpur.webp', 'Jodhpur in Rajasthan'],
-  ['Weekend', 'Only two nights free', 'Close to Chandigarh, with more time out of the car than in it.', S + 'shimla-hills.jpg', 'Shimla town on forested hills'],
+  ['Weekend', 'A quick weekend getaway', 'Close to Chandigarh, with more time out of the car than in it.', S + 'shimla-hills.jpg', 'Shimla town on forested hills'],
 ];
 /** Home page: the mood is the button, and one picture with its trips answers it. */
 export const MoodTrips = () => <section className="sec mood" id="mood"><div className="wrap"><div className="head"><h2>What do you feel like?</h2></div><div className="mood-in">
