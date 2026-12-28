@@ -5,7 +5,7 @@ One keyword belongs to one page. Edit `src/data/seo.ts`; `scripts/check-seo.mjs`
 | Page | Keywords |
 |---|---|
 | `/` | customized himachal tour package, budget himachal tour package |
-| `/himachal-tour-packages/` | himachal tour packages, shimla tour package, manali tour package, kasol tour package, dharamshala dalhousie tour package |
+| `/himachal-tour-packages/` | himachal tour packages, shimla tour package, manali tour package |
 | `/shimla-manali-tour/` | shimla manali tour package, shimla manali tour package price, 5 nights 6 days shimla manali package, shimla manali family package |
 | `/honeymoon-packages/` | shimla manali honeymoon package, himachal honeymoon package |
 | `/shimla-manali-package-from-mumbai/` | shimla manali tour package from mumbai, himachal tour package from mumbai |
@@ -42,15 +42,27 @@ Each file in `content/blog` holds its own keyword.
 
 | Page | Main keyword | Also covers |
 |---|---|---|
-| `/blog/best-time-to-visit-shimla-manali/` | best time to visit shimla manali | shimla weather by month, manali best month, shimla manali kab jaye |
-| `/blog/himachal-trip-budget/` | himachal trip budget | shimla manali trip cost, himachal trip kitne me hoga, budget trip to manali for couple |
-| `/blog/himachal-winter-packing-list/` | himachal winter packing list | what to pack for manali in december, shimla winter clothes, snow boots on rent manali |
-| `/blog/kalka-shimla-toy-train-guide/` | kalka shimla toy train | kalka to shimla toy train time, shimla toy train booking, himalayan queen train |
-| `/blog/rohtang-pass-permit-atal-tunnel-sissu/` | rohtang pass permit | atal tunnel sissu trip, rohtang permit online, manali to sissu |
-| `/blog/shimla-kufri-2-day-plan/` | shimla kufri 2 day itinerary | shimla 2 day plan, places to visit in shimla in 2 days, kufri from shimla |
-| `/blog/shimla-to-manali-by-road/` | shimla to manali by road | shimla to manali distance, shimla manali route, shimla to manali travel time |
-| `/blog/snowfall-in-shimla-manali/` | snowfall in shimla manali | shimla snowfall month, manali snowfall time, kufri snow, solang valley snow |
-| `/blog/spiti-from-shimla-or-manali/` | spiti from shimla or manali | spiti valley route, spiti trip permit, kunzum pass open, spiti valley altitude |
+| `/blog/best-time-to-visit-shimla-manali/` | best time to visit shimla manali |
+| `/blog/himachal-trip-budget/` | himachal trip budget |
+| `/blog/himachal-winter-packing-list/` | himachal winter packing list |
+| `/blog/kalka-shimla-toy-train-guide/` | kalka shimla toy train |
+| `/blog/rohtang-pass-permit-atal-tunnel-sissu/` | rohtang pass permit |
+| `/blog/shimla-kufri-2-day-plan/` | shimla kufri 2 day itinerary |
+| `/blog/shimla-to-manali-by-road/` | shimla to manali by road |
+| `/blog/snowfall-in-shimla-manali/` | snowfall in shimla manali |
+| `/blog/spiti-from-shimla-or-manali/` | spiti from shimla or manali |
+| `/trips/` | trip packages in india |
+| `/trips/shimla-group-tour/` | shimla group tour package |
+| `/trips/shimla-chail-kufri/` | shimla kufri chail tour package |
+| `/trips/kasol-manikaran-tosh/` | kasol tour package |
+| `/trips/jibhi-tirthan-valley/` | jibhi tirthan valley tour package |
+| `/trips/dharamshala-dalhousie/` | dharamshala dalhousie tour package |
+| `/trips/kinnaur-sangla-chitkul/` | kinnaur tour package |
+| `/trips/himachal-grand-tour/` | complete himachal tour package |
+| `/trips/himachal-devi-darshan/` | himachal devi darshan tour |
+| `/trips/mussoorie-rishikesh-haridwar/` | mussoorie rishikesh haridwar tour package |
+| `/trips/jaipur-ajmer-pushkar/` | jaipur ajmer pushkar tour package |
+| `/trips/goa-coast/` | goa tour package 3 nights 4 days |
 
 ## Pages planned towards 110
 

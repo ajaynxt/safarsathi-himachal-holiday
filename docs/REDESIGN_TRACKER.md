@@ -40,7 +40,8 @@ Published through pull requests 5 and 6. Opened on https://safarsathi.in after p
 - Done 25 December 2026: the website address is now New Bus Stand, Tutikandi, Shimla 171004, the same as the Google listing (confirmed by the owner).
 
 - Live Google reviews need a Google API key. The site links to the Google listing instead.
-- An interactive route map needs a map tile and routing provider. Route pages show an altitude drawing.
+- Done 28 December 2026: trips by state, moods, a 2D and 3D route map, planning on WhatsApp and a page for each trip. The map is our own drawing, so it needs no map provider.
+- Photos are still needed for Kasol, Jibhi, Dharamshala, Dalhousie, the Devi temples, Rishikesh and Haridwar. Their cards show the route map until then.
 - Automatic price estimates need confirmed rates for stays, vehicles, meals and activities.
 - Terms, cancellation and refund pages need the owner's rules.
 - Reels need genuine videos.

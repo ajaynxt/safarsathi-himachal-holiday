@@ -72,7 +72,7 @@ export function startPointer() {
 // Sideways galleries can be dragged with a mouse. Touch keeps the phone's own scrolling.
 export function startDrag() {
   if (!fine) return;
-  $$('.rail,.fleet,.gallery.g-d').forEach(r => {
+  $$('.rail,.t-rail,.fleet,.gallery.g-d').forEach(r => {
     let down = false, sx = 0, sl = 0, moved = false;
     r.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button || (e.target as Element).closest('button,summary,ol,.btn')) return; down = true; moved = false; sx = e.clientX; sl = r.scrollLeft; });
     addEventListener('pointermove', e => { if (!down) return; const d = e.clientX - sx; if (!moved && Math.abs(d) > 6) { moved = true; r.classList.add('dragging'); } if (moved) r.scrollLeft = sl - d; }, { passive: true });

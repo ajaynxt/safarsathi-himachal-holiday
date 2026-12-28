@@ -4,11 +4,12 @@ import { META, PRICE_DATE } from './data/seo';
 import { FESTIVALS } from './data/festivals';
 import { resolveSeason, SEASON } from './data/season';
 import { BLOG_PAGES, POSTS } from './blog';
+import { TRIP_PAGES, TRIPS, type Trip } from './trips';
 import { HOME_SLIDES } from './home-hero';
 import { HOW_TO, PAGES as SITE_PAGES } from './pages';
 import { ActionBar, Footer, Nav, phoneSizes, setImages, Sheet, shown, srcset } from './ui';
 
-const PAGES = { ...SITE_PAGES, ...BLOG_PAGES } as typeof SITE_PAGES;
+const PAGES = { ...SITE_PAGES, ...BLOG_PAGES, ...TRIP_PAGES } as typeof SITE_PAGES;
 export const ROUTES = Object.keys(PAGES);
 const SITE = 'https://safarsathi.in';
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -27,13 +28,17 @@ const ORG = { '@type': ['TravelAgency', 'LocalBusiness'], '@id': `${SITE}/#trave
 const agency = { '@id': `${SITE}/#travelagency` };
 const trip = (o: (typeof OFFERS)[number], url: string) => ({ '@type': 'TouristTrip', name: o.title, description: `${o.duration}, ${o.guests}. ${o.includes.join(', ')}. ${o.pickup}.`, image: SITE + o.image, provider: agency, offers: { '@type': 'Offer', url, description: o.price === null ? 'Custom quotation for your dates and preferences' : 'Shimla-only starting rate for 3 travellers on triple sharing, subject to dates and availability', ...(o.price === null ? {} : { priceSpecification: { '@type': 'PriceSpecification', minPrice: o.price, priceCurrency: 'INR', description: 'Per person, triple sharing (3 people per room); subject to confirmation' } }), seller: agency } });
 const ride = (name: string, url: string, fares: [string, number][]) => ({ '@type': 'Service', serviceType: 'Taxi service', name, url, provider: agency, areaServed: ['Shimla', 'Chandigarh', 'Manali'], hasOfferCatalog: { '@type': 'OfferCatalog', name: `${name} fares`, itemListElement: fares.map(([n, p]) => ({ '@type': 'Offer', name: n, price: p, priceCurrency: 'INR', seller: agency })) } });
+const tripPage = (t: Trip, url: string) => ({ '@type': 'TouristTrip', '@id': `${url}#trip`, name: t.h1, description: t.description, url, provider: agency, ...(t.image ? { image: SITE + t.image } : {}), touristType: t.moods, itinerary: { '@type': 'ItemList', numberOfItems: t.stops.length, itemListElement: t.stops.map((s, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Place', name: s.name } })) }, ...(t.rate === null ? {} : { offers: { '@type': 'Offer', url, priceSpecification: { '@type': 'PriceSpecification', minPrice: t.rate, priceCurrency: 'INR', description: t.rateNote }, seller: agency } }) });
+const tripList = (name: string) => ({ '@type': 'ItemList', name, numberOfItems: TRIPS.length, itemListElement: TRIPS.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.title, url: SITE + t.url })) });
 function extra(route: string, url: string): object[] {
   const post = POSTS.find(p => p.url === route), editor = { '@type': 'Organization', '@id': `${SITE}/#travelagency`, name: 'Safar Sathi, Shimla', url: `${SITE}/about/#editorial` };
   if (post) return [{ '@type': 'BlogPosting', '@id': `${url}#article`, headline: post.title, description: post.description, image: SITE + post.image, datePublished: post.published, dateModified: post.updated, author: editor, publisher: agency, mainEntityOfPage: { '@id': `${url}#webpage` }, inLanguage: 'en-IN', articleSection: post.category, keywords: [post.keyword, ...post.secondary].join(', '), wordCount: post.words }];
   if (route === '/blog/') return [{ '@type': 'Blog', '@id': `${url}#blog`, name: 'Safar Sathi Himalayan travel blog', url, publisher: agency, blogPost: POSTS.map(p => ({ '@type': 'BlogPosting', headline: p.title, url: SITE + p.url, datePublished: p.published, dateModified: p.updated, image: SITE + p.image, author: editor })) }];
+  const own = TRIPS.find(t => t.own && t.url === route); if (own) return [tripPage(own, url)];
+  if (route === '/trips/') return [tripList('Trips by Safar Sathi')];
   const priced = OFFERS, by = (...ids: string[]) => priced.filter(o => ids.includes(o.id)).map(o => trip(o, url));
   const cab = (keys: string[]) => keys.flatMap(k => (TAXI.oneWay[k] ?? TAXI.local[k]).map((f, i) => [`${k.replace('-', ' to ')}, ${TAXI.vehicles[i]}`, f] as [string, number]));
-  if (route === '/') return [{ '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'Safar Sathi', alternateName: 'Safar Sathi Shimla', inLanguage: 'en-IN', publisher: agency }, ...priced.map(o => trip(o, url))];
+  if (route === '/') return [{ '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'Safar Sathi', alternateName: 'Safar Sathi Shimla', inLanguage: 'en-IN', publisher: agency }, tripList('Trips by state'), ...by('shimla-group')];
   if (route === '/himachal-tour-packages/') return by('shimla-manali-couple', 'shimla-romantic', 'shimla-solo', 'shimla-group', 'manali-solo');
   if (route === '/shimla-manali-tour/' || route.startsWith('/shimla-manali-package')) return by('shimla-manali-couple');
   if (route === '/honeymoon-packages/') return by('shimla-manali-couple', 'shimla-romantic', 'amritsar-honeymoon');
@@ -89,7 +94,7 @@ ${[...Object.entries(TAXI.oneWay), ...Object.entries(TAXI.local)].map(([r, f]) =
 - Delhi to Manali: 540 km, 12 to 14 hours
 
 ## Tour pages
-${pick(r => !r.startsWith('/blog') && /tour|package|honeymoon|destinations/.test(r))}
+${pick(r => !r.startsWith('/blog') && /tour|package|honeymoon|destinations|^\/trips/.test(r))}
 
 ## Travel guides
 ${pick(r => r.startsWith('/blog/'))}
