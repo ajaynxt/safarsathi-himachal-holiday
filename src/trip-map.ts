@@ -31,7 +31,7 @@ function heights(i: HTMLImageElement) { const c = document.createElement('canvas
 
 export async function tripMap(root: HTMLElement) {
   const $ = <T extends Element = HTMLElement>(s: string) => root.querySelector<T>(s)!, stage = $('[data-stage]'), wait = $('[data-map-wait]'), data = JSON.parse($('script[type="application/json"]').textContent!) as Data;
-  const land = document.createElement('canvas'), ink = document.createElement('canvas'), gl = land.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'low-power' });
+  let land = document.createElement('canvas'); const ink = document.createElement('canvas'), gl = land.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'low-power' });
   let trip = data.trips[0], home: Data['homes'][number] | undefined, on = -1;
   const list = () => {
     const ol = $('[data-legs]'); $('[data-map-sum]').innerHTML = ''; const b = document.createElement('b'); b.textContent = trip.len; $('[data-map-sum]').append(b, `, about ${trip.km.toLocaleString('en-IN')} km by road`);
@@ -45,25 +45,33 @@ export async function tripMap(root: HTMLElement) {
   const choose = () => { trip = data.trips.find(t => t.id === pick?.value) ?? data.trips[0]; home = data.homes.find(h => h[0] === from.value); on = -1; list(); refit(); };
   pick?.addEventListener('change', choose); from.addEventListener('change', choose); if (pick || from.value) choose();
   $('[data-legs]').addEventListener('click', e => { const b = (e.target as Element).closest<HTMLElement>('[data-leg]'); if (b) goTo(Number(b.dataset.leg)); });
-  if (!gl) { wait.textContent = 'This browser cannot show the map. The stops and distances are in the list.'; return; }
 
-  const shader = (t: number, s: string) => { const x = gl.createShader(t)!; gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(x) ?? 'shader'); return x; };
   wait.textContent = 'Opening the map…';
   const [far, farH, nearH] = await (art ??= Promise.all(['india.webp', 'india-height.png', 'himalaya-height.png'].map(f => load('/images/map/' + f)))).catch(e => { art = undefined; wait.textContent = 'The map did not load. Check your connection and open the page again.'; throw e; });
-  const pr = gl.createProgram()!; gl.attachShader(pr, shader(gl.VERTEX_SHADER, VERT)); gl.attachShader(pr, shader(gl.FRAGMENT_SHADER, FRAG)); gl.bindAttribLocation(pr, 0, 'a'); gl.linkProgram(pr); gl.useProgram(pr);
-  const U = Object.fromEntries(['o', 'cell', 'rise', 'm', 'hf', 'hn', 'cf', 'cn', 'haze', 'ready', 'sky', 'close'].map(n => [n, gl.getUniformLocation(pr, n)]));
-  const tex = (unit: number, img: TexImageSource | null, mip: boolean) => { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); if (img) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img); else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, mip && img ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR); if (mip && img) { gl.generateMipmap(gl.TEXTURE_2D); const x = gl.getExtension('EXT_texture_filter_anisotropic'); if (x) gl.texParameterf(gl.TEXTURE_2D, x.TEXTURE_MAX_ANISOTROPY_EXT, 4); } };
-  tex(0, far, true); tex(1, farH, false); tex(2, nearH, false); tex(3, null, false); gl.uniform1i(U.cf, 0); gl.uniform1i(U.hf, 1); gl.uniform1i(U.hn, 2); gl.uniform1i(U.cn, 3); gl.uniform1f(U.ready, 0);
   const upF = heights(farH), upN = heights(nearH);
   const high = (lon: number, y: number) => { const la = unmer(y), s = (t: number) => { const k = clamp(t / .07, 0, 1); return k * k * (3 - 2 * k); }, u = (lon - NEAR[0]) / 9, v = (la - NEAR[2]) / 7.5, w = s(u) * s(v) * s(1 - u) * s(1 - v) * close(); return mix(upF((lon - FAR[0]) / 34, 1 - (la - FAR[2]) / 33), w ? upN(u, 1 - v) : 0, w); };
   // from far away the whole of India is one picture; the finer mountains come in when the map is close
   const soft = (a: number, b: number) => { const k = clamp((cam.span - a) / (b - a), 0, 1); return k * k * (3 - 2 * k); }, close = () => 1 - soft(8.5, 13);
-  // a square net of points that always lies under the camera
-  const V = new Float32Array((GRID + 1) ** 2 * 2), I = new Uint16Array(GRID * GRID * 6); for (let y = 0, i = 0; y <= GRID; y++) for (let x = 0; x <= GRID; x++) { V[i++] = x - GRID / 2; V[i++] = y - GRID / 2; } for (let y = 0, i = 0; y < GRID; y++) for (let x = 0; x < GRID; x++) { const a = y * (GRID + 1) + x, b = a + GRID + 1; I.set([a, a + 1, b, b, a + 1, b + 1], i); i += 6; }
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, V, gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, I, gl.STATIC_DRAW); gl.enable(gl.DEPTH_TEST);
-
+  let detail: (i: HTMLImageElement) => void = () => {}, draw: (d: number, m: M) => void = () => {};
+  if (gl) {
+    const shader = (t: number, s: string) => { const x = gl.createShader(t)!; gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(x) ?? 'shader'); return x; };
+    const pr = gl.createProgram()!; gl.attachShader(pr, shader(gl.VERTEX_SHADER, VERT)); gl.attachShader(pr, shader(gl.FRAGMENT_SHADER, FRAG)); gl.bindAttribLocation(pr, 0, 'a'); gl.linkProgram(pr); gl.useProgram(pr);
+    const U = Object.fromEntries(['o', 'cell', 'rise', 'm', 'hf', 'hn', 'cf', 'cn', 'haze', 'ready', 'sky', 'close'].map(n => [n, gl.getUniformLocation(pr, n)]));
+    const tex = (unit: number, img: TexImageSource | null, mip: boolean) => { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); if (img) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img); else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, mip && img ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR); if (mip && img) { gl.generateMipmap(gl.TEXTURE_2D); const x = gl.getExtension('EXT_texture_filter_anisotropic'); if (x) gl.texParameterf(gl.TEXTURE_2D, x.TEXTURE_MAX_ANISOTROPY_EXT, 4); } };
+    tex(0, far, true); tex(1, farH, false); tex(2, nearH, false); tex(3, null, false); gl.uniform1i(U.cf, 0); gl.uniform1i(U.hf, 1); gl.uniform1i(U.hn, 2); gl.uniform1i(U.cn, 3); gl.uniform1f(U.ready, 0);
+    // a square net of points that always lies under the camera
+    const V = new Float32Array((GRID + 1) ** 2 * 2), I = new Uint16Array(GRID * GRID * 6); for (let y = 0, i = 0; y <= GRID; y++) for (let x = 0; x <= GRID; x++) { V[i++] = x - GRID / 2; V[i++] = y - GRID / 2; } for (let y = 0, i = 0; y < GRID; y++) for (let x = 0; x < GRID; x++) { const a = y * (GRID + 1) + x, b = a + GRID + 1; I.set([a, a + 1, b, b, a + 1, b + 1], i); i += 6; }
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, V, gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, I, gl.STATIC_DRAW); gl.enable(gl.DEPTH_TEST);
+    detail = i => { gl.activeTexture(gl.TEXTURE3); tex(3, i, true); gl.uniform1f(U.ready, 1); };
+    draw = (d, m) => { const cell = cam.span * (cam.tilt > .02 ? 4.2 : 1.35 * Math.max(1, W / H)) / GRID, fw = cam.tilt * cam.span * 1.15, ox = cam.x - Math.sin(cam.turn) * fw, oy = cam.y + Math.cos(cam.turn) * fw; gl.viewport(0, 0, land.width, land.height); const sky = [[.024, .8], [.188, .885], [.169, .88]].map(([a, b]) => mix(a, b, cam.tilt)); gl.clearColor(sky[0], sky[1], sky[2], 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.uniform2f(U.o, Math.round(ox / cell) * cell, Math.round(oy / cell) * cell); gl.uniform1f(U.cell, cell); gl.uniform1f(U.rise, rise()); gl.uniform1f(U.close, close()); gl.uniformMatrix4fv(U.m, false, m); gl.uniform1f(U.haze, mix(99, 1.45, Math.sqrt(cam.tilt)) * d); gl.uniform3f(U.sky, sky[0], sky[1], sky[2]); gl.drawElements(gl.TRIANGLES, I.length, gl.UNSIGNED_SHORT, 0); };
+  } else {
+    // An old phone or browser without 3D graphics still gets the whole flat map, drawn row by row.
+    land = document.createElement('canvas'); const x = land.getContext('2d')!; let fine: HTMLImageElement | null = null; detail = i => { fine = i; };
+    const lay = (img: HTMLImageElement, [w, e, s, n]: number[]) => { const N = 64; for (let k = 0; k < N; k++) { const a = n - (n - s) * k / N, b = n - (n - s) * (k + 1) / N, p = put(w, mer(a)), q = put(e, mer(b)); if (q[1] < 0 || p[1] > H) continue; x.drawImage(img, 0, img.naturalHeight * k / N, img.naturalWidth, img.naturalHeight / N, p[0], p[1], q[0] - p[0], q[1] - p[1] + .8); } };
+    draw = () => { x.setTransform(land.width / W, 0, 0, land.height / H, 0, 0); x.fillStyle = '#06302b'; x.fillRect(0, 0, W, H); lay(far, FAR); if (fine && close() > .02) { x.globalAlpha = close(); lay(fine, NEAR); x.globalAlpha = 1; } };
+  }
   const pins = document.createElement('div'); pins.className = 'm-pins'; land.className = 'm-land'; ink.className = 'm-ink'; land.tabIndex = 0; land.setAttribute('role', 'application'); land.setAttribute('aria-label', 'Trip map. Arrow keys move it, plus and minus zoom.');
-  stage.prepend(land, ink, pins); wait.hidden = true; $('[data-map-tools]').hidden = false; stage.classList.add('live');
+  stage.prepend(land, ink, pins); wait.hidden = true; $('[data-map-tools]').hidden = false; if (!gl) $('.m-mode').hidden = $('[data-do=turn]').hidden = true; stage.classList.add('live');
   const card = $('[data-map-card]'), hint = $('[data-map-hint]'), x2 = ink.getContext('2d')!;
   // span is how many degrees of longitude fit across the shorter side; tilt 0 is 2D, 1 is 3D
   const cam = { x: 77, y: mer(31.5), span: 5, tilt: 1, turn: 0 }; let W = 1, H = 1, D = 1, mat: M = new Float32Array(16);
@@ -78,7 +86,7 @@ export async function tripMap(root: HTMLElement) {
   const put = (x: number, y: number, up = 0): [number, number, number] => { const z = high(x, y) * rise() + up, w = mat[3] * x + mat[7] * y + mat[11] * z + mat[15]; return [((mat[0] * x + mat[4] * y + mat[8] * z + mat[12]) / w * .5 + .5) * W, (.5 - (mat[1] * x + mat[5] * y + mat[9] * z + mat[13]) / w * .5) * H, w]; };
   // where a finger or pointer touches the ground
   const under = (sx: number, sy: number): P => { const m = matrix().m, z = ground(), X = sx / W * 2 - 1, Y = 1 - Math.max(sy, H * .12) / H * 2, a = m[0] - X * m[3], b = m[4] - X * m[7], c = m[1] - Y * m[3], d = m[5] - Y * m[7], e = X * (m[11] * z + m[15]) - m[8] * z - m[12], f = Y * (m[11] * z + m[15]) - m[9] * z - m[13], k = a * d - b * c; return [(e * d - b * f) / k, (a * f - e * c) / k]; };
-  const limit = () => { cam.span = clamp(cam.span, 1.1, 30); cam.x = clamp(cam.x, FAR[0] + 3, FAR[1] - 3); cam.y = clamp(cam.y, mer(7), mer(36.5)); };
+  const limit = () => { if (!gl) cam.tilt = cam.turn = 0; cam.span = clamp(cam.span, 1.1, 30); cam.x = clamp(cam.x, FAR[0] + 3, FAR[1] - 3); cam.y = clamp(cam.y, mer(7), mer(36.5)); };
 
   // the road: a soft line through the stops, and an arc from the traveller's city
   let road: P[] = [], marks: number[] = [], arc: [number, number, number][] = [];
@@ -109,7 +117,7 @@ export async function tripMap(root: HTMLElement) {
     if (!calm && t >= 1 && pr.length > 3) { const f = ((now - drawnAt - 1600) / 14000 % 1) * (pr.length - 1), i = f | 0, a = pr[i], b = pr[Math.min(i + 1, pr.length - 1)], X = mix(a[0], b[0], f - i), Y = mix(a[1], b[1], f - i); if (a[2] > 0) { x2.beginPath(); x2.arc(X, Y, 7, 0, 7); x2.fillStyle = '#062b22'; x2.fill(); x2.beginPath(); x2.arc(X, Y, 4, 0, 7); x2.fillStyle = '#ffd08f'; x2.fill(); } }
   };
   let drawnAt = start, dirty = true, live = false, raf = 0, fly: ((now: number) => boolean) | null = null;
-  const render = () => { const { d, m } = matrix(); mat = m; const cell = cam.span * (cam.tilt > .02 ? 4.2 : 1.35 * Math.max(1, W / H)) / GRID, fw = cam.tilt * cam.span * 1.15, ox = cam.x - Math.sin(cam.turn) * fw, oy = cam.y + Math.cos(cam.turn) * fw; gl.viewport(0, 0, land.width, land.height); gl.clearColor(.80, .885, .88, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.uniform2f(U.o, Math.round(ox / cell) * cell, Math.round(oy / cell) * cell); gl.uniform1f(U.cell, cell); gl.uniform1f(U.rise, rise()); gl.uniform1f(U.close, close()); gl.uniformMatrix4fv(U.m, false, m); gl.uniform1f(U.haze, mix(99, 1.45, Math.sqrt(cam.tilt)) * d); gl.uniform3f(U.sky, .80, .885, .88); gl.drawElements(gl.TRIANGLES, I.length, gl.UNSIGNED_SHORT, 0); };
+  const render = () => { const { d, m } = matrix(); mat = m; draw(d, m); };
   const frame = (now: number) => { raf = 0; if (fly) { dirty = true; if (!fly(now)) fly = null; limit(); } if (dirty) { render(); dirty = false; } paint(now); if (live && (!calm || fly)) raf = requestAnimationFrame(frame); };
   const wake = () => { dirty = true; if (!raf) raf = requestAnimationFrame(frame); };
   const size = () => { W = stage.clientWidth; H = stage.clientHeight; D = Math.min(devicePixelRatio || 1, W < 700 ? 2 : 1.6); const g = Math.min(D, 1.6); land.width = W * g; land.height = H * g; ink.width = W * D; ink.height = H * D; pins.childNodes.forEach(n => { delete (n as HTMLElement).dataset.w; }); wake(); };
@@ -143,6 +151,6 @@ export async function tripMap(root: HTMLElement) {
   size(); build(); Object.assign(cam, whole(), { span: whole().span * (calm ? 1 : 2.1), tilt: calm ? 1 : 0 }); limit(); list(); if (home) refit();
   new ResizeObserver(size).observe(stage);
   let first = true; new IntersectionObserver(([e]) => { live = e.isIntersecting; if (!live) return; if (first) { first = false; drawnAt = performance.now() + 1500; const w = whole(); cam.tilt = 1; const to = whole(); cam.tilt = calm ? 1 : 0; Object.assign(w, to); move({ ...w, tilt: 1 }, 2200); } wake(); }, { threshold: .15 }).observe(stage);
-  void near().then(i => { gl.activeTexture(gl.TEXTURE3); tex(3, i, true); gl.uniform1f(U.ready, 1); wake(); });
+  void near().then(i => { detail(i); wake(); });
   if (import.meta.env.DEV || location.search.includes('mapcheck')) Object.assign(root, { cam, wake, put, under, move });
 }
