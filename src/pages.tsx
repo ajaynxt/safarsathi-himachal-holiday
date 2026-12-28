@@ -15,6 +15,7 @@ import { ChatPlan, HomeMap, MoodTrips, StateTrips } from './trips';
 import { HomeHeroPhotos, HOME_SLIDES } from './home-hero';
 import { RAJ_PAGES, RajasthanFeature } from './rajasthan';
 import { RAJ_HOTEL_PAGES, RajasthanHotelFeature } from './rajasthan-hotels';
+import { PARTNER_HOTEL_PAGES, PartnerHotelFeature } from './partner-hotels';
 
 const S = '/images/scenery/', H = '/images/hotels/';
 const PlannerIsland = () => <div data-island="planner"><Planner /></div>;
@@ -224,7 +225,7 @@ const HotelForm = ({ city = '' }: { city?: string }) => <form className="panel-f
 const CityLinks = ({ not }: { not?: string }) => <ul className="combo-list">{(Object.keys(HOTELS) as HotelKey[]).filter(k => k !== not).map(k => <li key={k}><a href={`/${k}-hotels/`}><b>{HOTELS[k].city} hotels</b><span>{HOTELS[k].photos.length} photos</span></a></li>)}<li><a href="/himachal-tour-packages/"><b>Himachal tour packages</b><span>Routes and stays together</span></a></li><li><a href="/himachal-taxi-service/"><b>Private taxi enquiries</b><span>Fares by route</span></a></li></ul>;
 
 function Hotels() {
-  return <><section className="hero-stay"><div className="wrap"><Crumbs items={[['Hotels']]} /><h1>Hotel Booking in Himachal, Rajasthan and Beyond</h1><p className="lead">Look at real stay photos, tell us your dates and budget, and get hotel options with a written quotation.</p></div><div className="wrap"><HotelDoors /></div></section><RajasthanHotelFeature/>
+  return <><section className="hero-stay"><div className="wrap"><Crumbs items={[['Hotels']]} /><h1>Hotel Booking in Himachal, Rajasthan and Beyond</h1><p className="lead">Look at real stay photos, tell us your dates and budget, and get hotel options with a written quotation.</p></div><div className="wrap"><HotelDoors /></div></section><RajasthanHotelFeature/><PartnerHotelFeature/>
     <section className="sec champagne"><div className="wrap"><div className="head"><h2>Choose your destination</h2></div><div className="notes">{(Object.keys(HOTELS) as HotelKey[]).map(k => <article key={k}><h3><a href={`/${k}-hotels/`}>{HOTELS[k].city} hotels</a></h3><p>{HOTELS[k].tip}</p></article>)}<article><h3><a href="#enquiry">Kasol stays</a></h3><p>Ask for available stays and current property photos for your dates.</p></article></div></div></section>
     <section className="sec walnut" id="enquiry"><div className="wrap form-split"><div><h2>Request a hotel quote</h2><p>Share your check-in and check-out dates, room count and stay preference. Ask for the exact property name, current photos, final room tariff, meal plan and cancellation terms.</p><p>The gallery is from our existing archive. Confirm the selected property and current room availability before booking.</p><Faqs items={[['Can I request only a hotel without a tour package?', 'Yes, submit a hotel-only enquiry; the team can confirm whether a suitable property is available for your dates.']]} /></div><HotelForm /></div></section>
     <section className="sec mint"><div className="wrap"><div className="head"><h2>Explore more travel options</h2></div><CityLinks /></div></section></>;
@@ -235,7 +236,7 @@ const HOTEL_ANSWER: Record<HotelKey, string> = { shimla: 'For hotel booking in S
 function CityHotel({ k }: { k: HotelKey }) {
   const h = HOTELS[k]; const rest = h.photos;
   return <><section className={`hero-gal ${STAY_COPY[k][1]}`}><div className="wrap"><div className="gal-copy"><Crumbs items={[['Hotels', '/hotels/'], [`${h.city} hotels`]]} /><h1>{HOTEL_H1[k]}</h1><p className="lead">Explore {h.city} stay photos and request hotel options for your dates, room count and budget. Get a tailored quote on WhatsApp.</p><div className="actions"><a className="btn btn-main" href="#enquiry">Check availability and get a quote</a></div></div><div className="gal-pics" data-count>{h.lead.map((p, i) => <a key={p} href={p} data-photo={`${h.city} stay photo`} data-set={`${h.city} highlights`}><Img src={p} alt={`${h.city} stay highlight ${i + 1}`} eager={i === 0} sizes={i ? '(max-width:900px) 46vw, 25vw' : '(max-width:700px) 70vw, (max-width:900px) 100vw, 50vw'} /></a>)}</div></div></section>
-    <Answer>{HOTEL_ANSWER[k]}</Answer>
+    <Answer>{HOTEL_ANSWER[k]}</Answer>{k === 'manali' && <PartnerHotelFeature region="manali"/>}
     <Season place={k === 'srinagar' ? 'kashmir' : k} plan="#enquiry" />
     <section className="sec ivory"><div className="wrap split-text"><div><h2>Planning your stay in {h.city}</h2></div><div><p className="lead">{h.tip}</p><p>Ask for the exact property, room category, meals, taxes, accessibility and cancellation terms. Rates depend on dates, occupancy and availability.</p></div></div></section>
     <section className="sec champagne"><div className="wrap"><div className="head"><h2>{STAY_COPY[k][0]}</h2><p>{rest.length} photos from the Safar Sathi gallery. Confirm which property and room they show before booking.</p></div><Gallery photos={rest} set={h.city} className={STAY_COPY[k][1]} /></div></section>
@@ -400,6 +401,7 @@ export interface Page { body: () => ReactNode; theme?: string; hero?: string; he
 export const PAGES: Record<string, Page> = {
   ...RAJ_PAGES,
   ...RAJ_HOTEL_PAGES,
+  ...PARTNER_HOTEL_PAGES,
   '/': { body: Home, theme: 'over', hero: HOME_SLIDES[0].desktop, bar: '#enquiry' },
   '/himachal-tour-packages/': { body: Himachal, theme: 'over t-himachal', hero: S + 'sangla-snow.jpg' },
   '/shimla-manali-tour/': { body: ShimlaManali, theme: 't-shimla' },
