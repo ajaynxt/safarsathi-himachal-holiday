@@ -11,7 +11,7 @@ import { Brand, Call, Crumbs, Cta, Days, Faqs, Fleet, Gallery, Icon, Img, Profil
 import { EnquiryForm } from './ui';
 import { FAQ_HIMACHAL, FAQ_HOME, FAQ_HONEYMOON, FAQ_SHIMLA_MANALI, LANDING, MORE_FAQ } from './data/landing';
 import { META } from './data/seo';
-import { ChatPlan, HomeMap, MoodTrips, StateTrips } from './trips';
+import { ChatPlan, HomeMap, MoodTrips, StateGuide, stateFaqs, StateTrips } from './trips';
 import { HomeHeroPhotos, HOME_SLIDES } from './home-hero';
 import { RAJ_PAGES, RajasthanFeature } from './rajasthan';
 import { UP_PAGES, UpFeature } from './uttar-pradesh';
@@ -122,7 +122,7 @@ type Tour = { h1: string; eyebrow: string; lead: string; trust: string[][]; stop
 const T = tours as unknown as Record<string, Tour & Record<string, never>>;
 const Trust = ({ t }: { t: string[][] }) => <ul className="trust">{t.map(([a, b]) => <li key={a}><b>{a}</b><span>{b}</span></li>)}</ul>;
 const waTour = (n: string) => `Hello Safar Sathi, I want to enquire about ${n}. Please share itinerary and quotation.`;
-const TourFaq = ({ t }: { t: Tour }) => <section className="sec mint"><div className="wrap faq-split"><div className="head"><h2>{t.faq.h2}</h2><p>{t.faq.p}</p></div><Faqs items={t.faq.items} open /></div></section>;
+const TourFaq = ({ t, more = [] }: { t: Tour; more?: [string, string][] }) => <section className="sec mint"><div className="wrap faq-split"><div className="head"><h2>{t.faq.h2}</h2><p>{t.faq.p}</p></div><Faqs items={[...t.faq.items, ...more]} open /></div></section>;
 
 function ShimlaManali() {
   const t = T['shimla-manali-tour'];
@@ -154,7 +154,7 @@ function Ladakh() {
     <Season place="ladakh" />    <Trust t={t.trust} />
     <section className="sec lake"><div className="wrap"><div className="head"><h2>{t.route.h2}</h2><p>{t.route.p}</p></div><Profile label="Road altitude on the Leh, Nubra and Pangong circuit" points={[['Leh', 3500], ['Khardung La', 5359], ['Hunder', 3050], ['Pangong', 4225], ['Chang La', 5360], ['Leh', 3500]]} /><Days items={t.route.items} className="days-2" /></div></section>
     <section className="sec ivory"><div className="wrap"><div className="head"><h2>{t.stops.h2}</h2><p>{t.stops.p}</p></div><div className="quad">{t.stops.items.map(([, n, c]) => <article key={n}><h3>{n}</h3><p>{c}</p></article>)}</div></div></section>
-    <TourFaq t={t} /><Cta title={t.cta[0]} text={t.cta[1]} msg="Hello Safar Sathi, I want to enquire about Ladakh Tour. Please share itinerary and quotation." image={S + 'pangong-lake.jpg'} place="ladakh" label="Get a Ladakh quote" /></>;
+    <StateGuide state="Ladakh" map /><TourFaq t={t} more={stateFaqs('Ladakh')} /><Cta title={t.cta[0]} text={t.cta[1]} msg="Hello Safar Sathi, I want to enquire about Ladakh Tour. Please share itinerary and quotation." image={S + 'pangong-lake.jpg'} place="ladakh" label="Get a Ladakh quote" /></>;
 }
 function Kerala() {
   const t = T['kerala-tour-packages'];
@@ -163,7 +163,7 @@ function Kerala() {
     <Season place="kerala" />
     <section className="sec palm"><div className="wrap split-text"><div><h2>{t.stops.h2}</h2><p>{t.stops.p}</p></div><ol className="lines">{t.stops.items.map(([u, n, c]) => <li key={n}><a href={u}><b>{n}</b><span>{c}</span></a></li>)}</ol></div></section>
     <section className="sec ivory"><div className="wrap"><div className="head"><h2>{t.route.h2}</h2><p>{t.route.p}</p></div><Profile label="Road altitude from the coast to the hills and back" points={[['Cochin', 5], ['Munnar', 1530], ['Thekkady', 900], ['Alleppey', 2], ['Cochin', 5]]} /><Days items={t.route.items} className="days-3" /></div></section>
-    <Trust t={t.trust} /><TourFaq t={t} /><Cta title={t.cta[0]} text={t.cta[1]} msg={waTour('Kerala Tour Packages')} image={S + 'kerala-houseboat.jpg'} /></>;
+    <Trust t={t.trust} /><StateGuide state="Kerala" map /><TourFaq t={t} more={stateFaqs('Kerala')} /><Cta title={t.cta[0]} text={t.cta[1]} msg={waTour('Kerala Tour Packages')} image={S + 'kerala-houseboat.jpg'} /></>;
 }
 type Pack = { tier: string; name: string; dur: string; stays: string; hotels: string; desc: string; feature: string; days: string[]; links: string[][]; note: string };
 type PackSet = { h2: string; p: string; cards: Pack[]; terms: [string, string[]][]; notes: string[] };
@@ -183,7 +183,7 @@ function Kashmir() {
     <section className="sec walnut" id="houseboat-stays"><div className="wrap"><Packs s={g['houseboat-stays']} id="boat" /></div></section>
     <section className="sec mint"><div className="wrap split-text"><div><h2>{t.stops.h2}</h2><p>{t.stops.p}</p><div className="inset-frame"><Img src={S + 'gulmarg-meadow.jpg'} alt="Meadow and pine forest in Gulmarg" sizes="(max-width:900px) 100vw, 45vw" className="inset" /></div></div><ul className="lines">{t.stops.items.map(([, n, c]) => <li key={n}><div><b>{n}</b><span>{c}</span></div></li>)}</ul></div></section>
     <section className="sec ivory"><div className="wrap"><div className="head"><h2>{t.route.h2}</h2><p>{t.route.p}</p></div><Days items={t.route.items} className="days-2" /></div></section>
-    <TourFaq t={t} /><Cta title={t.cta[0]} text={t.cta[1]} msg={waTour('Kashmir Tour Packages')} image={S + 'gulmarg-meadow.jpg'} place="kashmir" /></>;
+    <StateGuide state="Kashmir" map /><TourFaq t={t} more={stateFaqs('Kashmir')} /><Cta title={t.cta[0]} text={t.cta[1]} msg={waTour('Kashmir Tour Packages')} image={S + 'gulmarg-meadow.jpg'} place="kashmir" /></>;
 }
 function India() {
   const t = T['india-tour-packages']; const pics = [S + 'shimla-hills.jpg', H + 'manali/manali_resort_13.jpeg', S + 'dhankar-spiti.jpg', S + 'dal-lake.jpg', S + 'kerala-houseboat.jpg'];
@@ -212,7 +212,8 @@ function Himachal() {
       ['dharamshala-dalhousie', 'Dharamshala Dalhousie tour package', '4 nights, rate confirmed for your date', 'McLeod Ganj and Bhagsu, then Dalhousie, Kalatop and Khajjiar. A start from Amritsar saves driving time.', '/plan-my-trip/?combo=kangra-chamba'],
     ].map(([id, h, r, x, u]) => <article key={id} id={id}><h3>{h}</h3><p className="money">{r}</p><p>{x}</p><div className="actions"><WA msg={`Hello Safar Sathi, please share details of the ${h}.`}>Ask about this</WA><a className="btn btn-line" href={u}>Customize</a></div></article>)}</div><RateNote /></div></section>
     <section className="sec champagne"><div className="wrap"><div className="head"><h2>Routes you can start from</h2><p>Open one in the planner, then add, remove or reorder stops. Prices come with your quotation.</p></div><ul className="combo-list">{COMBOS.map(c => <li key={c.id}><a href={`/plan-my-trip/?combo=${c.id}`}><b>{c.name}</b><span>{c.stops.reduce((a, s) => a + s[1], 0)} nights{c.seasonal ? ', seasonal' : ''}</span></a></li>)}</ul></div></section>
-    <section className="sec mint"><div className="wrap faq-split"><div className="head"><h2>Good trips start with clear details.</h2><p>A few quick answers to help you choose your Himachal route.</p></div><Faqs open items={FAQ_HIMACHAL} /></div></section>
+    <StateGuide state="Himachal" map />
+    <section className="sec mint"><div className="wrap faq-split"><div className="head"><h2>Good trips start with clear details.</h2><p>A few quick answers to help you choose your Himachal route.</p></div><Faqs open items={[...FAQ_HIMACHAL, ...stateFaqs('Himachal')]} /></div></section>
     <SixLinks title="Popular packages and cabs" />
     <Cta title="Let the mountains be the easy part." text="Share your travel dates, pickup city and number of travellers. Safar Sathi can help you discuss a suitable route, private cab options and a clear quotation." msg="Hello Safar Sathi, I would like to plan a Himachal trip." image={S + 'shimla-hills.jpg'} place="shimla" label="Chat on WhatsApp" /></>;
 }

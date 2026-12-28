@@ -12,8 +12,8 @@ days: 9
 route: Chandigarh > 115 Shimla (2) > 250 Manali (2) > 235 Dharamshala (2) > 125 Dalhousie (2) > 330 Chandigarh
 rate:
 best: March to June and September to November
-image: /images/hotels/manali/manali_resort_13.jpeg
-alt: Green valley and snow peaks near Manali
+image: /images/places/khajjiar.webp
+alt: Khajjiar meadow and lake near Dalhousie
 published: 2026-12-28
 updated: 2026-12-28
 ---

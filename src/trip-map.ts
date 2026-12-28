@@ -3,7 +3,10 @@
 import { GEO } from './data/geo';
 type Stop = [string, number, number, number | null, number | null, (string | null)?];
 interface Trip { id: string; title: string; url: string; state: string; len: string; km: number | null; keywords?: string; note?: string; stops: Stop[] }
-interface Data { homes: [string, number, number][]; trips: Trip[] }
+type City = [string, number, number];
+interface Data { trips: Trip[] }
+// Every city and place the map knows, for the search box and the starting city.
+const CITIES: City[] = Object.entries(GEO).map(([n, g]): City => [n, g[0], g[1]]).sort((a, b) => a[0].localeCompare(b[0]));
 type P = [number, number];
 const R = Math.PI / 180, mer = (lat: number) => Math.log(Math.tan(Math.PI / 4 + lat * R / 2)) / R, unmer = (y: number) => (2 * Math.atan(Math.exp(y * R)) - Math.PI / 2) / R;
 const at = (lat: number, lon: number): P => [lon, mer(lat)], clamp = (n: number, a: number, b: number) => Math.min(b, Math.max(a, n)), mix = (a: number, b: number, t: number) => a + (b - a) * t, ease = (t: number) => t < .5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
@@ -32,7 +35,8 @@ function heights(i: HTMLImageElement) { const c = document.createElement('canvas
 export async function tripMap(root: HTMLElement) {
   const $ = <T extends Element = HTMLElement>(s: string) => root.querySelector<T>(s)!, stage = $('[data-stage]'), wait = $('[data-map-wait]'), data = JSON.parse($('script[type="application/json"]').textContent!) as Data;
   let land = document.createElement('canvas'); const ink = document.createElement('canvas'), gl = land.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'low-power' });
-  let trip = data.trips[0], home: Data['homes'][number] | undefined, on = -1;
+  root.querySelectorAll('[data-map-cities]').forEach(l => l.append(...CITIES.map(c => { const o = document.createElement('option'); o.value = c[0]; return o; })));
+  let trip = data.trips[0], home: City | undefined, on = -1;
   const list = () => {
     const ol = $('[data-legs]'); $('[data-map-sum]').innerHTML = ''; const b = document.createElement('b'); b.textContent = trip.len; $('[data-map-sum]').append(b, trip.km !== null ? `, about ${trip.km.toLocaleString('en-IN')} km by road` : ' · exact distance on request'); const note = $('[data-map-note]'); note.textContent = trip.note ?? ''; note.hidden = !trip.note;
     ol.replaceChildren(...trip.stops.map((s, i) => { const li = document.createElement('li'), bt = document.createElement('button'), n = document.createElement('b'), t = document.createElement('span'); bt.type = 'button'; bt.dataset.leg = String(i); n.textContent = s[0]; t.textContent = [i ? (s[5] ?? (s[4] !== null ? `${s[4]} km` : '')) : 'Start', s[3] ? `${s[3]} ${s[3] > 1 ? 'nights' : 'night'}` : s[3] === null ? 'Stay to confirm' : i && i < trip.stops.length - 1 ? 'visit' : i ? 'trip ends' : ''].filter(Boolean).join(', '); bt.append(n, t); li.append(bt); return li; }));
@@ -42,7 +46,7 @@ export async function tripMap(root: HTMLElement) {
   const pick = $<HTMLSelectElement>('[data-map-trip]'), from = $<HTMLInputElement>('[data-map-home]');
   if (pick) { pick.value = trip.id; }
   let refit = () => {}, goTo: (i: number) => void = () => {}, goCity: (name: string, latitude: number, longitude: number) => void = () => {};
-  const choose = () => { trip = data.trips.find(t => t.id === pick?.value) ?? data.trips[0]; home = data.homes.find(h => h[0].toLowerCase() === from.value.trim().toLowerCase()); on = -1; list(); refit(); };
+  const choose = () => { trip = data.trips.find(t => t.id === pick?.value) ?? data.trips[0]; home = CITIES.find(h => h[0].toLowerCase() === from.value.trim().toLowerCase()); on = -1; list(); refit(); };
   pick?.addEventListener('change', choose); from.addEventListener('change', choose); if (pick || from.value) choose();
   const search = root.querySelector<HTMLInputElement>('[data-map-search]');
   if (search && pick) {
@@ -55,7 +59,7 @@ export async function tripMap(root: HTMLElement) {
       const count = $('[data-map-count]'); count.textContent = matches.length ? `${matches.length} route${matches.length === 1 ? '' : 's'} found` : 'No listed route matches. Try another city or use the custom trip planner.';
       if (!matches.length) {
         pick.disabled = true;
-        const city = data.homes.find(h => normalize(h[0]) === normalize(search.value));
+        const city = CITIES.find(h => normalize(h[0]) === normalize(search.value));
         if (city) { count.textContent = city[0] + ' found on the map. No listed package matches; previous route remains selected.'; goCity(...city); }
         return;
       }

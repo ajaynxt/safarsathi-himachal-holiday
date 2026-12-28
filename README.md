@@ -51,11 +51,17 @@ Every trip is one file in `content/trips`. Copy one, rename it (the file name be
 - `route: Chandigarh > 115 Shimla (2) > 16 Kufri` means kilometres from the stop before, the place, and the nights there. The nights must be one less than `days`.
 - `rate:` stays empty for "Rate for your dates". Write a number only when the rate is confirmed, and say what it covers in `rateNote` and, for the card, `rateUnit`.
 - Rajasthan tours come from `src/content/rajasthan.json`. The list `RAJ` in `src/trips.tsx` chooses which of them join the cards, moods and map.
-- `image:` a photo of that same place, in `public/images`. When it is empty the card shows the route on our map.
+- `image:` a photo of that same place, in `public/images`. It is required, and its credit goes in `public/media-licenses.html`.
 - `page:` makes a card for a page that already exists, without a new page.
 - A place that the map does not know yet needs one line in `src/data/geo.ts`: its latitude and longitude.
 
 The build stops with a clear message when a line is missing. The map land pictures come from `scripts/draw-relief.py`. No borders are drawn on purpose.
+
+### State details, places and cities
+
+Best months, days needed, how to reach, cost notes, questions and the list of places for each state are in `src/data/states.ts`. The home page, `/trips/` and the state pages all read it. A new state needs an entry there before its first trip.
+
+A place gets a photo tile when `PLACE_PIC` in `src/trips.tsx` names a photo taken in that very place. Every other place stays a name with one line. Starting cities on `/trips/` are the `CITIES` list in the same file, and the map search reads `src/data/geo.ts`.
 
 ### Add a travel guide
 

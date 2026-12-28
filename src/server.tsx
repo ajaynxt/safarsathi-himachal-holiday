@@ -4,7 +4,8 @@ import { META, PRICE_DATE } from './data/seo';
 import { FESTIVALS } from './data/festivals';
 import { resolveSeason, SEASON } from './data/season';
 import { BLOG_PAGES, POSTS } from './blog';
-import { TRIP_PAGES, TRIPS, type Trip } from './trips';
+import { CARDS, TRIP_PAGES, TRIPS, type Trip } from './trips';
+import { STATE_GUIDES } from './data/states';
 import { HOME_SLIDES } from './home-hero';
 import { RAJ_META, rajTripSchema } from './rajasthan';
 import { UP_META, upTripSchema } from './uttar-pradesh';
@@ -35,7 +36,13 @@ const agency = { '@id': `${SITE}/#travelagency` };
 const trip = (o: (typeof OFFERS)[number], url: string) => ({ '@type': 'TouristTrip', name: o.title, description: `${o.duration}, ${o.guests}. ${o.includes.join(', ')}. ${o.pickup}.`, image: SITE + o.image, provider: agency, offers: { '@type': 'Offer', url, description: o.price === null ? 'Custom quotation for your dates and preferences' : 'Shimla-only starting rate for 3 travellers on triple sharing, subject to dates and availability', ...(o.price === null ? {} : { priceSpecification: { '@type': 'PriceSpecification', minPrice: o.price, priceCurrency: 'INR', description: 'Per person, triple sharing (3 people per room); subject to confirmation' } }), seller: agency } });
 const ride = (name: string, url: string, fares: [string, number][]) => ({ '@type': 'Service', serviceType: 'Taxi service', name, url, provider: agency, areaServed: ['Shimla', 'Chandigarh', 'Manali'], hasOfferCatalog: { '@type': 'OfferCatalog', name: `${name} fares`, itemListElement: fares.map(([n, p]) => ({ '@type': 'Offer', name: n, price: p, priceCurrency: 'INR', seller: agency })) } });
 const tripPage = (t: Trip, url: string) => ({ '@type': 'TouristTrip', '@id': `${url}#trip`, name: t.h1, description: t.description, url, provider: agency, ...(t.image ? { image: SITE + t.image } : {}), touristType: t.moods, itinerary: { '@type': 'ItemList', numberOfItems: t.stops.length, itemListElement: t.stops.map((s, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Place', name: s.name } })) }, ...(t.rate === null ? {} : { offers: { '@type': 'Offer', url, priceSpecification: { '@type': 'PriceSpecification', minPrice: t.rate, priceCurrency: 'INR', description: t.rateNote }, seller: agency } }) });
-const tripList = (name: string) => ({ '@type': 'ItemList', name, numberOfItems: TRIPS.length, itemListElement: TRIPS.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.title, url: SITE + t.url })) });
+const tripList = (name: string) => ({ '@type': 'ItemList', name, numberOfItems: CARDS.length, itemListElement: CARDS.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.title, url: SITE + t.url })) });
+// A state page describes one destination. Trips that have no list of their own on that page are listed here.
+function place(route: string, url: string): object[] {
+  const g = STATE_GUIDES.find(x => x.url === route && x.faqs.length); if (!g) return [];
+  const own = CARDS.filter(t => t.state === g.key && t.url !== route), listed = ['Rajasthan', 'Uttar Pradesh', 'Goa', 'Andaman'].includes(g.key);
+  return [{ '@type': 'TouristDestination', '@id': `${url}#destination`, name: g.name, description: g.short, url, includesAttraction: g.places.map(([name]) => ({ '@type': 'TouristAttraction', name })) }, ...(own.length > 1 && !listed ? [{ '@type': 'ItemList', name: `${g.name} trips`, numberOfItems: own.length, itemListElement: own.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.title, url: SITE + t.url })) }] : [])];
+}
 function extra(route: string, url: string): object[] {
   const partnerStay = partnerHotelSchema(route, SITE); if (partnerStay.length) return partnerStay;
   const stay = rajHotelSchema(route, SITE); if (stay.length) return stay;
@@ -69,7 +76,7 @@ function tags(route: string, faqs: string[][], date?: string): string {
   const kind = route === '/contact/' ? 'ContactPage' : route === '/about/' ? 'AboutPage' : 'WebPage';
   const graph = [ORG, { '@type': kind, '@id': `${url}#webpage`, url, name: m.t, description: m.d, inLanguage: 'en-IN', ...(date ? { dateModified: date } : {}), about: agency, primaryImageOfPage: img, ...(crumbs.length > 1 ? { breadcrumb: { '@id': `${url}#breadcrumb` } } : {}) },
     ...(crumbs.length > 1 ? [{ '@type': 'BreadcrumbList', '@id': `${url}#breadcrumb`, itemListElement: crumbs.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) }] : []),
-    ...(faqs.length ? [{ '@type': 'FAQPage', '@id': `${url}#faq`, mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] : []), ...extra(route, url)];
+    ...(faqs.length ? [{ '@type': 'FAQPage', '@id': `${url}#faq`, mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] : []), ...place(route, url), ...extra(route, url)];
   return `<title>${title}</title><meta name="description" content="${desc}"><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1"><link rel="canonical" href="${url}"><meta property="og:type" content="${m.u && route !== '/blog/' && route.startsWith('/blog/') ? 'article' : 'website'}"><meta property="og:locale" content="en_IN"><meta property="og:site_name" content="Safar Sathi"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:url" content="${url}"><meta property="og:image" content="${img}"><meta property="og:image:alt" content="${esc(m.name)} by Safar Sathi, Shimla"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${title}"><meta name="twitter:description" content="${desc}"><meta name="twitter:image" content="${img}"><script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>`;
 }
 export function llms(): string {
@@ -96,6 +103,9 @@ ${OFFERS.map(o => `- ${o.title}, ${o.duration}: ${o.price === null ? 'rate on re
 Order: ${TAXI.vehicles.slice(0, 3).join(', ')}
 ${[...Object.entries(TAXI.oneWay), ...Object.entries(TAXI.local)].map(([r, f]) => `- ${r.replace('-', ' to ')}: ${f.map(x => '₹' + x.toLocaleString('en-IN')).join(', ')}`).join('\n')}
 - Round trips per km: ${TAXI.vehicles.map((v, i) => `${v} ₹${TAXI.perKm[i]}`).join(', ')}
+
+## States we plan: days, months and starting point
+${STATE_GUIDES.map(g => `- ${g.name}: ${g.days}. Best months: ${g.months}. Starts from: ${g.start}. ${g.short} Details: ${SITE}${g.url}`).join('\n')}
 
 ## Distances (approximate)
 - Chandigarh to Shimla: 115 km, 3 to 4 hours

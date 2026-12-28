@@ -12,8 +12,8 @@ days: 6
 route: Dehradun > 35 Mussoorie (2) > 75 Rishikesh (2) > 25 Haridwar (1) > 55 Dehradun
 rate:
 best: March to June and September to November
-image: /images/scenery/uttarakhand-camera.jpg
-alt: Deoria Tal, a mountain lake in Uttarakhand
+image: /images/places/rishikesh.webp
+alt: Ram Jhula and the Ganga at Rishikesh
 published: 2026-12-28
 updated: 2026-12-28
 ---
