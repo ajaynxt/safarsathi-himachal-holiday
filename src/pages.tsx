@@ -7,7 +7,7 @@ import { COMBOS } from './data/places';
 import { BUSINESS, HOTELS, HotelKey, inr, Offer, OFFERS, TAXI, wa } from './data/site';
 import { FareFinder } from './islands/FareFinder';
 import { Planner } from './islands/Planner';
-import { Brand, Call, Crumbs, Cta, Days, Faqs, Fleet, Gallery, Icon, Img, Profile, RateNote, RouteMap, Season, SnowScene, WA } from './ui';
+import { Brand, Call, Crumbs, Cta, Days, Faqs, Fleet, Gallery, Icon, Img, Profile, RateNote, RouteMap, Season, SnowScene, StateLinks, WA } from './ui';
 import { EnquiryForm } from './ui';
 import { FAQ_HIMACHAL, FAQ_HOME, FAQ_HONEYMOON, FAQ_SHIMLA_MANALI, LANDING, MORE_FAQ } from './data/landing';
 import { META } from './data/seo';
@@ -77,7 +77,7 @@ function ContactForm() {
   return <form className="panel-form" data-wa="Hello Safar Sathi, I have a travel enquiry."><label className="f">Your name<input name="Name" required autoComplete="name" /></label><label className="f">Phone number<input name="Phone" type="tel" required autoComplete="tel" pattern="[0-9+\s\-]{8,16}" title="Enter a valid phone number" /></label><label className="f">Destination<input name="Destination" placeholder="Shimla, Manali, Spiti…" /></label><label className="f">Travel date<input name="Travel date" type="date" /></label><label className="f">Travellers<input name="Travellers" type="number" min="1" max="60" defaultValue="2" /></label><label className="f wide">How can we help?<textarea name="Message" rows={3} /></label><button className="btn btn-main wide" type="submit"><Brand n="whatsapp" />Send on WhatsApp</button><p className="hint wide" data-status role="status">Opens WhatsApp with your message. An enquiry is not a booking.</p></form>;
 }
 
-const HERO_PLACES = ['Shimla and Manali', 'Shimla', 'Manali', 'Honeymoon in Himachal', 'Spiti Valley', 'Kasol and Parvati Valley', 'Dharamshala and Dalhousie', 'Kashmir', 'Ladakh', 'Kerala', 'Amritsar', 'Rajasthan', 'Jaipur', 'Udaipur', 'Jodhpur', 'Jaisalmer'];
+const HERO_PLACES = ['Shimla and Manali', 'Shimla', 'Manali', 'Honeymoon in Himachal', 'Spiti Valley', 'Kasol and Parvati Valley', 'Dharamshala and Dalhousie', 'Kashmir', 'Ladakh', 'Kerala', 'Amritsar', 'Rajasthan', 'Jaipur', 'Udaipur', 'Jodhpur', 'Jaisalmer', 'Uttar Pradesh', 'Goa', 'Andaman & Nicobar Islands', 'Uttarakhand', 'Odisha'];
 const HERO_BUDGETS = ['Under ₹10,000', '₹10,000 to ₹20,000', '₹20,000 to ₹35,000', '₹35,000 to ₹50,000', '₹50,000 to ₹1,00,000', 'Above ₹1,00,000'];
 function Choice({ label, name, options, other, hint }: { label: string; name: string; options: string[]; other: string; hint: string }) {
   return <div className="f choice"><label htmlFor={`h-${name}`}>{label}</label><select id={`h-${name}`} name={name} required defaultValue="" data-other><option value="" disabled>{hint}</option>{options.map(o => <option key={o}>{o}</option>)}<option value="other">{other}</option></select><input name={name} aria-label={`${label} Type your own`} placeholder={other} maxLength={60} hidden disabled /></div>;
@@ -89,7 +89,7 @@ function Home() {
   return <>
     <section className="hero-home" data-place="himachal"><HomeHeroPhotos />
       <div className="wrap"><div className="hero-copy"><h1>Budget Me Premium Himachal Tour Packages</h1><p>Stays, transport, itineraries and travel dates tailored to your budget. <b>Jo Aayega, Ghum Ke Jayega.</b></p></div>
-        <HeroForm /></div></section>
+        <StateLinks hero /><HeroForm /></div></section>
     <Season place="himachal" plan="#enquiry" />
 
     <Answer>Safar Sathi plans customized holidays around your dates, group size, hotel preferences, pickup city and budget. Choose a destination and request your personalized quotation.</Answer>
@@ -188,6 +188,7 @@ function Kashmir() {
 function India() {
   const t = T['india-tour-packages']; const pics = [S + 'shimla-hills.jpg', H + 'manali/manali_resort_13.jpeg', S + 'dhankar-spiti.jpg', S + 'dal-lake.jpg', S + 'kerala-houseboat.jpg'];
   return <><section className="hero-tiles"><div className="tiles" aria-hidden="true">{[S + 'amritsar-camera.jpg', S + 'munnar-camera.jpg', S + 'key-monastery.jpg', S + 'srinagar-camera.jpg', S + 'sangla-snow.jpg', S + 'nubra-camera.jpg'].map(x => <Img key={x} src={x} alt="" eager={x.includes('amritsar')} sizes="33vw" />)}</div><div className="wrap"><div className="glass tiles-card"><Crumbs items={[['India Tour Packages']]} /><h1>India Tour Packages, Planned Around You</h1><p className="lead">{t.lead}</p><div className="actions"><WA msg={waTour('India Tour Packages')} className="btn btn-main">Plan my trip on WhatsApp</WA><Call className="btn btn-line">Call the travel team</Call></div></div></div></section>
+    <StateLinks />
     <Trust t={t.trust} />
     <section className="sec ivory"><div className="wrap"><div className="head"><h2>{t.stops.h2}</h2><p>{t.stops.p}</p></div><div className="stagger">{t.stops.items.map(([u, n, c], i) => <a key={n} href={u}><Img src={pics[i]} alt={n} sizes="(max-width:800px) 100vw, 50vw" /><div><h3>{n}</h3><p>{c}</p></div></a>)}</div></div></section>
     <section className="sec marigold"><div className="wrap"><div className="head"><h2>{t.route.h2}</h2><p>{t.route.p}</p></div><Days items={t.route.items} className="days-3" /></div></section>
@@ -218,6 +219,7 @@ function Himachal() {
 function Destinations() {
   const pic = Object.fromEntries(DEST.map(([id, , img, href]) => [id, [img, href]]));
   return <><section className="hero-mag"><div className="wrap"><Crumbs items={[['Destinations']]} /><h1>India Destinations: 10 Regions to Plan</h1><p className="lead">Use these notes to start planning. Share your dates, group size and pickup point to discuss a suitable route and quotation.</p><nav aria-label="Destinations on this page"><ul>{guides.map(g => <li key={g.id}><a href={`#${g.id}`}>{g.name}</a></li>)}</ul></nav></div></section>
+    <StateLinks />
     <div className="mag">{guides.map((g, i) => <section key={g.id} id={g.id}><div className="mag-pic" data-place={MAG_PLACE[g.id]} data-fx="0.7"><Img src={pic[g.id][0]} alt={g.name} eager={i === 0} sizes="(max-width:900px) 100vw, 58vw" /></div><div className="mag-text"><h2>{g.name}</h2><p className="lead">{g.p}</p><p><b>Ideas to discuss:</b> {g.ideas}</p><div className="actions"><WA msg={`Hello Safar Sathi, I would like to enquire about ${g.name}. Please help me plan a trip.`}>Enquire about {g.name}</WA>{pic[g.id][1].includes('#') ? null : <a className="btn btn-line" href={pic[g.id][1]}>See the full guide</a>}</div></div></section>)}</div>
     <UpFeature compact /><CoastalFeature /><SixLinks title="Start from your city" />
     <section className="sec ivory"><div className="wrap"><p className="notice"><b>Important:</b> These are general planning notes, not confirmed packages or live availability. Prices, vehicles, hotels, permits, route access and inclusions must be checked for your dates. A WhatsApp enquiry does not confirm a booking.</p></div></section></>;

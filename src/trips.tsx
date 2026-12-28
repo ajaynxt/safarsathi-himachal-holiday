@@ -3,7 +3,7 @@ import rajasthan from './content/rajasthan.json';
 import { GEO, HOMES, roadKm } from './data/geo';
 import { META, type Meta } from './data/seo';
 import { BUSINESS, inr, wa } from './data/site';
-import { Brand, Call, Crumbs, Cta, Days, Faqs, Icon, Img, WA } from './ui';
+import { Brand, Call, Crumbs, Cta, Days, Faqs, Icon, Img, StateLinks, WA } from './ui';
 
 // Every .md file in content/trips is a trip. Saving a new file there is enough: its page, the cards on the home page, the moods,
 // the map, the list of all trips, search data and sitemap all read this list. A file with "page:" is only a card for a page that already exists.
@@ -32,7 +32,7 @@ export const TRIPS: Trip[] = [...Object.entries(files).map(([p, r]) => read(p, r
 const states = [...new Set(TRIPS.map(t => t.state))];
 const MAP_IMG = '/images/map/himalaya.webp', ALL: [string, string] = ['All trips', '/trips/'];
 export const TRIP_META: Record<string, Meta> = {
-  '/trips/': { t: 'Trip Packages in India by State and Mood | Safar Sathi', d: `${TRIPS.length} trips with day plans, route maps and distances: Himachal, Kashmir, Ladakh, Uttarakhand, Rajasthan, Goa and Kerala. Rates are written for your dates.`, k: ['trip packages in india'], crumb: 'All trips', img: '/images/scenery/solang-camera.jpg', name: 'trip' },
+  '/trips/': { t: 'Trip Packages in India by State and Mood | Safar Sathi', d: 'Explore India tour packages by state and mood, including Himachal, Rajasthan, Goa, Uttar Pradesh and Andaman. Compare itineraries and request a quote.', k: ['trip packages in india'], crumb: 'All trips', img: '/images/scenery/solang-camera.jpg', name: 'trip' },
   ...Object.fromEntries(TRIPS.filter(t => t.own).map(t => [t.url, { t: t.metaTitle, d: t.description, k: [t.keyword], crumb: t.title, parent: ALL, img: t.image || MAP_IMG, name: t.title }])),
 };
 Object.assign(META, TRIP_META);
@@ -98,6 +98,7 @@ export const ChatPlan = () => <section className="sec chat-sec" id="how"><div cl
   <figure className="phone" data-chat><div className="phone-top"><Brand n="whatsapp" /><b>Safar Sathi</b><span>Shimla</span></div><ul>{CHAT.map(([me, x, s], i) => <li key={i} className={me ? 'me' : ''} data-step={s}>{s === 1 && !me && <span className="phone-pics">{['/images/hotels/shimla/shimla_09.jpeg', '/images/hotels/manali/manali_resort_05.jpeg'].map(p => <Img key={p} src={p} alt="" sizes="120px" />)}</span>}{x}</li>)}</ul><figcaption>Sample chat, to show how planning works</figcaption></figure></div></section>;
 
 export const TripsHub = () => { const moods = MOODS.map(m => m[0]); return <><section className="hero-blog"><div className="wrap"><Crumbs items={[['All trips']]} /><h1>Trip Packages in India, by State and Mood</h1><p className="lead">{TRIPS.length} routes with a day plan, a map and honest distances. Every one can be changed: more nights, another hotel, a different start. New to these places? <a href="/destinations/">Read the notes on each region</a>.</p></div></section>
+  <StateLinks />
   <section className="sec ivory t-hub"><div className="wrap"><div className="filter" data-filter="trips" role="group" aria-label="Show trips by state or mood">{['All', ...states, ...moods].map((x, i) => <button type="button" key={x} data-value={x} aria-pressed={i === 0}>{x}</button>)}</div><div className="t-grid">{TRIPS.map(t => <Card key={t.slug} t={t} group H="h2" />)}</div></div></section>
   <section className="sec pine"><div className="wrap"><div className="head"><h2>All trips on one map</h2><p>Choose a trip to see its stops in order.</p></div><TripMap list={TRIPS} /></div></section>
   <Cta title="Your place is not here?" text="We also plan routes that are not listed. Tell us the place, dates and budget." msg="Hello Safar Sathi, I would like a trip that is not on your website. Please help me plan it." /></>; };

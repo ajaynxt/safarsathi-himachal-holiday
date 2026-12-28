@@ -29,10 +29,34 @@ export const Icon = ({ n }: { n: string }) => <svg className="ic" viewBox="0 0 2
 export const WA = ({ msg, children, className = 'btn btn-green' }: { msg: string; children: ReactNode; className?: string }) => <a className={className} href={wa(msg)} target="_blank" rel="noopener noreferrer"><Brand n="whatsapp" />{children}</a>;
 export const Call = ({ i = 0, className = 'btn btn-glass', children }: { i?: number; className?: string; children?: ReactNode }) => <a className={className} href={`tel:${BUSINESS.phones[i].number}`}><Icon n="phone" />{children ?? BUSINESS.phones[i].display}</a>;
 
+// Public destination pages only; never link to private supplier rates.
+const STATE_NAV: [string, string, string][] = [
+  ['/himachal-tour-packages/', 'Himachal Pradesh', 'Shimla, Manali, Spiti and more'],
+  ['/rajasthan-tour-packages/', 'Rajasthan', 'Jaipur, Udaipur and desert tours'],
+  ['/uttar-pradesh-tour-packages/', 'Uttar Pradesh', 'Varanasi, Ayodhya and Agra'],
+  ['/goa-tour-packages/', 'Goa', 'Beach holidays and couple trips'],
+  ['/andaman-tour-packages/', 'Andaman & Nicobar Islands', 'Port Blair, Havelock and Neil Island'],
+  ['/kashmir-tour-packages/', 'Jammu & Kashmir', 'Srinagar, Pahalgam and Gulmarg'],
+  ['/ladakh-tour-packages/', 'Ladakh', 'Leh, Nubra and Pangong'],
+  ['/kerala-tour-packages/', 'Kerala', 'Munnar and backwaters'],
+  ['/trips/mussoorie-rishikesh-haridwar/', 'Uttarakhand', 'Mussoorie, Rishikesh and Haridwar'],
+  ['/odisha-tour-packages/', 'Odisha', 'Puri and Konark — custom quote'],
+  ['/amritsar-hotels/', 'Punjab', 'Amritsar hotel enquiries'],
+];
+export function StateLinks({ hero = false }: { hero?: boolean }) {
+  return <nav className={`state-links${hero ? ' state-links-hero' : ''}`} aria-label="Explore tours by state and union territory">
+    <div className={hero ? 'state-links-inner' : 'wrap state-links-inner'}>
+      <div className="state-links-head"><h2>Explore tours by state &amp; union territory</h2><a href="/destinations/">All destinations <span aria-hidden="true">→</span></a></div>
+      <ul>{STATE_NAV.map(([href, name, desc]) => <li key={href}><a href={href} aria-label={`${name}: ${desc}`}>{name}{name === 'Odisha' && <small>Custom quote</small>}{name === 'Punjab' && <small>Hotels</small>}</a></li>)}</ul>
+    </div>
+  </nav>;
+}
+
 const NAV: [string, [string, string, string][]][] = [
   ['Tours', [['/trips/', 'All trips', 'By state, mood and map'], ['/shimla-manali-tour/', 'Shimla and Manali', 'The classic 6-day road trip'], ['/spiti-valley-tour/', 'Spiti Valley', 'High villages and monasteries'], ['/himachal-tour-packages/', 'All Himachal tours', 'Routes across the state'], ['/kashmir-tour-packages/', 'Kashmir', 'Couple, group and houseboat plans'], ['/ladakh-tour-packages/', 'Ladakh', 'Leh, Nubra and Pangong'], ['/kerala-tour-packages/', 'Kerala', 'Tea hills and backwaters'], ['/rajasthan-tour-packages/', 'Rajasthan', 'Palaces, desert circuits and honeymoons'], ['/uttar-pradesh-tour-packages/', 'Uttar Pradesh', 'Kashi, Ayodhya and Prayagraj'], ['/goa-tour-packages/', 'Goa', 'Beaches and heritage'], ['/andaman-tour-packages/', 'Andaman', 'Havelock, Neil and island tours'], ['/odisha-tour-packages/', 'Odisha', 'Puri, Konark and Chilika'], ['/honeymoon-packages/', 'Honeymoon', 'Private trips for two'], ['/india-tour-packages/', 'All India tours', 'Beyond the Himalaya']]],
   ['Hotels', [['/shimla-hotels/', 'Shimla', 'Near Mall Road and Kufri'], ['/manali-hotels/', 'Manali', 'Riverside and valley views'], ['/amritsar-hotels/', 'Amritsar', 'Close to the Golden Temple'], ['/srinagar-hotels/', 'Srinagar', 'Hotels and houseboats'], ['/hotels/rajasthan/', 'Rajasthan', 'Heritage and luxury stays'], ['/hotels/jaisalmer/', 'Jaisalmer', 'Compare heritage and luxury options'], ['/hotels/jodhpur/', 'Jodhpur', 'Palatial hotel enquiries'], ['/hotels/bikaner/', 'Bikaner', 'Premium hotel enquiries'], ['/hotels/', 'All hotels', 'Compare every city']]],
   ['Taxi', [['/shimla-taxi-service/', 'Shimla taxi', 'Kufri, Manali, Chandigarh'], ['/chandigarh-to-shimla-cab/', 'Chandigarh to Shimla cab', 'From ₹2,800 one way'], ['/chandigarh-taxi-service/', 'Chandigarh to Manali cab', 'From ₹5,000 one way'], ['/delhi-to-manali-cab/', 'Delhi to Manali cab', 'From ₹18 per km'], ['/manali-taxi-service/', 'Manali taxi', 'Solang and transfers'], ['/himachal-taxi-service/', 'All fares', 'Every route and vehicle']]],
+  ['Destinations', [...STATE_NAV, ['/destinations/', 'All destinations', 'Explore more regions and custom trips']]],
 ];
 
 export function Nav() {
@@ -41,7 +65,7 @@ export function Nav() {
     <header className="nav"><div className="nav-in glass">
       <a className="logo" href="/" aria-label="Safar Sathi home"><img src="/images/logo.png" srcSet={srcset('/images/logo.png') || undefined} sizes="120px" alt="Safar Sathi" width="120" height="60" /></a>
       <nav aria-label="Main">{NAV.map(([t, items]) => <details key={t}><summary>{t}</summary><div className="mega"><ul>{items.map(([h, n, d]) => <li key={h}><a href={h}><b>{n}</b><span>{d}</span></a></li>)}</ul></div></details>)}
-        <a href="/destinations/">Destinations</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
+        <a href="/blog/">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
       <a className="nav-call" href={`tel:${BUSINESS.phones[0].number}`} aria-label={`Call ${BUSINESS.phones[0].display}`}><Icon n="phone" /><span>{BUSINESS.phones[0].display}</span></a>
       <a className="btn btn-main nav-cta" href="/plan-my-trip/">Plan my trip</a>
       <button className="nav-menu" type="button" data-menu-open aria-label="Open menu" aria-haspopup="dialog"><Icon n="menu" /></button>
@@ -50,7 +74,7 @@ export function Nav() {
       <div className="drawer-in"><button className="drawer-x" type="button" data-close aria-label="Close menu">×</button>
         <a className="drawer-home" href="/">Home</a>
         {NAV.map(([t, items]) => <details key={t}><summary>{t}</summary><ul>{items.map(([h, n]) => <li key={h}><a href={h}>{n}</a></li>)}</ul></details>)}
-        <a href="/destinations/">Destinations</a><a href="/blog/">Blog</a><a href="/about/">About us</a><a href="/contact/">Contact</a>
+        <a href="/blog/">Blog</a><a href="/about/">About us</a><a href="/contact/">Contact</a>
         <a className="btn btn-main" href="/plan-my-trip/">Plan my trip</a><Call className="btn btn-line" />
       </div></dialog>
   </>;

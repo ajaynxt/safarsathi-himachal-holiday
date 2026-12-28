@@ -171,3 +171,22 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 .hero-photo-toggle:focus-visible{outline:2px solid white;outline-offset:4px}
 @media(max-width:700px){.hero-photo-toggle{top:104px;right:16px;width:38px;height:38px}.hero-photo img{object-position:50% 50%!important}}
 @media(prefers-reduced-motion:reduce){.hero-photo{transition:none}.hero-photo-toggle{display:none}}
+
+/* Visible, crawlable destination links above the trip sections and in the home hero. */
+.state-links{background:var(--ivory);color:var(--ink);padding:1.5rem 0;border-bottom:1px solid var(--line)}
+.state-links-inner{display:flex;flex-direction:column;gap:.8rem}
+.state-links-head{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem 1rem;flex-wrap:wrap}
+.state-links-head h2{font:750 1.1rem/1.35 var(--sans);margin:0}
+.state-links-head>a{font-size:.85rem;font-weight:700;color:inherit;text-decoration:underline;text-underline-offset:.2em}
+.state-links ul{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin:0;padding:0}
+.state-links li{margin:0;padding:0}
+.state-links li>a{display:flex;flex-wrap:wrap;align-items:center;gap:0 .45rem;padding:.5rem .85rem;border-radius:999px;border:1px solid #0a403026;background:#fff;color:var(--forest);font-size:.88rem;font-weight:700;text-decoration:none;line-height:1.45;min-height:42px}
+.state-links li>a:hover{background:var(--mint);border-color:var(--green)}
+.state-links li>a:focus-visible,.state-links-head>a:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.state-links small{font-size:.72rem;font-weight:650;opacity:.8}
+.state-links-hero{color:#fff;background:#032d23b8;border:1px solid #ffffff42;border-radius:var(--r-m);padding:clamp(.8rem,2vw,1.15rem);margin-block:1.25rem;backdrop-filter:blur(12px)}
+.state-links-hero li>a{color:#fff;background:#ffffff16;border-color:#ffffff5c}
+.state-links-hero li>a:hover{background:#fff;color:var(--forest)}
+.nav details:last-of-type .mega{left:auto;right:-1rem}
+.mega{max-height:calc(100dvh - 110px);overflow-y:auto}
+@media(max-width:650px){.state-links-head h2{font-size:1rem}.state-links li>a{padding:.42rem .65rem;font-size:.81rem;min-height:40px}.state-links ul{gap:.4rem}.state-links-hero{margin-block:.9rem}.state-links-hero .state-links-head>a{font-size:.78rem}}
