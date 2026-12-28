@@ -7,6 +7,7 @@ import './season.css';
 import './seo.css';
 import './blog.css';
 import './rajasthan.css';
+import './trips.css';
 import type { Now } from './data/season';
 
 const $$ = <T extends Element>(s: string, r: ParentNode = document) => Array.from(r.querySelectorAll<T>(s));
@@ -85,6 +86,30 @@ $$<HTMLInputElement>('input[data-addon]').forEach(i => i.addEventListener('chang
 
 // Route outline: a tap on a stop, in the drawing or the list, marks both
 $$<HTMLElement>('[data-map]').forEach(m => m.addEventListener('click', e => { const t = (e.target as Element).closest('[data-stop]'); if (!t) return; const i = t.getAttribute('data-stop'); $$('g[data-stop]', m).forEach(g => g.classList.toggle('on', g.getAttribute('data-stop') === i)); $$('button[data-stop]', m).forEach(b => b.setAttribute('aria-pressed', String(b.getAttribute('data-stop') === i))); }));
+
+// Trip map: the code and land pictures load only when the map is close
+{ const maps = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; maps.unobserve(e.target); void import('./trip-map').then(m => m.tripMap(e.target as HTMLElement)); }), { rootMargin: '300px' }); $$<HTMLElement>('[data-trip-map]').forEach(m => maps.observe(m)); }
+
+// Trips by state: a button brings its cards into view. The line moves by itself until someone uses it.
+const states = document.querySelector<HTMLElement>('[data-states]'), rail = document.querySelector<HTMLElement>('.t-rail');
+if (states && rail) {
+  const cards = $$<HTMLElement>('.t-card', rail), roll = document.querySelector<HTMLButtonElement>('[data-roll]')!, left = (c: HTMLElement) => c.offsetLeft - cards[0].offsetLeft; let run = !calm, seen = false, held = false;
+  const mark = () => { const end = rail.scrollLeft >= rail.scrollWidth - rail.clientWidth - 4, c = end ? cards.at(-1)! : cards.find(x => left(x) >= rail.scrollLeft - 20)!, on = states.querySelector('[aria-pressed=true]')!, now = states.querySelector<HTMLElement>(`[data-value="${c.dataset.state}"]`)!; if (on !== now) { on.setAttribute('aria-pressed', 'false'); now.setAttribute('aria-pressed', 'true'); states.scrollTo({ left: now.offsetLeft - states.offsetLeft - 20, behavior: 'smooth' }); } };
+  const stop = () => { run = false; roll.setAttribute('aria-pressed', 'false'); roll.textContent = 'Play'; };
+  let quiet = 0; rail.addEventListener('scroll', () => { if (Date.now() > quiet) mark(); }, { passive: true });
+  states.addEventListener('click', e => { const b = (e.target as Element).closest<HTMLElement>('button'); if (!b) return; stop(); quiet = Date.now() + 900; $$('button', states).forEach(x => x.setAttribute('aria-pressed', String(x === b))); rail.scrollTo({ left: left(cards.find(c => c.dataset.state === b.dataset.value)!), behavior: calm ? 'auto' : 'smooth' }); });
+  roll.hidden = calm; roll.addEventListener('click', () => { if (run) stop(); else { run = true; roll.setAttribute('aria-pressed', 'true'); roll.textContent = 'Pause'; } });
+  for (const t of ['pointerdown', 'wheel', 'touchstart', 'keydown']) rail.addEventListener(t, stop, { passive: true });
+  rail.addEventListener('pointerenter', () => { held = true; }); rail.addEventListener('pointerleave', () => { held = false; }); rail.addEventListener('focusin', () => { held = true; }); rail.addEventListener('focusout', () => { held = false; });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; }, { threshold: .4 }).observe(rail);
+  if (!calm) setInterval(() => { if (!run || !seen || held || document.hidden) return; const end = rail.scrollLeft >= rail.scrollWidth - rail.clientWidth - 4; rail.scrollTo({ left: end ? 0 : rail.scrollLeft + cards[1].offsetLeft - cards[0].offsetLeft, behavior: 'smooth' }); }, 3200);
+}
+// Moods
+document.querySelector('.mood-list')?.addEventListener('click', e => { const b = (e.target as Element).closest<HTMLElement>('[data-mood]'); if (!b) return; $$('[data-mood]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); $$<HTMLElement>('[data-mood-panel]').forEach(p => { p.hidden = p.dataset.moodPanel !== b.dataset.mood; }); });
+// The sample chat writes itself once, and the matching step lights up. Without motion the whole chat is simply there.
+const chat = document.querySelector<HTMLElement>('[data-chat]');
+if (chat && !calm) { const said = $$<HTMLElement>('li', chat), steps = $$<HTMLElement>('.chat-steps li'); chat.classList.add('play'); said.forEach(l => l.classList.add('wait'));
+  new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); said.forEach((l, i) => setTimeout(() => { l.classList.remove('wait'); l.classList.add('say'); steps.forEach(s => s.classList.toggle('on', s.dataset.step === l.dataset.step)); }, 300 + i * 1300)); }, { threshold: .35 }).observe(chat); }
 
 // Quick enquiry sheet on phones
 const sheet = document.querySelector<HTMLDialogElement>('#enquire');

@@ -14,7 +14,7 @@ const GROUPS = [
   ['Hotels and homestays', 0.8, r => /hotels?|homestay/.test(r)],
   ['Packages from your city', 0.9, r => /package-from-/.test(r)],
   ['Customized tour planner', 0.9, r => r === '/plan-my-trip/'],
-  ['Tour packages', 0.9, r => /package|tour|honeymoon/.test(r)],
+  ['Tour packages', 0.9, r => /package|tour|honeymoon|^\/trips\//.test(r)],
   ['Destinations', 0.8, r => /destination/.test(r)],
   ['Company', 0.5, r => /^\/(about|contact)\/$/.test(r)],
   ['Other', 0.5, () => true],

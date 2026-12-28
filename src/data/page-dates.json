@@ -1,5 +1,5 @@
 {
-  "/": {"date":"2026-12-28","text":"f6b82894365aa973"},
+  "/": {"date":"2026-12-28","text":"0845b9692c6dd320"},
   "/about/": {"date":"2026-12-28","text":"305c46ea43e3caf9"},
   "/amritsar-hotels/": {"date":"2026-12-28","text":"a609e8173d552254"},
   "/blog/": {"date":"2026-12-28","text":"7fed246485f11c34"},
@@ -69,5 +69,16 @@
   "/shimla-taxi-service/": {"date":"2026-12-28","text":"20b2450b40229a64"},
   "/spiti-valley-tour/": {"date":"2026-12-24","text":"51a73e4adee594f7"},
   "/srinagar-hotels/": {"date":"2026-12-24","text":"86824fa016ba11fa"},
-  "/terms/": {"date":"2026-12-28","text":"b5dfdebf7cecb2af"}
+  "/terms/": {"date":"2026-12-28","text":"b5dfdebf7cecb2af"},
+  "/trips/": {"date":"2026-12-28","text":"6ef97d72c3fb6ff8"},
+  "/trips/dharamshala-dalhousie/": {"date":"2026-12-28","text":"92d33d5bae25227f"},
+  "/trips/goa-coast/": {"date":"2026-12-28","text":"dd6cf755cfb6daa0"},
+  "/trips/himachal-devi-darshan/": {"date":"2026-12-28","text":"04dd90587b6e97bf"},
+  "/trips/himachal-grand-tour/": {"date":"2026-12-28","text":"bbf59eb3a3de2f24"},
+  "/trips/jibhi-tirthan-valley/": {"date":"2026-12-28","text":"3d8503dfabdf231c"},
+  "/trips/kasol-manikaran-tosh/": {"date":"2026-12-28","text":"a29484d301a37460"},
+  "/trips/kinnaur-sangla-chitkul/": {"date":"2026-12-28","text":"99b7e8e7b9900060"},
+  "/trips/mussoorie-rishikesh-haridwar/": {"date":"2026-12-28","text":"fbb67fd7d0c15faf"},
+  "/trips/shimla-chail-kufri/": {"date":"2026-12-28","text":"166fdab39eac8869"},
+  "/trips/shimla-group-tour/": {"date":"2026-12-28","text":"2643254bd4d8a9ac"}
 }

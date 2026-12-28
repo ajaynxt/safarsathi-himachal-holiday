@@ -11,6 +11,7 @@ import { Brand, Call, Crumbs, Cta, Days, Faqs, Fleet, Gallery, Icon, Img, Profil
 import { EnquiryForm } from './ui';
 import { FAQ_HIMACHAL, FAQ_HOME, FAQ_HONEYMOON, FAQ_SHIMLA_MANALI, LANDING, MORE_FAQ } from './data/landing';
 import { META } from './data/seo';
+import { ChatPlan, HomeMap, MoodTrips, StateTrips } from './trips';
 import { HomeHeroPhotos, HOME_SLIDES } from './home-hero';
 import { RAJ_PAGES, RajasthanFeature } from './rajasthan';
 
@@ -88,15 +89,13 @@ function Home() {
     <Season place="himachal" plan="#enquiry" />
 
     <Answer>Safar Sathi plans customized holidays around your dates, group size, hotel preferences, pickup city and budget. Choose a destination and request your personalized quotation.</Answer>
+    <StateTrips />
+    <MoodTrips />
+    <HomeMap />
+    <ChatPlan />
+    <RajasthanFeature />
     <section className="sec forest" id="plan"><div className="wrap split-text" id="budget-planner"><div><h2>Your Budget. Your Destinations. Your Perfect Holiday.</h2><p>From budget-friendly homestays to luxury hotels, private cabs to complete multi-destination tours, Safar Sathi customizes every journey according to your budget, comfort and travel preferences.</p><div className="actions"><a className="btn btn-main" href="/plan-my-trip/">Build a detailed plan</a></div></div>
       <ul className="lines">{[['100% customized tour planning', 'Choose your accommodation, vehicle, itinerary and dates.'], ['Hotels and homestays for every budget', 'Budget, Deluxe or Premium.'], ['Flexible private cab options', 'From a Dzire to a Tempo Traveller.'], ['Free travel consultation and quotation', 'Share your budget and we’ll recommend suitable options.']].map(([a, b]) => <li key={a}><div><b>{a}</b><span>{b}</span></div></li>)}</ul></div></section>
-
-    <section className="sec ivory" id="featured-offers"><div className="wrap"><div className="head head-row"><div><h2>Customized tour packages</h2><p>Group tours, couple escapes and solo holidays. Choose your trip and get a personalized quotation.</p></div><div className="filter" data-filter="offers" role="group" aria-label="Filter packages">{['All', 'Group', 'Couple', 'Honeymoon', 'Solo'].map((x, i) => <button type="button" key={x} data-value={x} aria-pressed={i === 0}>{x}</button>)}</div></div><Offers /><p className="fine">Photos show the destination or a past stay, not a guaranteed property. Confirm exact stays, transport, taxes and extra charges before booking.</p><RateNote /></div></section>
-
-    <RajasthanFeature />
-    <section className="sec mint" id="destinations"><div className="wrap"><div className="head"><h2>Start with a place</h2><p>Ten regions we plan trips for, from the high Himalaya to the backwaters.</p></div><p className="drift" aria-hidden="true"><span>{['Shimla', 'Spiti', 'Manali', 'Kashmir', 'Kinnaur', 'Ladakh'].map(x => <b key={x} data-t={x} />)}</span></p><div className="mosaic">{DEST.map(([id, n, img, href]) => <a key={id} href={href} className={`m-${id}`}><Img src={img} alt={n} sizes="(max-width:800px) 50vw, 33vw" /><span className="glass">{n}</span></a>)}</div></div></section>
-
-    <section className="sec ivory2" id="packages"><div className="wrap"><div className="head"><h2>Day-by-day route ideas</h2><p>Open a route to see each day. Then change the dates, stops, hotel category or pace.</p></div><div className="rail" tabIndex={0} aria-label="Route ideas, scroll sideways">{plans.map(p => <article key={p.id} className="plan"><p className="plan-len">{p.duration}</p><h3>{p.name}</h3><p className="plan-route">{p.route.split(' · ').join(' to ')}</p><p>{p.note}</p><details><summary>See the day-wise plan</summary><ol>{p.days.map(([d, t, x]) => <li key={d}><b>{d}: {t}</b><p>{x}</p></li>)}</ol></details><a className="btn btn-line" href={`/plan-my-trip/?about=${encodeURIComponent(p.name)}&place=${encodeURIComponent(p.route.split(' · ').filter((x, i, a) => a.indexOf(x) === i).join(','))}`}>Customize this trip</a></article>)}</div></div></section>
 
     <section className="sec road" id="cabs"><div className="wrap"><div className="taxi-split"><div className="head"><h2 id="routes">Find your taxi fare</h2><p>Private cabs in Shimla, Chandigarh and Manali for one-way transfers, round trips and local sightseeing.</p><p className="links"><a href="/shimla-taxi-service/">Shimla taxi</a><a href="/chandigarh-taxi-service/">Chandigarh taxi</a><a href="/manali-taxi-service/">Manali taxi</a></p></div><FareIsland /></div><Fleet /><RateNote /></div></section>
 

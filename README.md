@@ -44,6 +44,19 @@ GitHub Pages must have its source set to "GitHub Actions" (Settings > Pages). Un
 
 - Travel guides: one Markdown file per guide in `content/blog`
 
+### Add a trip or a new place
+
+Every trip is one file in `content/trips`. Copy one, rename it (the file name becomes the address, `/trips/<name>/`) and change the lines at the top. The home page cards, moods, map, `/trips/` list, search data and sitemap update by themselves.
+
+- `route: Chandigarh > 115 Shimla (2) > 16 Kufri` means kilometres from the stop before, the place, and the nights there. The nights must be one less than `days`.
+- `rate:` stays empty for "Rate for your dates". Write a number only when the rate is confirmed, and say what it covers in `rateNote` and, for the card, `rateUnit`.
+- Rajasthan tours come from `src/content/rajasthan.json`. The list `RAJ` in `src/trips.tsx` chooses which of them join the cards, moods and map.
+- `image:` a photo of that same place, in `public/images`. When it is empty the card shows the route on our map.
+- `page:` makes a card for a page that already exists, without a new page.
+- A place that the map does not know yet needs one line in `src/data/geo.ts`: its latitude and longitude.
+
+The build stops with a clear message when a line is missing. The map land pictures come from `scripts/draw-relief.py`. No borders are drawn on purpose.
+
 ### Add a travel guide
 
 Copy any file in `content/blog`, rename it (the file name becomes the address) and change the lines at the top. The blog list, topics, search, sitemap, structured data and related guides update by themselves. A guide dated in the future stays hidden until a build on or after that date. Keep a `## Sources` list and only write what someone has checked.
