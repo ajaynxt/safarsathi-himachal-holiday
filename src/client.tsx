@@ -173,14 +173,14 @@ $$<HTMLElement>('[data-map]').forEach(m => m.addEventListener('click', e => { co
 // Trips by state: a button brings its cards into view. The line moves by itself until someone uses it.
 const states = document.querySelector<HTMLElement>('[data-states]'), rail = document.querySelector<HTMLElement>('.t-rail');
 if (states && rail) {
-  const cards = $$<HTMLElement>('.t-card', rail), guides = $$<HTMLElement>('[data-state-guide]'), roll = document.querySelector<HTMLButtonElement>('[data-roll]')!, left = (c: HTMLElement) => c.offsetLeft - cards[0].offsetLeft, how: ScrollBehavior = calm ? 'auto' : 'smooth'; let run = !calm, seen = false, held = false, now = cards[0].dataset.state!, quiet = 0;
+  const cards = $$<HTMLElement>('.t-card', rail), guides = $$<HTMLElement>('[data-state-guide]'), roll = document.querySelector<HTMLButtonElement>('[data-roll]')!, left = (c: HTMLElement) => c.offsetLeft - cards[0].offsetLeft, how: ScrollBehavior = calm ? 'auto' : 'smooth'; let run = !calm, seen = false, held = false, now = cards[0].dataset.state!, hand = false; // hand: the last move of the rail was made by a person
   const pick = (name: string) => { if (name === now) return; now = name; $$<HTMLElement>('button', states).forEach(x => x.setAttribute('aria-pressed', String(x.dataset.value === name))); guides.forEach(g => g.classList.toggle('on', g.dataset.stateGuide === name)); const b = states.querySelector<HTMLElement>('[aria-pressed=true]')!; states.scrollTo({ left: b.offsetLeft - states.offsetLeft - 20, behavior: how }); };
   const stop = () => { run = false; roll.setAttribute('aria-pressed', 'false'); roll.textContent = 'Play'; };
-  const go = (x: number) => { quiet = Date.now() + 900; rail.scrollTo({ left: x, behavior: how }); };
-  rail.addEventListener('scroll', () => { if (Date.now() < quiet || run) return; const end = rail.scrollLeft >= rail.scrollWidth - rail.clientWidth - 4, c = cards.find(x => left(x) >= rail.scrollLeft - 20); if (c && !end) pick(c.dataset.state!); }, { passive: true });
+  const go = (x: number) => { hand = false; rail.scrollTo({ left: x, behavior: how }); };
+  rail.addEventListener('scroll', () => { if (!hand) return; const end = rail.scrollLeft >= rail.scrollWidth - rail.clientWidth - 4, c = cards.find(x => left(x) >= rail.scrollLeft - 20); if (c && !end) pick(c.dataset.state!); }, { passive: true });
   states.addEventListener('click', e => { const b = (e.target as Element).closest<HTMLElement>('button'); if (!b) return; stop(); pick(b.dataset.value!); go(left(cards.find(c => c.dataset.state === now)!)); });
   roll.hidden = calm; roll.addEventListener('click', () => { if (run) stop(); else { run = true; roll.setAttribute('aria-pressed', 'true'); roll.textContent = 'Pause'; } });
-  for (const t of ['pointerdown', 'wheel', 'touchstart', 'keydown']) rail.addEventListener(t, stop, { passive: true });
+  for (const t of ['pointerdown', 'wheel', 'touchstart', 'keydown']) rail.addEventListener(t, () => { stop(); hand = true; }, { passive: true });
   rail.addEventListener('pointerenter', () => { held = true; }); rail.addEventListener('pointerleave', () => { held = false; }); rail.addEventListener('focusin', () => { held = true; }); rail.addEventListener('focusout', () => { held = false; });
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; }, { threshold: .4 }).observe(rail);
   if (!calm) setInterval(() => { if (!run || !seen || held || document.hidden) return; const own = cards.filter(c => c.dataset.state === now), next = own.find(c => left(c) > rail.scrollLeft + 20), last = own.at(-1)!, all = left(last) + last.offsetWidth <= rail.scrollLeft + rail.clientWidth - 40; go(next && !all ? left(next) : left(own[0])); }, 3200);
