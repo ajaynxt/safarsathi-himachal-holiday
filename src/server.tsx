@@ -7,7 +7,8 @@ import { BLOG_PAGES, POSTS } from './blog';
 import { TRIP_PAGES, TRIPS, type Trip } from './trips';
 import { HOME_SLIDES } from './home-hero';
 import { RAJ_META, rajTripSchema } from './rajasthan';
-Object.assign(META, RAJ_META);
+import { RAJ_HOTEL_META, rajHotelSchema } from './rajasthan-hotels';
+Object.assign(META, RAJ_META, RAJ_HOTEL_META);
 import { HOW_TO, PAGES as SITE_PAGES } from './pages';
 import { ActionBar, Footer, Nav, phoneSizes, setImages, Sheet, shown, srcset } from './ui';
 
@@ -33,6 +34,7 @@ const ride = (name: string, url: string, fares: [string, number][]) => ({ '@type
 const tripPage = (t: Trip, url: string) => ({ '@type': 'TouristTrip', '@id': `${url}#trip`, name: t.h1, description: t.description, url, provider: agency, ...(t.image ? { image: SITE + t.image } : {}), touristType: t.moods, itinerary: { '@type': 'ItemList', numberOfItems: t.stops.length, itemListElement: t.stops.map((s, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Place', name: s.name } })) }, ...(t.rate === null ? {} : { offers: { '@type': 'Offer', url, priceSpecification: { '@type': 'PriceSpecification', minPrice: t.rate, priceCurrency: 'INR', description: t.rateNote }, seller: agency } }) });
 const tripList = (name: string) => ({ '@type': 'ItemList', name, numberOfItems: TRIPS.length, itemListElement: TRIPS.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.title, url: SITE + t.url })) });
 function extra(route: string, url: string): object[] {
+  const stay = rajHotelSchema(route, SITE); if (stay.length) return stay;
   const rajasthan = rajTripSchema(route, SITE); if (rajasthan.length) return rajasthan;
   const post = POSTS.find(p => p.url === route), editor = { '@type': 'Organization', '@id': `${SITE}/#travelagency`, name: 'Safar Sathi, Shimla', url: `${SITE}/about/#editorial` };
   if (post) return [{ '@type': 'BlogPosting', '@id': `${url}#article`, headline: post.title, description: post.description, image: SITE + post.image, datePublished: post.published, dateModified: post.updated, author: editor, publisher: agency, mainEntityOfPage: { '@id': `${url}#webpage` }, inLanguage: 'en-IN', articleSection: post.category, keywords: [post.keyword, ...post.secondary].join(', '), wordCount: post.words }];

@@ -14,6 +14,7 @@ import { META } from './data/seo';
 import { ChatPlan, HomeMap, MoodTrips, StateTrips } from './trips';
 import { HomeHeroPhotos, HOME_SLIDES } from './home-hero';
 import { RAJ_PAGES, RajasthanFeature } from './rajasthan';
+import { RAJ_HOTEL_PAGES, RajasthanHotelFeature } from './rajasthan-hotels';
 
 const S = '/images/scenery/', H = '/images/hotels/';
 const PlannerIsland = () => <div data-island="planner"><Planner /></div>;
@@ -99,7 +100,7 @@ function Home() {
 
     <section className="sec road" id="cabs"><div className="wrap"><div className="taxi-split"><div className="head"><h2 id="routes">Find your taxi fare</h2><p>Private cabs in Shimla, Chandigarh and Manali for one-way transfers, round trips and local sightseeing.</p><p className="links"><a href="/shimla-taxi-service/">Shimla taxi</a><a href="/chandigarh-taxi-service/">Chandigarh taxi</a><a href="/manali-taxi-service/">Manali taxi</a></p></div><FareIsland /></div><Fleet /><RateNote /></div></section>
 
-    <section className="sec champagne" id="hotels"><div className="wrap"><div className="head"><h2>Rooms with the mountains in them</h2><p>Look through real stay photos from our archive, then ask for a hotel-only quote or add a stay to your trip. Confirm the property and room before booking.</p></div><HotelDoors /></div></section>
+    <section className="sec champagne" id="hotels"><div className="wrap"><div className="head"><h2>Rooms with the mountains in them</h2><p>Look through real stay photos from our archive, then ask for a hotel-only quote or add a stay to your trip. Confirm the property and room before booking.</p></div><HotelDoors /><div className="actions"><a className="btn btn-line" href="/hotels/rajasthan/">Explore Rajasthan hotels</a></div></div></section>
 
     <section className="sec duo" id="honeymoon"><div className="wrap duo-in"><div className="duo-pic"><Img src={H + 'shimla/shimla_12.jpeg'} alt="Terrace table looking over the hills near Shimla" sizes="(max-width:900px) 100vw, 45vw" /></div><div><h2>Honeymoons, quietly done well</h2><p>A private room, your own taxi and evenings planned for two. Add a bonfire, a candlelight dinner or a decorated room if you want them.</p><Faqs items={HONEYMOON_FAQ} /><div className="actions"><a className="btn btn-green" href="/honeymoon-packages/">See honeymoon trips</a></div></div></div></section>
 
@@ -223,7 +224,7 @@ const HotelForm = ({ city = '' }: { city?: string }) => <form className="panel-f
 const CityLinks = ({ not }: { not?: string }) => <ul className="combo-list">{(Object.keys(HOTELS) as HotelKey[]).filter(k => k !== not).map(k => <li key={k}><a href={`/${k}-hotels/`}><b>{HOTELS[k].city} hotels</b><span>{HOTELS[k].photos.length} photos</span></a></li>)}<li><a href="/himachal-tour-packages/"><b>Himachal tour packages</b><span>Routes and stays together</span></a></li><li><a href="/himachal-taxi-service/"><b>Private taxi enquiries</b><span>Fares by route</span></a></li></ul>;
 
 function Hotels() {
-  return <><section className="hero-stay"><div className="wrap"><Crumbs items={[['Hotels']]} /><h1>Hotel Booking in Shimla, Manali, Amritsar and Srinagar</h1><p className="lead">Look at real stay photos, tell us your dates and budget, and get hotel options with a written quotation.</p></div><div className="wrap"><HotelDoors /></div></section>
+  return <><section className="hero-stay"><div className="wrap"><Crumbs items={[['Hotels']]} /><h1>Hotel Booking in Himachal, Rajasthan and Beyond</h1><p className="lead">Look at real stay photos, tell us your dates and budget, and get hotel options with a written quotation.</p></div><div className="wrap"><HotelDoors /></div></section><RajasthanHotelFeature/>
     <section className="sec champagne"><div className="wrap"><div className="head"><h2>Choose your destination</h2></div><div className="notes">{(Object.keys(HOTELS) as HotelKey[]).map(k => <article key={k}><h3><a href={`/${k}-hotels/`}>{HOTELS[k].city} hotels</a></h3><p>{HOTELS[k].tip}</p></article>)}<article><h3><a href="#enquiry">Kasol stays</a></h3><p>Ask for available stays and current property photos for your dates.</p></article></div></div></section>
     <section className="sec walnut" id="enquiry"><div className="wrap form-split"><div><h2>Request a hotel quote</h2><p>Share your check-in and check-out dates, room count and stay preference. Ask for the exact property name, current photos, final room tariff, meal plan and cancellation terms.</p><p>The gallery is from our existing archive. Confirm the selected property and current room availability before booking.</p><Faqs items={[['Can I request only a hotel without a tour package?', 'Yes, submit a hotel-only enquiry; the team can confirm whether a suitable property is available for your dates.']]} /></div><HotelForm /></div></section>
     <section className="sec mint"><div className="wrap"><div className="head"><h2>Explore more travel options</h2></div><CityLinks /></div></section></>;
@@ -398,6 +399,7 @@ const Policy = ({ k }: { k: string }) => { const p = POLICIES[k]; return <articl
 export interface Page { body: () => ReactNode; theme?: string; hero?: string; heroSizes?: string; bar?: string }
 export const PAGES: Record<string, Page> = {
   ...RAJ_PAGES,
+  ...RAJ_HOTEL_PAGES,
   '/': { body: Home, theme: 'over', hero: HOME_SLIDES[0].desktop, bar: '#enquiry' },
   '/himachal-tour-packages/': { body: Himachal, theme: 'over t-himachal', hero: S + 'sangla-snow.jpg' },
   '/shimla-manali-tour/': { body: ShimlaManali, theme: 't-shimla' },

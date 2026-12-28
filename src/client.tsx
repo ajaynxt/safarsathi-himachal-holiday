@@ -7,6 +7,8 @@ import './season.css';
 import './seo.css';
 import './blog.css';
 import './rajasthan.css';
+import './rajasthan-hotels.css';
+import { HOTEL_RATES, indiaDay, isHotelQuoteValid } from './data/hotel-rates';
 import './trips.css';
 import type { Now } from './data/season';
 
@@ -42,6 +44,28 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') $$<HTMLDetai
 const plan = document.querySelector<HTMLElement>('#plan [data-island]');
 const openPlan = async (query: string) => { if (!plan) return; await start(plan); setTimeout(() => dispatchEvent(new CustomEvent('safar:plan', { detail: query })), 60); document.querySelector('#plan')?.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); };
 document.addEventListener('click', e => { const a = (e.target as Element).closest<HTMLAnchorElement>('a[href^="/plan-my-trip/?"]'); if (a && plan && !e.ctrlKey && !e.metaKey) { e.preventDefault(); void openPlan(a.search); } });
+
+// Quote visibility is checked in India time; safe fallback is request-only, including without JS.
+const refreshHotelRates = () => {
+  const form = document.querySelector<HTMLFormElement>('form[data-hotel-booking]');
+  const ci = (form?.elements.namedItem('Check-in') as HTMLInputElement | null)?.value || '';
+  const co = (form?.elements.namedItem('Check-out') as HTMLInputElement | null)?.value || '';
+  const day = indiaDay();
+  const valid = isHotelQuoteValid(day, ci, co);
+  $$<HTMLElement>('[data-hotel-rate]').forEach(el => {
+    const amount = HOTEL_RATES[el.dataset.hotelRate || ''];
+    el.textContent = valid && typeof amount === 'number' ? (el.dataset.rateFrom ? 'From ' : '') + '₹' + amount.toLocaleString('en-IN') + (el.dataset.rateFrom ? ' / room / night + taxes' : '') : 'Price on request';
+  });
+  $$<HTMLElement>('[data-hotel-period]').forEach(el => { el.hidden = !isHotelQuoteValid(day); });
+  const note = document.querySelector<HTMLElement>('[data-hotel-date-note]');
+  if (note) note.textContent = valid ? 'Indicative rates apply only to eligible non-festival stays; final price and availability will be confirmed.' : 'Selected dates are outside the current tariff or the tariff has expired. Ask for a fresh quote.';
+};
+if (document.querySelector('[data-hotel-rate]')) {
+  refreshHotelRates();
+  document.addEventListener('change', e => { if ((e.target as Element).closest('form[data-hotel-booking]')) refreshHotelRates(); });
+  document.addEventListener('visibilitychange', refreshHotelRates);
+  setInterval(refreshHotelRates, 30_000);
+}
 
 // Simple enquiry forms: every labelled field becomes one line of the WhatsApp message
 const today = new Date(); const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
