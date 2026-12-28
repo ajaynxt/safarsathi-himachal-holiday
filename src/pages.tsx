@@ -13,6 +13,7 @@ import { FAQ_HIMACHAL, FAQ_HOME, FAQ_HONEYMOON, FAQ_SHIMLA_MANALI, LANDING, MORE
 import { META } from './data/seo';
 import { ChatPlan, HomeMap, MoodTrips, StateGuide, stateFaqs, StateTrips } from './trips';
 import { HomeHeroPhotos, HOME_SLIDES } from './home-hero';
+import { GuideShelf } from './blog';
 import { RAJ_PAGES, RajasthanFeature } from './rajasthan';
 import { UP_PAGES, UpFeature } from './uttar-pradesh';
 import { COAST_PAGES, CoastalFeature } from './coastal';
@@ -63,7 +64,7 @@ const MAG_PLACE: Record<string, string> = { 'shimla-manali': 'shimla-manali', 's
 const DEST: [string, string, string, string][] = [
   ['shimla-manali', 'Shimla and Manali', S + 'solang-camera.jpg', '/shimla-manali-tour/'], ['spiti-valley', 'Spiti Valley', S + 'key-monastery.jpg', '/spiti-valley-tour/'],
   ['kashmir', 'Jammu and Kashmir', S + 'pahalgam-camera.jpg', '/kashmir-tour-packages/'], ['ladakh', 'Leh and Ladakh', S + 'nubra-camera.jpg', '/ladakh-tour-packages/'], ['kerala', 'Kerala', S + 'munnar-camera.jpg', '/kerala-tour-packages/'],
-  ['rajasthan', 'Rajasthan', '/images/rajasthan/jaipur.webp', '/rajasthan-tour-packages/'], ['uttarakhand', 'Uttarakhand', S + 'uttarakhand-camera.jpg', '/destinations/#uttarakhand'],
+  ['rajasthan', 'Rajasthan', '/images/rajasthan/jaipur.webp', '/rajasthan-tour-packages/'], ['uttarakhand', 'Uttarakhand', S + 'uttarakhand-camera.jpg', '/uttarakhand-tour-packages/'],
   ['goa', 'Goa', S + 'goa-camera.jpg', '/goa-tour-packages/'], ['north-east-india', 'North East India', S + 'kaziranga-camera.jpg', '/destinations/#north-east-india'], ['delhi-ncr', 'Delhi and NCR', S + 'delhi-camera.jpg', '/destinations/#delhi-ncr'],
 ];
 
@@ -108,6 +109,8 @@ function Home() {
     <section className="sec duo" id="honeymoon"><div className="wrap duo-in"><div className="duo-pic"><Img src={H + 'shimla/shimla_12.jpeg'} alt="Terrace table looking over the hills near Shimla" sizes="(max-width:900px) 100vw, 45vw" /></div><div><h2>Honeymoons, quietly done well</h2><p>A private room, your own taxi and evenings planned for two. Add a bonfire, a candlelight dinner or a decorated room if you want them.</p><Faqs items={HONEYMOON_FAQ} /><div className="actions"><a className="btn btn-green" href="/honeymoon-packages/">See honeymoon trips</a></div></div></div></section>
 
     <section className="sec pine" id="reviews"><div className="wrap center"><h2>Hear it from travellers, on Google</h2><p>Read what people wrote in their own words. Travelled with us? Please add your review.</p><ReviewLinks /></div></section>
+
+    <GuideShelf />
 
     <section className="sec mint" id="faq"><div className="wrap faq-split"><div className="head"><h2>Good to know before you book</h2><p>Still unsure? Ask us directly.</p><div className="actions"><WA msg="Hello Safar Sathi, I have a question about my upcoming trip.">Ask on WhatsApp</WA></div></div><Faqs items={[...FAQ_HOME, ...FAQS.map(f => [f.question, f.answer])]} open /></div></section>
 

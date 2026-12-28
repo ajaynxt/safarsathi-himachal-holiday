@@ -11,12 +11,13 @@ const REVEALS: [string, string][] = [
 const PHOTO = new Set(['round', 'curtain', 'up', 'split', 'side']);
 export function startReveals() {
   // Positions are read directly: a fully masked picture has no visible area, so an IntersectionObserver would never report it.
+  // Sections far down are not laid out yet, so the section itself answers for everything inside it.
+  const tops = () => { const m = new Map<Element, number>(); return (el: HTMLElement) => { const s = el.closest('#main>.sec') ?? el; let t = m.get(s); if (t === undefined) m.set(s, t = s.getBoundingClientRect().top); return t; }; };
   let wait: HTMLElement[] = [], on = false;
   const open = (el: HTMLElement, i: number) => { el.style.setProperty('--i', String(Math.min(i, 5))); el.classList.add('in'); if (el.dataset.rv) setTimeout(() => el.classList.remove('rv', 'in', `rv-${el.dataset.rv}`), 2400); };
-  const check = () => { on = false; const line = innerHeight * .94, due = wait.filter(el => { const r = el.getBoundingClientRect(); return r.top < line + (PHOTO.has(el.dataset.rv!) ? 90 : 0) || !r.width; }); if (!due.length) return; wait = wait.filter(el => !due.includes(el)); due.forEach((el, i) => open(el, i)); if (!wait.length) removeEventListener('scroll', ask); };
+  const check = () => { on = false; const line = innerHeight * .94, top = tops(), due = wait.filter(el => { if (top(el) > line + 90) return false; const r = el.getBoundingClientRect(); return r.top < line + (PHOTO.has(el.dataset.rv!) ? 90 : 0) || !r.width; }); if (!due.length) return; wait = wait.filter(el => !due.includes(el)); due.forEach((el, i) => open(el, i)); if (!wait.length) removeEventListener('scroll', ask); };
   const ask = () => { if (!on) { on = true; requestAnimationFrame(check); } };
-  const below = (el: HTMLElement) => el.getBoundingClientRect().top > innerHeight;
-  const phone = matchMedia('(max-width:760px)').matches;
+  const phone = matchMedia('(max-width:760px)').matches, top = tops(), below = (el: HTMLElement) => top(el) > innerHeight || el.getBoundingClientRect().top > innerHeight;
   const todo = REVEALS.filter(([, k]) => !phone || !PHOTO.has(k)).flatMap(([s, k]) => $$(s).filter(below).map(el => [el, k] as const)), heads = $$('.sec h2:not(.ticket h2,.post h2),.cta h2,.mag h2').filter(below);
   todo.forEach(([el, k]) => { el.dataset.rv = k; el.classList.add('rv', `rv-${k}`); wait.push(el); });
   heads.forEach(h => {

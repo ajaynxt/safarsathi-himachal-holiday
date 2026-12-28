@@ -82,7 +82,7 @@ export function startSeason(now: Now) {
     const cv = document.createElement('canvas'), g = cv.getContext('2d'); if (!g) return;
     const fx = document.createElement('div'); fx.className = 'fx'; fx.setAttribute('aria-hidden', 'true'); fx.append(cv);
     if (!own && (now.season === 'winter' || now.season === 'monsoon')) fx.append(Object.assign(document.createElement('i'), { className: 'mist' }));
-    host.append(fx); const s: Scene = { host, cv, g, w: 0, h: 0, ps: [], level, wind: def.wind * (rule.wind ?? 1), live: false, kind: own ?? kind, art: own ? sprites(own, '') : art }; fill(s); scenes.push(s); io.observe(host);
+    host.append(fx); const s: Scene = { host, cv, g, w: 0, h: 0, ps: [], level, wind: def.wind * (rule.wind ?? 1), live: false, kind: own ?? kind, art: own ? sprites(own, '') : art }; scenes.push(s); io.observe(host);
   });
   if (!scenes.length) return;
   label();

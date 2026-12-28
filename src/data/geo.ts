@@ -10,6 +10,7 @@ export const GEO: Record<string, [number, number, number?]> = {
   Dehradun: [30.32, 78.03, 2], Mussoorie: [30.46, 78.07, 4], Rishikesh: [30.09, 78.27, 4], Haridwar: [29.95, 78.16, 3], Nainital: [29.38, 79.46, 3],
   Jaipur: [26.91, 75.79, 1], Ajmer: [26.45, 74.64, 3], Pushkar: [26.49, 74.55, 4], Jodhpur: [26.24, 73.02, 2], Udaipur: [24.58, 73.71, 2], Jaisalmer: [26.91, 70.91, 2], 'Sam Sand Dunes': [26.83, 70.51, 4], Bikaner: [28.02, 73.31, 2], 'Mount Abu': [24.59, 72.71, 3], Chittorgarh: [24.88, 74.63, 3], Ranthambore: [26.02, 76.46, 3], Kumbhalgarh: [25.15, 73.58, 4],
   'North Goa': [15.55, 73.77, 4], Panaji: [15.49, 73.83, 2], 'South Goa': [15.27, 73.93, 4], Kochi: [9.97, 76.28, 2], Munnar: [10.09, 77.06, 3], Thekkady: [9.60, 77.16, 4], Alleppey: [9.50, 76.34, 4], Varanasi: [25.32, 82.97, 2], Agra: [27.18, 78.01, 3], Guwahati: [26.14, 91.74, 2],
+  Kathgodam: [29.27, 79.54, 4], Barkot: [30.81, 78.21, 4], Uttarkashi: [30.73, 78.44, 3], Guptkashi: [30.52, 79.08, 4], Govardhan: [27.50, 77.46, 4], 'Vaishno Devi': [33.03, 74.95, 4], Attari: [31.60, 74.61, 4], 'Tsomgo Lake': [27.37, 88.76, 4], Coonoor: [11.35, 76.80, 4], 'Sasan Gir': [21.17, 70.60, 3], Dawki: [25.19, 92.02, 4],
   // Approximate destination centres, not GPS navigation or exact pickup points.
   Ayodhya: [26.80, 82.20, 2], Prayagraj: [25.44, 81.85, 2], Sarnath: [25.38, 83.02, 4], Kushinagar: [26.74, 83.89, 3],
   Bodhgaya: [24.70, 84.99, 3], Patna: [25.61, 85.14, 2], Rajgir: [25.03, 85.42, 3], Nalanda: [25.14, 85.44, 4],

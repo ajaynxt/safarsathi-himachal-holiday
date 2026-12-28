@@ -22,6 +22,7 @@ export function Img({ src, alt, sizes = '100vw', eager, className, style }: { sr
 const paths: Record<string, string> = {
   phone: 'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z',
   chat: 'M4 20l1.4-4.2A8 8 0 1 1 8.500 18.800z', route: 'M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM8 17h7a3.500 3.500 0 0 0 0-7H9a3 3 0 0 1 0-6h7',
+  moon: 'M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z', car: 'M4 16v-3.500l1.800-5A2 2 0 0 1 7.700 6h8.600a2 2 0 0 1 1.900 1.500l1.800 5V16M4 16h16M4 16v2.500M20 16v2.500M7.500 13h.01M16.500 13h.01', arrow: 'M5 12h14M13 6l6 6-6 6',
   menu: 'M4 7h16M4 12h16M4 17h10', pin: 'M12 21s7-6.500 7-11.500a7 7 0 1 0-14 0C5 14.500 12 21 12 21zM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z', star: 'M12 3.500l2.600 5.400 5.900.800-4.300 4.100 1 5.900-5.200-2.800-5.200 2.800 1-5.900L3.500 9.700l5.900-.800z',
 };
 export const Icon = ({ n }: { n: string }) => <svg className="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[n]} /></svg>;
@@ -39,21 +40,27 @@ const STATE_NAV: [string, string, string][] = [
   ['/kashmir-tour-packages/', 'Jammu & Kashmir', 'Srinagar, Pahalgam and Gulmarg'],
   ['/ladakh-tour-packages/', 'Ladakh', 'Leh, Nubra and Pangong'],
   ['/kerala-tour-packages/', 'Kerala', 'Munnar and backwaters'],
-  ['/trips/mussoorie-rishikesh-haridwar/', 'Uttarakhand', 'Mussoorie, Rishikesh and Haridwar'],
+  ['/uttarakhand-tour-packages/', 'Uttarakhand', 'Rishikesh, Nainital and Char Dham'],
+  ['/trips/darjeeling-gangtok/', 'Sikkim & Darjeeling', 'Tea hills and Tsomgo Lake'],
+  ['/trips/coorg-mysore/', 'Karnataka', 'Coorg and Mysore'],
+  ['/trips/ooty-coonoor/', 'Tamil Nadu', 'Ooty and Coonoor'],
+  ['/trips/dwarka-somnath-gir/', 'Gujarat', 'Dwarka, Somnath and Gir'],
+  ['/trips/ujjain-omkareshwar-indore/', 'Madhya Pradesh', 'Ujjain and Omkareshwar'],
+  ['/trips/meghalaya-shillong-cherrapunji/', 'Meghalaya', 'Shillong and Cherrapunji'],
   ['/odisha-tour-packages/', 'Odisha', 'Puri and Konark — custom quote'],
-  ['/amritsar-hotels/', 'Punjab', 'Amritsar hotel enquiries'],
+  ['/trips/amritsar-golden-temple/', 'Punjab', 'Amritsar and the Golden Temple'],
 ];
 export function StateLinks({ hero = false }: { hero?: boolean }) {
   return <nav className={`state-links${hero ? ' state-links-hero' : ''}`} aria-label="Explore tours by state and union territory">
     <div className={hero ? 'state-links-inner' : 'wrap state-links-inner'}>
       <div className="state-links-head"><h2>Explore tours by state &amp; union territory</h2><a href="/destinations/">All destinations <span aria-hidden="true">→</span></a></div>
-      <ul>{STATE_NAV.map(([href, name, desc]) => <li key={href}><a href={href} aria-label={`${name}: ${desc}`}>{name}{name === 'Odisha' && <small>Custom quote</small>}{name === 'Punjab' && <small>Hotels</small>}</a></li>)}</ul>
+      <ul>{STATE_NAV.map(([href, name, desc]) => <li key={href}><a href={href} aria-label={`${name}: ${desc}`}>{name}{name === 'Odisha' && <small>Custom quote</small>}</a></li>)}</ul>
     </div>
   </nav>;
 }
 
 const NAV: [string, [string, string, string][]][] = [
-  ['Tours', [['/trips/', 'All trips', 'By state, mood and map'], ['/shimla-manali-tour/', 'Shimla and Manali', 'The classic 6-day road trip'], ['/spiti-valley-tour/', 'Spiti Valley', 'High villages and monasteries'], ['/himachal-tour-packages/', 'All Himachal tours', 'Routes across the state'], ['/kashmir-tour-packages/', 'Kashmir', 'Couple, group and houseboat plans'], ['/ladakh-tour-packages/', 'Ladakh', 'Leh, Nubra and Pangong'], ['/kerala-tour-packages/', 'Kerala', 'Tea hills and backwaters'], ['/rajasthan-tour-packages/', 'Rajasthan', 'Palaces, desert circuits and honeymoons'], ['/uttar-pradesh-tour-packages/', 'Uttar Pradesh', 'Kashi, Ayodhya and Prayagraj'], ['/goa-tour-packages/', 'Goa', 'Beaches and heritage'], ['/andaman-tour-packages/', 'Andaman', 'Havelock, Neil and island tours'], ['/odisha-tour-packages/', 'Odisha', 'Puri, Konark and Chilika'], ['/honeymoon-packages/', 'Honeymoon', 'Private trips for two'], ['/india-tour-packages/', 'All India tours', 'Beyond the Himalaya']]],
+  ['Tours', [['/trips/', 'All trips', 'By state, mood and map'], ['/shimla-manali-tour/', 'Shimla and Manali', 'The classic 6-day road trip'], ['/spiti-valley-tour/', 'Spiti Valley', 'High villages and monasteries'], ['/himachal-tour-packages/', 'All Himachal tours', 'Routes across the state'], ['/kashmir-tour-packages/', 'Kashmir', 'Couple, group and houseboat plans'], ['/ladakh-tour-packages/', 'Ladakh', 'Leh, Nubra and Pangong'], ['/kerala-tour-packages/', 'Kerala', 'Tea hills and backwaters'], ['/rajasthan-tour-packages/', 'Rajasthan', 'Palaces, desert circuits and honeymoons'], ['/uttar-pradesh-tour-packages/', 'Uttar Pradesh', 'Kashi, Ayodhya and Prayagraj'], ['/uttarakhand-tour-packages/', 'Uttarakhand', 'Rishikesh, Nainital, Char Dham'], ['/goa-tour-packages/', 'Goa', 'Beaches and heritage'], ['/andaman-tour-packages/', 'Andaman', 'Havelock, Neil and island tours'], ['/odisha-tour-packages/', 'Odisha', 'Puri, Konark and Chilika'], ['/honeymoon-packages/', 'Honeymoon', 'Private trips for two'], ['/india-tour-packages/', 'All India tours', 'Beyond the Himalaya']]],
   ['Hotels', [['/shimla-hotels/', 'Shimla', 'Near Mall Road and Kufri'], ['/manali-hotels/', 'Manali', 'Riverside and valley views'], ['/amritsar-hotels/', 'Amritsar', 'Close to the Golden Temple'], ['/srinagar-hotels/', 'Srinagar', 'Hotels and houseboats'], ['/hotels/rajasthan/', 'Rajasthan', 'Heritage and luxury stays'], ['/hotels/jaisalmer/', 'Jaisalmer', 'Compare heritage and luxury options'], ['/hotels/jodhpur/', 'Jodhpur', 'Palatial hotel enquiries'], ['/hotels/bikaner/', 'Bikaner', 'Premium hotel enquiries'], ['/hotels/', 'All hotels', 'Compare every city']]],
   ['Taxi', [['/shimla-taxi-service/', 'Shimla taxi', 'Kufri, Manali, Chandigarh'], ['/chandigarh-to-shimla-cab/', 'Chandigarh to Shimla cab', 'From ₹2,800 one way'], ['/chandigarh-taxi-service/', 'Chandigarh to Manali cab', 'From ₹5,000 one way'], ['/delhi-to-manali-cab/', 'Delhi to Manali cab', 'From ₹18 per km'], ['/manali-taxi-service/', 'Manali taxi', 'Solang and transfers'], ['/himachal-taxi-service/', 'All fares', 'Every route and vehicle']]],
   ['Destinations', [...STATE_NAV, ['/destinations/', 'All destinations', 'Explore more regions and custom trips']]],

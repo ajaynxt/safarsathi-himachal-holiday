@@ -169,7 +169,7 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 .hero-photo-toggle{position:absolute;right:max(1rem,calc((100vw - 1360px)/2));top:125px;z-index:2;width:42px;height:42px;border:1px solid #ffffff8c;border-radius:50%;background:#10251f75;color:white;backdrop-filter:blur(8px);cursor:pointer;font-size:20px;line-height:1;display:grid;place-items:center}
 .hero-photo-toggle[hidden]{display:none}
 .hero-photo-toggle:focus-visible{outline:2px solid white;outline-offset:4px}
-@media(max-width:700px){.hero-photo-toggle{top:104px;right:16px;width:38px;height:38px}.hero-photo img{object-position:50% 50%!important}}
+@media(max-width:700px){.hero-photo-toggle{top:186px;right:16px;width:38px;height:38px}.hero-photo img{object-position:50% 50%!important}}
 @media(prefers-reduced-motion:reduce){.hero-photo{transition:none}.hero-photo-toggle{display:none}}
 
 /* Visible, crawlable destination links above the trip sections and in the home hero. */
@@ -190,3 +190,9 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 .nav details:last-of-type .mega{left:auto;right:-1rem}
 .mega{max-height:calc(100dvh - 110px);overflow-y:auto}
 @media(max-width:650px){.state-links-head h2{font-size:1rem}.state-links li>a{padding:.42rem .65rem;font-size:.81rem;min-height:40px}.state-links ul{gap:.4rem}.state-links-hero{margin-block:.9rem}.state-links-hero .state-links-head>a{font-size:.78rem}}
+@media(max-width:700px){.state-links-hero ul{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*clamp(.8rem,2vw,1.15rem));padding-inline:clamp(.8rem,2vw,1.15rem)}.state-links-hero ul::-webkit-scrollbar{display:none}.state-links-hero li{flex:none}}
+/* Sections far below the first screen are laid out only when they come near it. This keeps long pages quick on phones. */
+#main>.sec{content-visibility:auto;contain-intrinsic-size:auto 800px}
+/* A link to a section needs the true height of everything above it. */
+:root:has(:target) #main>.sec,:root.jump #main>.sec{content-visibility:visible}
+@media(max-width:700px){#main>.sec{contain-intrinsic-size:auto 1350px}}
