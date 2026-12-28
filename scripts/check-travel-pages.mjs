@@ -33,3 +33,10 @@ const aboutCopy=readFileSync('dist/about/index.html','utf8');
 assert(aboutCopy.includes('Vehicle Categories')&&aboutCopy.includes('Accommodation Options')&&aboutCopy.includes('Trip Duration'),'Professional About categories missing');
 for(const p of ['/','/about/','/himachal-tour-packages/','/shimla-manali-tour/','/honeymoon-packages/']){const html=readFileSync('dist'+p+'index.html','utf8');assert(!/Koi lead khona nahi hai|Gaadi category|Kam budget:|Rate date ke hisab se confirm hoga|Kya milega \(included\)|Kya nahi milega \(not included\)/i.test(html),'Legacy customer-facing copy on '+p);}
 console.log('Professional customer-facing wording validated');
+
+// Keep booking, cancellation and refund terms consistent across the public policy pages.
+for(const path of ['terms','cancellation-policy','refund-policy']) {const html=readFileSync('dist/'+path+'/index.html','utf8');assert(html.includes('90 days')&&html.includes('consumer rights')||html.includes('90 days')&&html.includes('consumer protection law'),'Date-change and consumer rights missing on '+path);assert(html.includes('28 December 2026'),'Policy update date missing on '+path);}
+const bookingTerms=readFileSync('dist/terms/index.html','utf8');assert(bookingTerms.includes('30% advance')&&bookingTerms.includes('remaining 70%')&&bookingTerms.includes('7 days before departure'),'Booking payment schedule missing');
+const cancellation=readFileSync('dist/cancellation-policy/index.html','utf8');for(const label of ['15 days or more','8–14 days','4–7 days','0–3 days / no-show','Up to 10%','Up to 25%','Up to 40%'])assert(cancellation.includes(label),'Vehicle charge schedule missing: '+label);
+const refundPolicy=readFileSync('dist/refund-policy/index.html','utf8');assert(refundPolicy.includes('7–10 working days')&&refundPolicy.includes('advance is not automatically non-refundable'),'Refund processing terms missing');
+console.log('Booking, cancellation and refund terms validated');
