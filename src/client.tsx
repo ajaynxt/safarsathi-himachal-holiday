@@ -32,7 +32,7 @@ $$<HTMLElement>('[data-island]').forEach(el => near.observe(el));
 // Header
 const header = document.querySelector<HTMLElement>('.nav');
 const onScroll = () => header?.classList.toggle('scrolled', scrollY > 30);
-addEventListener('scroll', onScroll, { passive: true }); onScroll();
+addEventListener('scroll', onScroll, { passive: true }); requestAnimationFrame(onScroll);
 const menu = document.querySelector<HTMLDialogElement>('#menu');
 document.querySelector('[data-menu-open]')?.addEventListener('click', () => menu?.showModal());
 menu?.addEventListener('click', e => { if (e.target === menu || (e.target as Element).closest('a,[data-close]')) menu.close(); });
@@ -44,7 +44,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') $$<HTMLDetai
 
 // Links and quick forms that open the planner on the same page
 const plan = document.querySelector<HTMLElement>('#plan [data-island]');
-const openPlan = async (query: string) => { if (!plan) return; await start(plan); setTimeout(() => dispatchEvent(new CustomEvent('safar:plan', { detail: query })), 60); document.querySelector('#plan')?.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); };
+const openPlan = async (query: string) => { if (!plan) return; await start(plan); setTimeout(() => dispatchEvent(new CustomEvent('safar:plan', { detail: query })), 60); document.documentElement.classList.add('jump'); document.querySelector('#plan')?.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); };
 document.addEventListener('click', e => { const a = (e.target as Element).closest<HTMLAnchorElement>('a[href^="/plan-my-trip/?"]'); if (a && plan && !e.ctrlKey && !e.metaKey) { e.preventDefault(); void openPlan(a.search); } });
 
 // Quote visibility is checked in India time; safe fallback is request-only, including without JS.
@@ -170,27 +170,39 @@ $$<HTMLElement>('[data-map]').forEach(m => m.addEventListener('click', e => { co
 // Trip map: the code and land pictures load only when the map is close
 { const maps = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; maps.unobserve(e.target); void import('./trip-map').then(m => m.tripMap(e.target as HTMLElement)); }), { rootMargin: '300px' }); $$<HTMLElement>('[data-trip-map]').forEach(m => maps.observe(m)); }
 
-// Trips by state: a button brings its cards into view. The line moves by itself until someone uses it.
+// Trips by state: a button shows that state's cards. The line turns by itself until someone uses it, and the bar below names the card in the middle.
 const states = document.querySelector<HTMLElement>('[data-states]'), rail = document.querySelector<HTMLElement>('.t-rail');
 if (states && rail) {
-  const cards = $$<HTMLElement>('.t-card', rail), guides = $$<HTMLElement>('[data-state-guide]'), roll = document.querySelector<HTMLButtonElement>('[data-roll]')!, left = (c: HTMLElement) => c.offsetLeft - cards[0].offsetLeft, how: ScrollBehavior = calm ? 'auto' : 'smooth'; let run = !calm, seen = false, held = false, now = cards[0].dataset.state!, hand = false; // hand: the last move of the rail was made by a person
-  const pick = (name: string) => { if (name === now) return; now = name; $$<HTMLElement>('button', states).forEach(x => x.setAttribute('aria-pressed', String(x.dataset.value === name))); guides.forEach(g => g.classList.toggle('on', g.dataset.stateGuide === name)); const b = states.querySelector<HTMLElement>('[aria-pressed=true]')!; states.scrollTo({ left: b.offsetLeft - states.offsetLeft - 20, behavior: how }); };
+  const cards = $$<HTMLElement>('.t-post', rail), guides = $$<HTMLElement>('[data-state-guide]'), roll = document.querySelector<HTMLButtonElement>('[data-roll]')!, bar = (k: string) => document.querySelector<HTMLElement>(`[data-now="${k}"]`)!, how: ScrollBehavior = calm ? 'auto' : 'smooth';
+  let run = !calm, seen = false, held = false, own = cards.filter(c => c.classList.contains('on')), at = -1, tick = 0, chosen = own[0].dataset.state!; const keys = $$<HTMLElement>('button', states).map(b => b.dataset.value!);
+  const mid = () => { const x = rail.scrollLeft + rail.clientWidth / 2; return own.reduce((b, c, i) => Math.abs(c.offsetLeft + c.offsetWidth / 2 - x) < Math.abs(own[b].offsetLeft + own[b].offsetWidth / 2 - x) ? i : b, 0); };
+  const name = () => { const i = mid(); if (i === at) return; at = i; const c = own[i]; if (c.dataset.state !== chosen) { pick(c.dataset.state!, c); return; } own.forEach((x, j) => x.classList.toggle('now', j === i)); bar('title').textContent = c.dataset.title!; bar('len').textContent = c.dataset.len!; bar('rate').textContent = c.dataset.rate!; bar('unit').textContent = c.dataset.unit!; (bar('link') as HTMLAnchorElement).href = c.querySelector('a')!.getAttribute('href')!; $$<HTMLButtonElement>('[data-go]').forEach(b => { b.disabled = own.length < 2; }); };
+  const go = (i: number, b: ScrollBehavior = how) => { const c = own[i]; rail.scrollTo({ left: c.offsetLeft + c.offsetWidth / 2 - rail.clientWidth / 2, behavior: b }); };
   const stop = () => { run = false; roll.setAttribute('aria-pressed', 'false'); roll.textContent = 'Play'; };
-  const go = (x: number) => { hand = false; rail.scrollTo({ left: x, behavior: how }); };
-  rail.addEventListener('scroll', () => { if (!hand) return; const end = rail.scrollLeft >= rail.scrollWidth - rail.clientWidth - 4, c = cards.find(x => left(x) >= rail.scrollLeft - 20); if (c && !end) pick(c.dataset.state!); }, { passive: true });
-  states.addEventListener('click', e => { const b = (e.target as Element).closest<HTMLElement>('button'); if (!b) return; stop(); pick(b.dataset.value!); go(left(cards.find(c => c.dataset.state === now)!)); });
+  // A state with one or two trips shows a card of the states next to it on both sides, so the line never stands empty
+  const pick = (k: string, keep?: HTMLElement) => {
+    chosen = k; const mine = cards.filter(c => c.dataset.state === k), n = keys.indexOf(k), next = (d: number) => cards.find(c => c.dataset.state === keys[(n + d + keys.length) % keys.length])!;
+    const show = mine.length > 2 ? mine : [next(-1), ...mine, next(1)]; own = show; at = -1;
+    cards.forEach(c => { c.classList.toggle('on', show.includes(c)); c.style.order = String(show.indexOf(c)); });
+    $$<HTMLElement>('button', states).forEach(x => x.setAttribute('aria-pressed', String(x.dataset.value === k))); guides.forEach(g => g.classList.toggle('on', g.dataset.stateGuide === k));
+    const b = states.querySelector<HTMLElement>('[aria-pressed=true]')!; states.scrollTo({ left: b.offsetLeft - states.offsetLeft - (states.clientWidth - b.offsetWidth) / 2, behavior: how });
+    go(keep ? show.indexOf(keep) : mine.length > 2 ? Math.min(2, mine.length - 1 >> 1) : 1, 'auto'); name();
+  };
+  rail.addEventListener('scroll', () => { cancelAnimationFrame(tick); tick = requestAnimationFrame(name); }, { passive: true });
+  states.addEventListener('click', e => { const b = (e.target as Element).closest<HTMLElement>('button'); if (!b) return; pick(b.dataset.value!); });
+  $$<HTMLElement>('[data-go]').forEach(b => b.addEventListener('click', () => { stop(); go((mid() + Number(b.dataset.go) + own.length) % own.length); }));
+  rail.addEventListener('click', e => { const c = (e.target as Element).closest<HTMLElement>('.t-post'), i = c ? own.indexOf(c) : -1; if (i < 0 || i === mid() || (e as MouseEvent).detail === 0) return; e.preventDefault(); stop(); go(i); });
   roll.hidden = calm; roll.addEventListener('click', () => { if (run) stop(); else { run = true; roll.setAttribute('aria-pressed', 'true'); roll.textContent = 'Pause'; } });
-  for (const t of ['pointerdown', 'wheel', 'touchstart', 'keydown']) rail.addEventListener(t, () => { stop(); hand = true; }, { passive: true });
+  for (const t of ['pointerdown', 'wheel', 'touchstart', 'keydown']) rail.addEventListener(t, stop, { passive: true });
   rail.addEventListener('pointerenter', () => { held = true; }); rail.addEventListener('pointerleave', () => { held = false; }); rail.addEventListener('focusin', () => { held = true; }); rail.addEventListener('focusout', () => { held = false; });
-  new IntersectionObserver(([e]) => { seen = e.isIntersecting; }, { threshold: .4 }).observe(rail);
-  if (!calm) setInterval(() => { if (!run || !seen || held || document.hidden) return; const own = cards.filter(c => c.dataset.state === now), next = own.find(c => left(c) > rail.scrollLeft + 20), last = own.at(-1)!, all = left(last) + last.offsetWidth <= rail.scrollLeft + rail.clientWidth - 40; go(next && !all ? left(next) : left(own[0])); }, 3200);
+  new IntersectionObserver(([e]) => { if (e.isIntersecting && at < 0) { go(Math.min(2, own.length - 1 >> 1), 'auto'); name(); } seen = e.isIntersecting; }, { threshold: .3 }).observe(rail);
+  if (!calm) setInterval(() => { const turn = own.filter(c => c.dataset.state === chosen); if (run && seen && !held && !document.hidden && turn.length > 1) go(own.indexOf(turn[(turn.indexOf(own[mid()]) + 1) % turn.length])); }, 3400);
 }
-// Moods
-document.querySelector('.mood-list')?.addEventListener('click', e => { const b = (e.target as Element).closest<HTMLElement>('[data-mood]'); if (!b) return; $$('[data-mood]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); $$<HTMLElement>('[data-mood-panel]').forEach(p => { p.hidden = p.dataset.moodPanel !== b.dataset.mood; }); });
-// The sample chat writes itself once, and the matching step lights up. Without motion the whole chat is simply there.
-const chat = document.querySelector<HTMLElement>('[data-chat]');
-if (chat && !calm) { const said = $$<HTMLElement>('li', chat), steps = $$<HTMLElement>('.chat-steps li'); chat.classList.add('play'); said.forEach(l => l.classList.add('wait'));
-  new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); said.forEach((l, i) => setTimeout(() => { l.classList.remove('wait'); l.classList.add('say'); steps.forEach(s => s.classList.toggle('on', s.dataset.step === l.dataset.step)); }, 300 + i * 1300)); }, { threshold: .35 }).observe(chat); }
+// /trips/#honeymoon opens the list with that mood chosen
+{ const hub = document.querySelector<HTMLElement>('[data-filter=trips]'), open = () => { const k = decodeURIComponent(location.hash.slice(1)).toLowerCase(), b = k && $$<HTMLElement>('button', hub!).find(x => x.dataset.value!.toLowerCase() === k); if (b) { b.click(); hub!.scrollIntoView({ block: 'start' }); } }; if (hub) { open(); addEventListener('hashchange', open); } }
+// The sample chats write themselves once. Without motion they are simply there.
+$$<HTMLElement>('[data-chat]').forEach(chat => { if (calm) return; const said = $$<HTMLElement>('li', chat); chat.classList.add('play'); said.forEach(l => l.classList.add('wait'));
+  new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); said.forEach((l, i) => setTimeout(() => { l.classList.remove('wait'); l.classList.add('say'); }, 250 + i * 850)); }, { threshold: .3 }).observe(chat); });
 
 // Quick enquiry sheet on phones
 const sheet = document.querySelector<HTMLDialogElement>('#enquire');

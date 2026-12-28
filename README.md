@@ -52,7 +52,9 @@ Every trip is one file in `content/trips`. Copy one, rename it (the file name be
 - `rate:` stays empty for "Rate for your dates". Write a number only when the rate is confirmed, and say what it covers in `rateNote` and, for the card, `rateUnit`.
 - Rajasthan tours come from `src/content/rajasthan.json`. The list `RAJ` in `src/trips.tsx` chooses which of them join the cards, moods and map.
 - `image:` a photo of that same place, in `public/images`. It is required, and its credit goes in `public/media-licenses.html`.
+- `moods:` the first one is the label on the home page card. The words are the keys of `MOODS` in `src/trips.tsx`, and `/trips/#honeymoon` opens the list with that mood chosen.
 - `page:` makes a card for a page that already exists, without a new page.
+- A state with several trips gets its own page from one line in `STATE_PAGES` in `src/trips.tsx`, once its guide in `src/data/states.ts` is complete.
 - A place that the map does not know yet needs one line in `src/data/geo.ts`: its latitude and longitude.
 
 The build stops with a clear message when a line is missing. The map land pictures come from `scripts/draw-relief.py`. No borders are drawn on purpose.
