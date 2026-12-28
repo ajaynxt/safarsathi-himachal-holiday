@@ -9,6 +9,25 @@
 .t-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,235px),1fr));gap:clamp(1.75rem,3vw,2.5rem) 1.25rem}.t-hub .filter{margin-bottom:2.25rem}
 @media(max-width:700px){.t-grid{grid-template-columns:1fr 1fr;gap:1.6rem .9rem}.t-grid .t-card h2,.t-grid .t-card h3{font-size:1.2rem}.t-bar .filter,.t-hub .filter{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:calc(-1*clamp(1rem,3vw,2.5rem));padding-right:1rem}.t-bar .filter button,.t-hub .filter button{flex:none}.t-play{display:none}}
 
+.t-text{font-size:.9rem;line-height:1.5;margin-top:.45rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+/* The short answer for the chosen state. All guides share one place, so nothing jumps when the state changes. */
+.s-guides{display:grid;margin-top:1.75rem;border-top:1px solid #12332a2b}.s-guide{grid-area:1/1;visibility:hidden;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(1.5rem,5vw,5rem);padding-top:1.75rem;align-content:start}.s-guide.on{visibility:visible}
+.s-guide h3{font-size:clamp(1.6rem,1.3rem + 1vw,2.2rem);max-width:18em}.s-guide p{margin-top:.75rem;max-width:40rem;line-height:1.65}
+.s-pick{margin-top:1.1rem}.s-pick li{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;padding:.65rem 0;border-top:1px solid #12332a1f}.s-pick span{color:var(--soft)}.s-pick a{font-weight:700}
+.s-side dl{display:grid;gap:.9rem}.s-side dt{font-size:.86rem;color:var(--soft)}.s-side dd{font-weight:700;line-height:1.4}.s-side .btn{margin-top:1.35rem}
+@media(max-width:800px){.s-guide{grid-template-columns:minmax(0,1fr);gap:1.4rem}.s-side dl{grid-template-columns:1fr 1fr}}
+/* Places: a photo where we have one of that very place, a name and a line for the rest */
+.s-guide .s-names{font-size:.92rem;color:var(--soft)}.s-names b{color:var(--ink)}
+.p-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:1.5rem 1.1rem;margin-bottom:2rem}.p-grid figure{margin:0}.p-grid figure>div{aspect-ratio:4/3;overflow:hidden;border-radius:var(--r-s);background:#2c6b4d}.p-grid img{width:100%;height:100%;object-fit:cover}.p-grid figcaption{padding-top:.65rem}.p-grid b{display:block;font:600 1.4rem/1.15 var(--serif)}.p-grid span{font-size:.92rem;color:var(--soft)}
+.p-list{columns:3 260px;column-gap:2.5rem}.p-list>div{break-inside:avoid;padding:.7rem 0;border-top:1px solid #12332a1f}.p-list dt{font-weight:700}.p-list dd{font-size:.95rem;color:var(--soft)}
+.c-rows>div{display:grid;grid-template-columns:minmax(0,18rem) minmax(0,1fr);gap:.2rem 2rem}
+@media(max-width:700px){.p-grid{grid-template-columns:1fr 1fr;gap:1.1rem .85rem}.p-grid b{font-size:1.2rem}.c-rows>div{grid-template-columns:minmax(0,1fr)}}
+/* State pages: comparison table and planning notes */
+.s-table{overflow-x:auto;background:#fffdf9;border-radius:var(--r-m);padding:.4rem 1.25rem}.s-table table{width:100%;border-collapse:collapse;line-height:1.45}.s-table th,.s-table td{text-align:left;vertical-align:top;padding:.85rem 1.25rem .85rem 0;border-top:1px solid #12332a1f}.s-table thead th{border-top:0;font-size:.88rem;color:var(--soft);font-weight:650}.s-table tbody th{font-weight:700;min-width:11rem}.s-table td:nth-child(2){white-space:nowrap}#states .s-table td:nth-child(2){white-space:normal}
+@media(max-width:700px){.s-table{padding:.2rem 1rem}.s-table table,.s-table tbody,.s-table tr,.s-table th,.s-table td{display:block}.s-table thead{display:none}.s-table tr{padding:.9rem 0;border-top:1px solid #12332a1f}.s-table tr:first-child{border-top:0}.s-table tbody th,.s-table td{border:0;padding:.1rem 0}.s-table tbody th{font-size:1.08rem;margin-bottom:.2rem}.s-table td::before{content:attr(data-th) ": ";color:var(--soft)}}
+.s-plan{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.75rem,5vw,5rem)}.s-plan h3{font-size:1.65rem}.s-plan h3:not(:first-child){margin-top:1.75rem}.s-plan p{margin-top:.6rem;line-height:1.65}.s-rows{margin-top:.6rem}.s-rows>div{padding:.8rem 0;border-top:1px solid #12332a1f}.s-rows>div:first-child{border-top:0}.s-rows dt{font-weight:700}.s-rows dd{line-height:1.6}
+@media(max-width:800px){.s-plan{grid-template-columns:minmax(0,1fr)}}
+
 /* Moods: the words are the buttons */
 .mood{background:#f8efdd}.mood .head{margin-bottom:1.5rem}.mood-in{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(1.5rem,5vw,5rem);align-items:start}
 .mood-list{display:grid;justify-items:start}.mood-list button{border:0;background:none;padding:.38rem 0;min-height:44px;cursor:pointer;text-align:left;font:600 clamp(1.7rem,1.2rem + 1.7vw,2.7rem)/1.1 var(--serif);letter-spacing:-.015em;color:#12332a;opacity:.62;transition:opacity .2s,color .2s}

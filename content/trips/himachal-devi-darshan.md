@@ -12,8 +12,8 @@ days: 5
 route: Chandigarh > 100 Naina Devi (1) > 110 Chintpurni (1) > 35 Jwala Ji (1) > 35 Kangra > 25 Chamunda Devi (1) > 260 Chandigarh
 rate:
 best: October to April. Navratri is special but very crowded.
-image:
-alt:
+image: /images/places/jwala-ji.webp
+alt: Courtyard of Jwala Devi Temple at Jwala Ji
 published: 2026-12-28
 updated: 2026-12-28
 ---

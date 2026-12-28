@@ -12,8 +12,8 @@ days: 5
 route: Shimla (1) > 62 Narkanda (1) > 90 Jibhi (1) > 25 Tirthan Valley (1) > 235 Chandigarh
 rate:
 best: April to June and September to November
-image:
-alt:
+image: /images/places/tirthan.webp
+alt: Tirthan river in the Tirthan Valley
 published: 2026-12-28
 updated: 2026-12-28
 ---

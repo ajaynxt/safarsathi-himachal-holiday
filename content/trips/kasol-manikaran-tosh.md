@@ -12,8 +12,8 @@ days: 3
 route: Chandigarh > 270 Kasol (2) > 5 Manikaran > 20 Tosh > 290 Chandigarh
 rate:
 best: March to June and October to November
-image:
-alt:
+image: /images/places/kasol.webp
+alt: Parvati river and snow peaks at Kasol
 published: 2026-12-28
 updated: 2026-12-28
 ---

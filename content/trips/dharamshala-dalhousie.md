@@ -12,8 +12,8 @@ days: 5
 route: Chandigarh > 240 Dharamshala (2) > 9 McLeod Ganj > 125 Dalhousie (2) > 22 Khajjiar > 330 Chandigarh
 rate:
 best: March to June and September to December
-image:
-alt:
+image: /images/places/dharamshala.webp
+alt: Snowy Dhauladhar range above McLeod Ganj
 published: 2026-12-28
 updated: 2026-12-28
 ---
