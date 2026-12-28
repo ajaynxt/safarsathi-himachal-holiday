@@ -1,0 +1,418 @@
+[
+  {
+    "slug": "varanasi-3-days",
+    "title": "Varanasi 2 Nights / 3 Days",
+    "days": 3,
+    "photo": "varanasi",
+    "pickup": "Varanasi airport or railway station",
+    "drop": "Varanasi airport or railway station",
+    "stay": "2 nights in Varanasi",
+    "meal": "Breakfast and dinner (MAP)",
+    "overview": "A Kashi pilgrimage with two nights in Varanasi, temple sightseeing, the Ganga ghats and a Sarnath excursion.",
+    "itinerary": [
+      "Arrive in Varanasi; check in and visit Dashashwamedh Ghat for the evening Ganga Aarti if timings permit.",
+      "Visit Kashi Vishwanath, Annapurna, Sankat Mochan and Tulsi Manas temples; explore BHU and Sarnath, including Dhamek Stupa when open.",
+      "Check out and transfer to Varanasi airport or railway station."
+    ],
+    "hotels": {
+      "Varanasi": [
+        "Dev Residency / Banaras Palace / Kanishka Inn",
+        "The Elegance / Tattva / The Triana",
+        "Quality Inn City Centre",
+        "AKS Palace",
+        "Other 5-star options on request"
+      ]
+    },
+    "tiers": [
+      "3★ classic",
+      "3★ premium",
+      "4★ classic",
+      "4★ upgraded"
+    ],
+    "rows": [
+      {
+        "guests": 2,
+        "vehicle": "Sedan"
+      },
+      {
+        "guests": 4,
+        "vehicle": "Sedan"
+      },
+      {
+        "guests": 6,
+        "vehicle": "Ertiga"
+      },
+      {
+        "guests": 8,
+        "vehicle": "12-seater"
+      },
+      {
+        "guests": 10,
+        "vehicle": "12-seater"
+      },
+      {
+        "guests": 12,
+        "vehicle": "12-seater"
+      }
+    ],
+    "starting": "varanasi-3-days-12-0",
+    "cities": [
+      "varanasi",
+      "sarnath"
+    ]
+  },
+  {
+    "slug": "ayodhya-3-days",
+    "title": "Ayodhya 2 Nights / 3 Days",
+    "days": 3,
+    "photo": "ayodhya",
+    "pickup": "Ayodhya airport or railway station",
+    "drop": "Ayodhya airport or railway station",
+    "stay": "2 nights in Ayodhya",
+    "meal": "Breakfast and dinner (MAP)",
+    "overview": "A dedicated Shri Ram pilgrimage with two nights in Ayodhya and time for the temple district and Saryu riverfront.",
+    "itinerary": [
+      "Arrive in Ayodhya; check in and explore Ram Ki Paidi and the Saryu Aarti if available.",
+      "Visit Ram Janmabhoomi, Hanuman Garhi, Kanak Bhawan and other temples according to access and local arrangements.",
+      "After breakfast and checkout, transfer to Ayodhya airport or railway station."
+    ],
+    "hotels": {
+      "Ayodhya": [
+        "Trayamb Inn by Asapian Hotels",
+        "The Regal Crown",
+        "Club House",
+        "The Eco Satva",
+        "Other 5-star options on request"
+      ]
+    },
+    "tiers": [
+      "3★ classic",
+      "3★ premium",
+      "4★ classic",
+      "4★ upgraded"
+    ],
+    "rows": [
+      {
+        "guests": 2,
+        "vehicle": "Sedan"
+      },
+      {
+        "guests": 4,
+        "vehicle": "Sedan"
+      },
+      {
+        "guests": 6,
+        "vehicle": "Ertiga"
+      },
+      {
+        "guests": 8,
+        "vehicle": "12-seater"
+      },
+      {
+        "guests": 10,
+        "vehicle": "12-seater"
+      },
+      {
+        "guests": 12,
+        "vehicle": "12-seater"
+      }
+    ],
+    "starting": "ayodhya-3-days-12-0",
+    "cities": [
+      "ayodhya"
+    ]
+  },
+  {
+    "slug": "varanasi-ayodhya-prayagraj-3-days",
+    "title": "Varanasi, Ayodhya & Prayagraj 2N/3D",
+    "days": 3,
+    "photo": "prayagraj",
+    "pickup": "Varanasi airport or railway station",
+    "drop": "Prayagraj railway station",
+    "stay": "1 night in Varanasi, 1 night in Ayodhya",
+    "meal": "Breakfast (CP)",
+    "overview": "An express one-way pilgrimage linking Kashi, Ayodhya and the Triveni Sangam. An early arrival is recommended.",
+    "itinerary": [
+      "Arrive in Varanasi for Kashi Vishwanath, local temples and evening Ganga Aarti.",
+      "Drive to Ayodhya for Ram Janmabhoomi, Hanuman Garhi, Kanak Bhawan and the Saryu riverfront.",
+      "Drive to Prayagraj; visit Triveni Sangam, Bade Hanuman Temple and Alopi Devi Temple if accessible, then transfer to Prayagraj railway station."
+    ],
+    "hotels": {
+      "Varanasi": [
+        "Dev Residency / Banaras Palace / Kanishka Inn"
+      ],
+      "Ayodhya": [
+        "Trayamb Inn by Asapian Hotels"
+      ]
+    },
+    "tiers": [
+      "3★ or similar"
+    ],
+    "rows": [
+      {
+        "guests": 2,
+        "vehicle": "Sedan"
+      },
+      {
+        "guests": 4,
+        "vehicle": "Sedan"
+      },
+      {
+        "guests": 6,
+        "vehicle": "Ertiga"
+      },
+      {
+        "guests": 8,
+        "vehicle": "12-seater"
+      },
+      {
+        "guests": 10,
+        "vehicle": "12-seater"
+      },
+      {
+        "guests": 12,
+        "vehicle": "12-seater"
+      },
+      {
+        "guests": 14,
+        "vehicle": "17-seater"
+      },
+      {
+        "guests": 16,
+        "vehicle": "17-seater"
+      }
+    ],
+    "starting": "varanasi-ayodhya-prayagraj-3-days-16-0",
+    "cities": [
+      "varanasi",
+      "ayodhya",
+      "prayagraj"
+    ]
+  },
+  {
+    "slug": "varanasi-ayodhya-prayagraj-4-days",
+    "title": "Varanasi, Ayodhya & Prayagraj 3N/4D",
+    "days": 4,
+    "photo": "varanasi",
+    "pickup": "Varanasi airport or railway station",
+    "drop": "Prayagraj railway station",
+    "stay": "2 nights in Varanasi, 1 night in Ayodhya",
+    "meal": "Breakfast (CP)",
+    "overview": "A four-day temple circuit with an extra full day for Varanasi and Sarnath before continuing to Ayodhya and Prayagraj.",
+    "itinerary": [
+      "Arrive in Varanasi for Kashi Vishwanath, local temples and evening Ganga Aarti.",
+      "Explore Sarnath, Bharat Mata Temple and the ghats of Varanasi.",
+      "Drive to Ayodhya for Ram Janmabhoomi, Hanuman Garhi, Kanak Bhawan and the Saryu riverfront.",
+      "Drive to Prayagraj; visit Triveni Sangam, Bade Hanuman Temple and Alopi Devi Temple if accessible, then transfer to Prayagraj railway station."
+    ],
+    "hotels": {
+      "Varanasi": [
+        "Dev Residency / Banaras Palace / Kanishka Inn"
+      ],
+      "Ayodhya": [
+        "Trayamb Inn by Asapian Hotels"
+      ]
+    },
+    "tiers": [
+      "3★ or similar"
+    ],
+    "rows": [
+      {
+        "guests": 2,
+        "vehicle": "Sedan"
+      },
+      {
+        "guests": 4,
+        "vehicle": "Sedan"
+      },
+      {
+        "guests": 6,
+        "vehicle": "Ertiga"
+      },
+      {
+        "guests": 8,
+        "vehicle": "12-seater"
+      },
+      {
+        "guests": 10,
+        "vehicle": "12-seater"
+      },
+      {
+        "guests": 12,
+        "vehicle": "12-seater"
+      },
+      {
+        "guests": 14,
+        "vehicle": "17-seater"
+      },
+      {
+        "guests": 16,
+        "vehicle": "17-seater"
+      }
+    ],
+    "starting": "varanasi-ayodhya-prayagraj-4-days-16-0",
+    "cities": [
+      "varanasi",
+      "ayodhya",
+      "prayagraj",
+      "sarnath"
+    ]
+  },
+  {
+    "slug": "buddhist-circuit-7-days",
+    "title": "Buddhist Heritage Circuit 6N/7D",
+    "days": 7,
+    "photo": "kushinagar",
+    "pickup": "Varanasi airport or railway station",
+    "drop": "Varanasi airport or railway station",
+    "stay": "2 nights Varanasi, 2 Bodhgaya, 1 Patna, 1 Kushinagar",
+    "meal": "Breakfast and dinner (MAP)",
+    "overview": "Seven days connecting Sarnath, Bodhgaya, Rajgir, Nalanda, Patna and Kushinagar, with return to Varanasi.",
+    "itinerary": [
+      "Arrive in Varanasi and explore the ghats and temples.",
+      "Visit Varanasi and Sarnath, including Dhamek Stupa and Buddhist heritage sites.",
+      "Transfer to Bodhgaya and check in.",
+      "Explore Mahabodhi Temple and the monasteries of Bodhgaya, subject to local access.",
+      "Travel via Rajgir and Nalanda to Patna; explore the heritage sites when open.",
+      "Travel from Patna to Kushinagar, with local sightseeing as timings permit.",
+      "Visit the Kushinagar heritage sites and return to Varanasi for the agreed airport or railway drop."
+    ],
+    "hotels": {
+      "Varanasi": [
+        "Dev Residency / Banaras Palace / Kanishka Inn"
+      ],
+      "Bodhgaya": [
+        "Bodh Vilash / Taj Darbar"
+      ],
+      "Patna": [
+        "Royal Chandra"
+      ],
+      "Kushinagar": [
+        "Elite Suites"
+      ]
+    },
+    "tiers": [
+      "3★ or similar"
+    ],
+    "rows": [
+      {
+        "guests": 2,
+        "vehicle": "Sedan"
+      },
+      {
+        "guests": 4,
+        "vehicle": "Sedan"
+      },
+      {
+        "guests": 6,
+        "vehicle": "Ertiga"
+      },
+      {
+        "guests": 8,
+        "vehicle": "12-seater"
+      },
+      {
+        "guests": 10,
+        "vehicle": "12 / 17-seater"
+      },
+      {
+        "guests": 12,
+        "vehicle": "12 / 17-seater"
+      },
+      {
+        "guests": 14,
+        "vehicle": "17-seater"
+      },
+      {
+        "guests": 16,
+        "vehicle": "17-seater"
+      }
+    ],
+    "starting": "buddhist-circuit-7-days-16-0",
+    "cities": [
+      "varanasi",
+      "sarnath",
+      "bodhgaya",
+      "kushinagar"
+    ]
+  },
+  {
+    "slug": "varanasi-bodhgaya-patna",
+    "title": "Varanasi, Bodhgaya & Patna",
+    "days": 0,
+    "photo": "bodhgaya",
+    "pickup": "Varanasi airport or railway station",
+    "drop": "Varanasi airport or railway station",
+    "stay": "Custom duration; exact overnight plan confirmed in writing",
+    "meal": "Breakfast and dinner (MAP), subject to confirmation",
+    "overview": "Custom Buddhist heritage journey through Sarnath, Bodhgaya, Rajgir, Nalanda and Patna; confirm the exact stay length before booking.",
+    "itinerary": [
+      "Arrive in Varanasi and explore the ghats and temples.",
+      "Visit Varanasi and Sarnath, including Dhamek Stupa and Buddhist heritage sites.",
+      "Transfer to Bodhgaya and check in.",
+      "Explore Mahabodhi Temple and the monasteries of Bodhgaya, subject to local access.",
+      "Travel via Rajgir and Nalanda to Patna; explore the heritage sites when open.",
+      "Return to Varanasi for the agreed drop."
+    ],
+    "hotels": {
+      "Varanasi": [
+        "Dev Residency / Banaras Palace / Kanishka Inn"
+      ],
+      "Bodhgaya": [
+        "Bodh Vilash / Taj Darbar"
+      ],
+      "Patna": [
+        "Royal Chandra"
+      ]
+    },
+    "tiers": [
+      "3★ or similar"
+    ],
+    "rows": [],
+    "starting": "",
+    "cities": [
+      "varanasi",
+      "sarnath",
+      "bodhgaya"
+    ]
+  },
+  {
+    "slug": "varanasi-ayodhya-custom",
+    "title": "Varanasi & Ayodhya Custom Tour",
+    "days": 0,
+    "photo": "ayodhya",
+    "pickup": "Confirm pickup city",
+    "drop": "Confirm drop city",
+    "stay": "Custom duration and room arrangement",
+    "meal": "Breakfast and dinner (MAP), subject to confirmation",
+    "overview": "Combine two sacred cities in a flexible temple and riverfront itinerary. Confirm the exact overnight split, vehicle and transfers for your travel dates.",
+    "itinerary": [
+      "Arrive in Varanasi; check in and visit Dashashwamedh Ghat for the evening Ganga Aarti if timings permit.",
+      "Visit Kashi Vishwanath, Annapurna, Sankat Mochan and Tulsi Manas temples; explore BHU and Sarnath, including Dhamek Stupa when open.",
+      "Visit Ram Janmabhoomi, Hanuman Garhi, Kanak Bhawan and other temples according to access and local arrangements."
+    ],
+    "hotels": {
+      "Varanasi": [
+        "Dev Residency / Banaras Palace / Kanishka Inn",
+        "The Elegance / Tattva / The Triana",
+        "Quality Inn City Centre",
+        "AKS Palace"
+      ],
+      "Ayodhya": [
+        "Trayamb Inn by Asapian Hotels",
+        "The Regal Crown",
+        "Club House",
+        "The Eco Satva"
+      ]
+    },
+    "tiers": [
+      "3★ or similar"
+    ],
+    "rows": [],
+    "starting": "",
+    "cities": [
+      "varanasi",
+      "ayodhya"
+    ]
+  }
+]

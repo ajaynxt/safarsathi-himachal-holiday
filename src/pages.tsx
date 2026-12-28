@@ -14,6 +14,7 @@ import { META } from './data/seo';
 import { ChatPlan, HomeMap, MoodTrips, StateTrips } from './trips';
 import { HomeHeroPhotos, HOME_SLIDES } from './home-hero';
 import { RAJ_PAGES, RajasthanFeature } from './rajasthan';
+import { UP_PAGES, UpFeature } from './uttar-pradesh';
 import { RAJ_HOTEL_PAGES, RajasthanHotelFeature } from './rajasthan-hotels';
 import { PARTNER_HOTEL_PAGES, PartnerHotelFeature } from './partner-hotels';
 
@@ -95,7 +96,7 @@ function Home() {
     <MoodTrips />
     <HomeMap />
     <ChatPlan />
-    <RajasthanFeature />
+    <RajasthanFeature /><UpFeature compact />
     <section className="sec forest" id="plan"><div className="wrap split-text" id="budget-planner"><div><h2>Your Budget. Your Destinations. Your Perfect Holiday.</h2><p>From budget-friendly homestays to luxury hotels, private cabs to complete multi-destination tours, Safar Sathi customizes every journey according to your budget, comfort and travel preferences.</p><div className="actions"><a className="btn btn-main" href="/plan-my-trip/">Build a detailed plan</a></div></div>
       <ul className="lines">{[['100% customized tour planning', 'Choose your accommodation, vehicle, itinerary and dates.'], ['Hotels and homestays for every budget', 'Budget, Deluxe or Premium.'], ['Flexible private cab options', 'From a Dzire to a Tempo Traveller.'], ['Free travel consultation and quotation', 'Share your budget and we’ll recommend suitable options.']].map(([a, b]) => <li key={a}><div><b>{a}</b><span>{b}</span></div></li>)}</ul></div></section>
 
@@ -189,7 +190,7 @@ function India() {
     <Trust t={t.trust} />
     <section className="sec ivory"><div className="wrap"><div className="head"><h2>{t.stops.h2}</h2><p>{t.stops.p}</p></div><div className="stagger">{t.stops.items.map(([u, n, c], i) => <a key={n} href={u}><Img src={pics[i]} alt={n} sizes="(max-width:800px) 100vw, 50vw" /><div><h3>{n}</h3><p>{c}</p></div></a>)}</div></div></section>
     <section className="sec marigold"><div className="wrap"><div className="head"><h2>{t.route.h2}</h2><p>{t.route.p}</p></div><Days items={t.route.items} className="days-3" /></div></section>
-    <RajasthanFeature /><TourFaq t={t} /><Cta title={t.cta[0]} text={t.cta[1]} msg={waTour('India Tour Packages')} image={S + 'golden-temple.jpg'} /></>;
+    <RajasthanFeature /><UpFeature /><TourFaq t={t} /><Cta title={t.cta[0]} text={t.cta[1]} msg={waTour('India Tour Packages')} image={S + 'golden-temple.jpg'} /></>;
 }
 const SIX: [string, string, string][] = [['/honeymoon-packages/', 'Shimla Manali honeymoon package', 'Custom quotation'], ['/shimla-manali-package-from-mumbai/', 'Shimla Manali from Mumbai', '2 h 20 min flight'], ['/shimla-manali-package-from-bengaluru/', 'Shimla Manali from Bengaluru', '3 h 10 min flight'], ['/shimla-manali-package-from-ahmedabad/', 'Shimla Manali from Ahmedabad', '1 h 50 min flight'], ['/chandigarh-to-shimla-cab/', 'Chandigarh to Shimla cab', 'From ₹2,800'], ['/delhi-to-manali-cab/', 'Delhi to Manali cab', 'From ₹18 per km']];
 const SixLinks = ({ title, not }: { title: string; not?: string }) => <section className="sec ivory"><div className="wrap"><div className="head"><h2>{title}</h2></div><ul className="combo-list">{SIX.filter(x => x[0] !== not).map(([u, a, b]) => <li key={u}><a href={u}><b>{a}</b><span>{b}</span></a></li>)}<li><a href="/blog/"><b>Himachal travel blog</b><span>Months, roads, budget</span></a></li></ul></div></section>;
@@ -217,7 +218,7 @@ function Destinations() {
   const pic = Object.fromEntries(DEST.map(([id, , img, href]) => [id, [img, href]]));
   return <><section className="hero-mag"><div className="wrap"><Crumbs items={[['Destinations']]} /><h1>India Destinations: 10 Regions to Plan</h1><p className="lead">Use these notes to start planning. Share your dates, group size and pickup point to discuss a suitable route and quotation.</p><nav aria-label="Destinations on this page"><ul>{guides.map(g => <li key={g.id}><a href={`#${g.id}`}>{g.name}</a></li>)}</ul></nav></div></section>
     <div className="mag">{guides.map((g, i) => <section key={g.id} id={g.id}><div className="mag-pic" data-place={MAG_PLACE[g.id]} data-fx="0.7"><Img src={pic[g.id][0]} alt={g.name} eager={i === 0} sizes="(max-width:900px) 100vw, 58vw" /></div><div className="mag-text"><h2>{g.name}</h2><p className="lead">{g.p}</p><p><b>Ideas to discuss:</b> {g.ideas}</p><div className="actions"><WA msg={`Hello Safar Sathi, I would like to enquire about ${g.name}. Please help me plan a trip.`}>Enquire about {g.name}</WA>{pic[g.id][1].includes('#') ? null : <a className="btn btn-line" href={pic[g.id][1]}>See the full guide</a>}</div></div></section>)}</div>
-    <SixLinks title="Start from your city" />
+    <UpFeature compact /><SixLinks title="Start from your city" />
     <section className="sec ivory"><div className="wrap"><p className="notice"><b>Important:</b> These are general planning notes, not confirmed packages or live availability. Prices, vehicles, hotels, permits, route access and inclusions must be checked for your dates. A WhatsApp enquiry does not confirm a booking.</p></div></section></>;
 }
 
@@ -400,6 +401,7 @@ const Policy = ({ k }: { k: string }) => { const p = POLICIES[k]; return <articl
 export interface Page { body: () => ReactNode; theme?: string; hero?: string; heroSizes?: string; bar?: string }
 export const PAGES: Record<string, Page> = {
   ...RAJ_PAGES,
+  ...UP_PAGES,
   ...RAJ_HOTEL_PAGES,
   ...PARTNER_HOTEL_PAGES,
   '/': { body: Home, theme: 'over', hero: HOME_SLIDES[0].desktop, bar: '#enquiry' },

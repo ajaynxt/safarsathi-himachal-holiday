@@ -9,6 +9,7 @@ import './blog.css';
 import './rajasthan.css';
 import './rajasthan-hotels.css';
 import { HOTEL_RATES, indiaDay, isHotelQuoteValid } from './data/hotel-rates';
+import { UP_RATES, validUpRate } from './data/up-rates';
 import './trips.css';
 import type { Now } from './data/season';
 
@@ -67,6 +68,32 @@ if (document.querySelector('[data-hotel-rate]')) {
   setInterval(refreshHotelRates, 30_000);
 }
 
+// Expiring Uttar Pradesh public tariff; all static page fallbacks are request-only.
+const refreshUpRates = () => {
+ const start = document.querySelector<HTMLInputElement>('[data-up-start]')?.value || '';
+ const day = indiaDay();
+ $$<HTMLElement>('[data-up-rate]').forEach(el=>{
+  const n=UP_RATES[el.dataset.upRate || ''];
+  el.textContent=validUpRate(day,Number(el.dataset.upDays),start)&&typeof n==='number'?(el.dataset.upFrom?'From ':'')+'₹'+n.toLocaleString('en-IN')+(el.dataset.upFrom?' / adult':''):'Price on request';
+ });
+ const note=document.querySelector<HTMLElement>('[data-up-date-note]');
+ const row=document.querySelector<HTMLElement>('[data-up-rate]');
+ if(note&&row)note.textContent=validUpRate(day,Number(row.dataset.upDays),start)?'Eligible travel dates: 5 January–31 March 2027. Entire itinerary must fall within the tariff period. Peak and festival dates require confirmation.':'Selected dates are outside the tariff period or rates have expired. Please request a fresh quotation.';
+};
+if(document.querySelector('[data-up-rate]')){
+ refreshUpRates();
+ document.addEventListener('change',e=>{
+  const target=e.target as HTMLInputElement;
+  if(target.matches('[data-up-start],[data-up-enquiry-date]')){
+   const a=document.querySelector<HTMLInputElement>('[data-up-start]'),b=document.querySelector<HTMLInputElement>('[data-up-enquiry-date]');
+   if(a&&b){if(target===a)b.value=a.value;else a.value=b.value;}
+   refreshUpRates();
+  }
+ });
+ document.addEventListener('visibilitychange',refreshUpRates);
+ setInterval(refreshUpRates,30_000);
+}
+ 
 // Simple enquiry forms: every labelled field becomes one line of the WhatsApp message
 const today = new Date(); const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 $$<HTMLInputElement>('form[data-wa] input[type=date]').forEach(i => { i.min = iso(today); });
