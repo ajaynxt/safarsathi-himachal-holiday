@@ -13,6 +13,7 @@ import { FAQ_HIMACHAL, FAQ_HOME, FAQ_HONEYMOON, FAQ_SHIMLA_MANALI, LANDING, MORE
 import { META } from './data/seo';
 import { ChatPlan, HomeMap, MoodTrips, StateTrips } from './trips';
 import { HomeHeroPhotos, HOME_SLIDES } from './home-hero';
+import { RAJ_PAGES, RajasthanFeature } from './rajasthan';
 
 const S = '/images/scenery/', H = '/images/hotels/';
 const PlannerIsland = () => <div data-island="planner"><Planner /></div>;
@@ -58,7 +59,7 @@ const MAG_PLACE: Record<string, string> = { 'shimla-manali': 'shimla-manali', 's
 const DEST: [string, string, string, string][] = [
   ['shimla-manali', 'Shimla and Manali', S + 'solang-camera.jpg', '/shimla-manali-tour/'], ['spiti-valley', 'Spiti Valley', S + 'key-monastery.jpg', '/spiti-valley-tour/'],
   ['kashmir', 'Jammu and Kashmir', S + 'pahalgam-camera.jpg', '/kashmir-tour-packages/'], ['ladakh', 'Leh and Ladakh', S + 'nubra-camera.jpg', '/ladakh-tour-packages/'], ['kerala', 'Kerala', S + 'munnar-camera.jpg', '/kerala-tour-packages/'],
-  ['rajasthan', 'Rajasthan', S + 'rajasthan-camera.jpg', '/destinations/#rajasthan'], ['uttarakhand', 'Uttarakhand', S + 'uttarakhand-camera.jpg', '/destinations/#uttarakhand'],
+  ['rajasthan', 'Rajasthan', '/images/rajasthan/jaipur.webp', '/rajasthan-tour-packages/'], ['uttarakhand', 'Uttarakhand', S + 'uttarakhand-camera.jpg', '/destinations/#uttarakhand'],
   ['goa', 'Goa', S + 'goa-camera.jpg', '/destinations/#goa'], ['north-east-india', 'North East India', S + 'kaziranga-camera.jpg', '/destinations/#north-east-india'], ['delhi-ncr', 'Delhi and NCR', S + 'delhi-camera.jpg', '/destinations/#delhi-ncr'],
 ];
 
@@ -72,7 +73,7 @@ function ContactForm() {
   return <form className="panel-form" data-wa="Hello Safar Sathi, I have a travel enquiry."><label className="f">Your name<input name="Name" required autoComplete="name" /></label><label className="f">Phone number<input name="Phone" type="tel" required autoComplete="tel" pattern="[0-9+\s\-]{8,16}" title="Enter a valid phone number" /></label><label className="f">Destination<input name="Destination" placeholder="Shimla, Manali, Spiti…" /></label><label className="f">Travel date<input name="Travel date" type="date" /></label><label className="f">Travellers<input name="Travellers" type="number" min="1" max="60" defaultValue="2" /></label><label className="f wide">How can we help?<textarea name="Message" rows={3} /></label><button className="btn btn-main wide" type="submit"><Brand n="whatsapp" />Send on WhatsApp</button><p className="hint wide" data-status role="status">Opens WhatsApp with your message. An enquiry is not a booking.</p></form>;
 }
 
-const HERO_PLACES = ['Shimla and Manali', 'Shimla', 'Manali', 'Honeymoon in Himachal', 'Spiti Valley', 'Kasol and Parvati Valley', 'Dharamshala and Dalhousie', 'Kashmir', 'Ladakh', 'Kerala', 'Amritsar'];
+const HERO_PLACES = ['Shimla and Manali', 'Shimla', 'Manali', 'Honeymoon in Himachal', 'Spiti Valley', 'Kasol and Parvati Valley', 'Dharamshala and Dalhousie', 'Kashmir', 'Ladakh', 'Kerala', 'Amritsar', 'Rajasthan', 'Jaipur', 'Udaipur', 'Jodhpur', 'Jaisalmer'];
 const HERO_BUDGETS = ['Under ₹10,000', '₹10,000 to ₹20,000', '₹20,000 to ₹35,000', '₹35,000 to ₹50,000', '₹50,000 to ₹1,00,000', 'Above ₹1,00,000'];
 function Choice({ label, name, options, other, hint }: { label: string; name: string; options: string[]; other: string; hint: string }) {
   return <div className="f choice"><label htmlFor={`h-${name}`}>{label}</label><select id={`h-${name}`} name={name} required defaultValue="" data-other><option value="" disabled>{hint}</option>{options.map(o => <option key={o}>{o}</option>)}<option value="other">{other}</option></select><input name={name} aria-label={`${label} Type your own`} placeholder={other} maxLength={60} hidden disabled /></div>;
@@ -92,6 +93,7 @@ function Home() {
     <MoodTrips />
     <HomeMap />
     <ChatPlan />
+    <RajasthanFeature />
     <section className="sec forest" id="plan"><div className="wrap split-text" id="budget-planner"><div><h2>Your Budget. Your Destinations. Your Perfect Holiday.</h2><p>From budget-friendly homestays to luxury hotels, private cabs to complete multi-destination tours, Safar Sathi customizes every journey according to your budget, comfort and travel preferences.</p><div className="actions"><a className="btn btn-main" href="/plan-my-trip/">Build a detailed plan</a></div></div>
       <ul className="lines">{[['100% customized tour planning', 'Choose your accommodation, vehicle, itinerary and dates.'], ['Hotels and homestays for every budget', 'Budget, Deluxe or Premium.'], ['Flexible private cab options', 'From a Dzire to a Tempo Traveller.'], ['Free travel consultation and quotation', 'Share your budget and we’ll recommend suitable options.']].map(([a, b]) => <li key={a}><div><b>{a}</b><span>{b}</span></div></li>)}</ul></div></section>
 
@@ -185,7 +187,7 @@ function India() {
     <Trust t={t.trust} />
     <section className="sec ivory"><div className="wrap"><div className="head"><h2>{t.stops.h2}</h2><p>{t.stops.p}</p></div><div className="stagger">{t.stops.items.map(([u, n, c], i) => <a key={n} href={u}><Img src={pics[i]} alt={n} sizes="(max-width:800px) 100vw, 50vw" /><div><h3>{n}</h3><p>{c}</p></div></a>)}</div></div></section>
     <section className="sec marigold"><div className="wrap"><div className="head"><h2>{t.route.h2}</h2><p>{t.route.p}</p></div><Days items={t.route.items} className="days-3" /></div></section>
-    <TourFaq t={t} /><Cta title={t.cta[0]} text={t.cta[1]} msg={waTour('India Tour Packages')} image={S + 'golden-temple.jpg'} /></>;
+    <RajasthanFeature /><TourFaq t={t} /><Cta title={t.cta[0]} text={t.cta[1]} msg={waTour('India Tour Packages')} image={S + 'golden-temple.jpg'} /></>;
 }
 const SIX: [string, string, string][] = [['/honeymoon-packages/', 'Shimla Manali honeymoon package', 'Custom quotation'], ['/shimla-manali-package-from-mumbai/', 'Shimla Manali from Mumbai', '2 h 20 min flight'], ['/shimla-manali-package-from-bengaluru/', 'Shimla Manali from Bengaluru', '3 h 10 min flight'], ['/shimla-manali-package-from-ahmedabad/', 'Shimla Manali from Ahmedabad', '1 h 50 min flight'], ['/chandigarh-to-shimla-cab/', 'Chandigarh to Shimla cab', 'From ₹2,800'], ['/delhi-to-manali-cab/', 'Delhi to Manali cab', 'From ₹18 per km']];
 const SixLinks = ({ title, not }: { title: string; not?: string }) => <section className="sec ivory"><div className="wrap"><div className="head"><h2>{title}</h2></div><ul className="combo-list">{SIX.filter(x => x[0] !== not).map(([u, a, b]) => <li key={u}><a href={u}><b>{a}</b><span>{b}</span></a></li>)}<li><a href="/blog/"><b>Himachal travel blog</b><span>Months, roads, budget</span></a></li></ul></div></section>;
@@ -280,7 +282,7 @@ function CityTaxi({ city }: { city: string }) {
 function Honeymoon() {
   return <><section className="hero-rose"><div className="wrap"><div><Crumbs items={[['Honeymoon packages']]} /><h1>Customized Shimla Manali Honeymoon Packages</h1><p className="lead">A little more romance in the mountains: a scenic room, your own taxi and evenings arranged for two.</p><div className="actions"><WA msg="Hello Safar Sathi, please share options for a private Himachal honeymoon." className="btn btn-main">Plan our honeymoon</WA><Call className="btn btn-line" /><a className="btn btn-line" href="/plan-my-trip/?package=manali-shimla-honeymoon">Build it ourselves</a></div></div><div className="rose-pics"><Img src={H + 'shimla/shimla_12.jpeg'} alt="Terrace table looking over the hills near Shimla" eager sizes="(max-width:900px) 60vw, 30vw" /><Img src={S + 'shimla-night.jpg'} alt="Shimla lights in the evening mist" sizes="(max-width:900px) 45vw, 22vw" /></div></div></section>
     <Answer>Plan a 5-night, 6-day Shimla Manali honeymoon or a shorter 2-night, 3-day Shimla getaway. Select your stay, private taxi, meals and romantic extras. Your dates and preferences determine the final quotation.</Answer>
-    <Season place="shimla-manali" />
+    <Season place="shimla-manali" /><RajasthanFeature honeymoon />
     <section className="sec ivory"><div className="wrap"><div className="head"><h2>Trips for two</h2><p>Each couple gets a personalized quotation for their dates and preferences.</p></div><Offers list={OFFERS.filter(o => o.unit === 'couple')} /><RateNote /></div></section>
     <section className="sec champagne"><div className="wrap"><div className="head"><h2>Honeymoon Package Options</h2></div><PriceTable name="Himachal honeymoon package" listed={CATS([['Shimla Romantic Getaway', '2 nights 3 days with optional meals and taxi', null], ['Shimla Manali Couple Tour', '5 nights 6 days with hotel, taxi and meals as selected', null]])} /><RateNote /><InOut yes={COUPLE_IN} no={COUPLE_OUT} /></div></section>
     <section className="sec pine"><div className="wrap"><div className="head"><h2>Six days for two</h2><p>The listed Shimla and Manali plan, day by day.</p></div><Days items={plans[0].days.map(([d, t, x]) => `${d}: ${t}. ${x}`)} className="days-2" /></div></section>
@@ -395,6 +397,7 @@ const Policy = ({ k }: { k: string }) => { const p = POLICIES[k]; return <articl
 
 export interface Page { body: () => ReactNode; theme?: string; hero?: string; heroSizes?: string; bar?: string }
 export const PAGES: Record<string, Page> = {
+  ...RAJ_PAGES,
   '/': { body: Home, theme: 'over', hero: HOME_SLIDES[0].desktop, bar: '#enquiry' },
   '/himachal-tour-packages/': { body: Himachal, theme: 'over t-himachal', hero: S + 'sangla-snow.jpg' },
   '/shimla-manali-tour/': { body: ShimlaManali, theme: 't-shimla' },

@@ -11,6 +11,7 @@ order: 4
 days: 3
 route: Shimla (2) > 16 Kufri > 16 Shimla
 rate: 6000
+rateUnit: per person, 3 sharing
 rateNote: per person, 3 people sharing one room, Shimla only
 best: All year. December to February is coldest.
 image: /images/scenery/shimla-ridge.jpg

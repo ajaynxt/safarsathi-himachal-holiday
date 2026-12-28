@@ -1,5 +1,6 @@
 import { marked } from 'marked';
-import { GEO, HOMES } from './data/geo';
+import rajasthan from './content/rajasthan.json';
+import { GEO, HOMES, roadKm } from './data/geo';
 import { META, type Meta } from './data/seo';
 import { BUSINESS, inr, wa } from './data/site';
 import { Brand, Call, Crumbs, Cta, Days, Faqs, Icon, Img, WA } from './ui';
@@ -7,7 +8,7 @@ import { Brand, Call, Crumbs, Cta, Days, Faqs, Icon, Img, WA } from './ui';
 // Every .md file in content/trips is a trip. Saving a new file there is enough: its page, the cards on the home page, the moods,
 // the map, the list of all trips, search data and sitemap all read this list. A file with "page:" is only a card for a page that already exists.
 export interface Stop { name: string; nights: number; km: number }
-export interface Trip { slug: string; url: string; own: boolean; title: string; card: string; metaTitle: string; h1: string; description: string; keyword: string; state: string; moods: string[]; order: number; days: number; nights: number; stops: Stop[]; km: number; rate: number | null; rateNote: string; best: string; image: string; alt: string; updated: string; answer: string; plan: string[]; html: string; faqs: [string, string][] }
+export interface Trip { slug: string; url: string; own: boolean; title: string; card: string; metaTitle: string; h1: string; description: string; keyword: string; state: string; moods: string[]; order: number; days: number; nights: number; stops: Stop[]; km: number; rate: number | null; rateUnit: string; rateNote: string; best: string; image: string; alt: string; updated: string; answer: string; plan: string[]; html: string; faqs: [string, string][] }
 const files = import.meta.glob('../content/trips/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 const STATES = ['Himachal', 'Kashmir', 'Ladakh', 'Uttarakhand', 'Rajasthan', 'Goa', 'Kerala'];
 function read(path: string, raw: string): Trip {
@@ -19,11 +20,15 @@ function read(path: string, raw: string): Trip {
   const days = Number(f.days), nights = stops.reduce((a, s) => a + s.nights, 0); if (nights !== days - 1) throw new Error(`Trip ${slug}: ${days} days need ${days - 1} nights, the route has ${nights}`);
   const [main, qs = ''] = m[2].split(/^## Questions\n/m), plan = [...main.matchAll(/^- (Day \d+: .*)$/gm)].map(x => x[1]), [answer, ...rest] = main.replace(/^## Day by day\n[\s\S]*?(?=^## )/m, '').trim().split('\n\n');
   if (own && plan.length !== days) throw new Error(`Trip ${slug}: ${days} days, but ${plan.length} in the day plan`);
-  return { slug, own, url: f.page ?? `/trips/${slug}/`, title: f.title, card: f.card, metaTitle: f.metaTitle, h1: f.h1, description: f.description, keyword: f.keyword, state: f.state, moods: f.moods.split(',').map(x => x.trim()), order: Number(f.order ?? 99), days, nights, stops, km: stops.reduce((a, s) => a + s.km, 0), rate: f.rate ? Number(f.rate) : null, rateNote: f.rateNote ?? 'per person', best: f.best, image: f.image, alt: f.alt, updated: f.updated, answer, plan,
+  return { slug, own, url: f.page ?? `/trips/${slug}/`, title: f.title, card: f.card, metaTitle: f.metaTitle, h1: f.h1, description: f.description, keyword: f.keyword, state: f.state, moods: f.moods.split(',').map(x => x.trim()), order: Number(f.order ?? 99), days, nights, stops, km: stops.reduce((a, s) => a + s.km, 0), rate: f.rate ? Number(f.rate) : null, rateUnit: f.rateUnit ?? 'per person', rateNote: f.rateNote ?? 'per person', best: f.best, image: f.image, alt: f.alt, updated: f.updated, answer, plan,
     html: (marked.parse(rest.join('\n\n'), { async: false }) as string), faqs: qs.split(/^### /m).slice(1).map(x => { const i = x.indexOf('\n'); return [x.slice(0, i).trim(), x.slice(i).trim().replace(/\s+/g, ' ')] as [string, string]; }) };
 }
 const rank = (s: string) => STATES.includes(s) ? STATES.indexOf(s) : 99;
-export const TRIPS: Trip[] = Object.entries(files).map(([p, r]) => read(p, r)).sort((a, b) => rank(a.state) - rank(b.state) || a.order - b.order || a.slug.localeCompare(b.slug));
+// Rajasthan tours keep their own pages and rates in content/rajasthan.json. The ones named here also join the cards, moods and map.
+const RAJ: [string, string][] = [['SH-01', 'Heritage, Weekend, Family'], ['SH-02', 'Slow, Weekend, Honeymoon'], ['SH-03', 'Pilgrimage, Heritage, Family'], ['SH-08', 'Adventure, Friends, Heritage'], ['SH-12', 'Heritage, Family'], ['SH-14', 'Heritage, Adventure'], ['HM-02', 'Honeymoon, Slow'], ['HM-03', 'Honeymoon, Heritage'], ['SH-06', 'Heritage, Slow'], ['SH-05', 'Adventure, Family'], ['SH-10', 'Heritage, Family'], ['SH-17', 'Heritage, Friends']];
+const rajTrips = (): Trip[] => RAJ.map(([id, moods], i) => { const p = rajasthan.tours.find(x => x.id === id); if (!p?.days) throw new Error(`Rajasthan tour ${id} is missing or has no day count`); const names = p.route.map(x => [x.destination, x.nights] as [string, number]); if (p.drop !== names.at(-1)![0]) names.push([p.drop, 0]); const stops = names.map(([name, nights], j) => ({ name, nights, km: j ? roadKm(names[j - 1][0], name) : 0 }));
+  return { slug: p.slug, own: false, url: `/rajasthan-tour-packages/${p.slug}/`, title: p.title, card: p.summary, metaTitle: '', h1: '', description: '', keyword: '', state: 'Rajasthan', moods: moods.split(', '), order: i, days: p.days, nights: p.nights, stops, km: stops.reduce((a, s) => a + s.km, 0), rate: p.start, rateUnit: p.honeymoon ? 'per couple' : 'per person, group of 6', rateNote: '', best: 'October to March', image: p.photo, alt: `${p.title}: ${p.route.map(x => x.destination).join(', ')}`, updated: '', answer: '', plan: [], html: '', faqs: [] }; });
+export const TRIPS: Trip[] = [...Object.entries(files).map(([p, r]) => read(p, r)), ...rajTrips()].sort((a, b) => rank(a.state) - rank(b.state) || a.order - b.order || a.slug.localeCompare(b.slug));
 const states = [...new Set(TRIPS.map(t => t.state))];
 const MAP_IMG = '/images/map/himalaya.webp', ALL: [string, string] = ['All trips', '/trips/'];
 export const TRIP_META: Record<string, Meta> = {
@@ -34,7 +39,7 @@ Object.assign(META, TRIP_META);
 
 const long = (t: Trip) => t.nights ? `${t.nights} nights, ${t.days} days` : `${t.days} days`;
 const nightStops = (t: Trip) => t.stops.filter(s => s.nights).map(s => s.name).filter((x, i, a) => a.indexOf(x) === i);
-const Rate = ({ t }: { t: Trip }) => t.rate === null ? <span className="t-rate">Rate for your dates</span> : <span className="t-rate"><b>From {inr(t.rate)}</b> per person</span>;
+const Rate = ({ t }: { t: Trip }) => t.rate === null ? <span className="t-rate">Rate for your dates</span> : <span className="t-rate"><b>From {inr(t.rate)}</b> {t.rateUnit}</span>;
 const lon = (x: number) => (x - 72.5) / 9 * 1800, lat = (y: number) => (36 - y) / 7.5 * 1500;
 // A trip without its own photo shows its piece of our map with the route on it. A photo of another place is never used.
 function RoutePic({ t }: { t: Trip }) {
@@ -50,7 +55,7 @@ const Card = ({ t, group, H = 'h3' }: { t: Trip; group?: boolean; H?: 'h2' | 'h3
 /** Home page: one line of small cards. A state button brings its trips into view, and the line moves on by itself until someone touches it. */
 export const StateTrips = () => <section className="sec ivory" id="trips"><div className="wrap"><div className="head"><h2>Choose a state, see its trips</h2><p>Pick a state or drag the cards. Each trip opens on its own page with the day plan, route and details.</p></div>
   <div className="t-bar"><div className="filter" role="group" aria-label="Go to a state" data-states>{states.map((s, i) => <button type="button" key={s} data-value={s} aria-pressed={i === 0}>{s}</button>)}</div><button type="button" className="t-play" data-roll hidden aria-pressed="true"><span>Pause</span></button></div>
-  <div className="t-rail" tabIndex={0} role="region" aria-label="Trips by state, scroll sideways">{TRIPS.map(t => <Card key={t.slug} t={t} />)}</div>
+  <div className="t-rail" tabIndex={0} role="region" aria-label="Trips by state, scroll sideways">{states.flatMap(s => TRIPS.filter(t => t.state === s).slice(0, 8)).map(t => <Card key={t.slug} t={t} />)}</div>
   <div className="actions"><a className="btn btn-green" href="/trips/">See all {TRIPS.length} trips</a><WA className="btn btn-line" msg="Hello Safar Sathi, I would like a trip that is not on your website. Please help me plan it.">Ask for another place</WA></div><p className="fine">Not sure where to go? <a href="/destinations/">Read short notes on ten regions of India</a>.</p></div></section>;
 
 const S = '/images/scenery/', T = '/images/travel-hero/';
@@ -61,7 +66,8 @@ const MOODS: [string, string, string, string, string][] = [
   ['Friends', 'A loud car full of friends', 'Shared rooms, long evenings and a budget that everybody can manage.', S + 'goa-camera.jpg', 'Sunset over the sea at Colva Beach in Goa'],
   ['Adventure', 'Something harder', 'High roads, thin air and villages at the end of them. Best with a few spare days.', S + 'key-monastery.jpg', 'Key Monastery against the mountains of Spiti Valley'],
   ['Slow', 'Nowhere to be', 'Forest walks, river sounds and two nights where others stay one.', S + 'sangla-snow.jpg', 'Snow on the mountains above Sangla in Kinnaur'],
-  ['Pilgrimage', 'A journey for darshan', 'Unhurried temple visits, with the quieter hours kept for elders.', S + 'uttarakhand-camera.jpg', 'A mountain lake in Uttarakhand'],
+  ['Pilgrimage', 'A journey for darshan', 'Unhurried temple visits, with the quieter hours kept for elders.', '/images/rajasthan/pushkar.webp', 'Pushkar lake and its ghats in Rajasthan'],
+  ['Heritage', 'Forts and old cities', 'Palaces in the morning, bazaars in the evening. Cooler months are far more comfortable.', '/images/rajasthan/jodhpur.webp', 'Jodhpur in Rajasthan'],
   ['Weekend', 'Only two nights free', 'Close to Chandigarh, with more time out of the car than in it.', S + 'shimla-hills.jpg', 'Shimla town on forested hills'],
 ];
 /** Home page: the mood is the button, and one picture with its trips answers it. */

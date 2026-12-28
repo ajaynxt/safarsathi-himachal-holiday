@@ -6,6 +6,7 @@ import './motion.css';
 import './season.css';
 import './seo.css';
 import './blog.css';
+import './rajasthan.css';
 import './trips.css';
 import type { Now } from './data/season';
 

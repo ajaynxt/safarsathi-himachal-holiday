@@ -49,7 +49,8 @@ GitHub Pages must have its source set to "GitHub Actions" (Settings > Pages). Un
 Every trip is one file in `content/trips`. Copy one, rename it (the file name becomes the address, `/trips/<name>/`) and change the lines at the top. The home page cards, moods, map, `/trips/` list, search data and sitemap update by themselves.
 
 - `route: Chandigarh > 115 Shimla (2) > 16 Kufri` means kilometres from the stop before, the place, and the nights there. The nights must be one less than `days`.
-- `rate:` stays empty for "Rate for your dates". Write a number only when the rate is confirmed, and say what it covers in `rateNote`.
+- `rate:` stays empty for "Rate for your dates". Write a number only when the rate is confirmed, and say what it covers in `rateNote` and, for the card, `rateUnit`.
+- Rajasthan tours come from `src/content/rajasthan.json`. The list `RAJ` in `src/trips.tsx` chooses which of them join the cards, moods and map.
 - `image:` a photo of that same place, in `public/images`. When it is empty the card shows the route on our map.
 - `page:` makes a card for a page that already exists, without a new page.
 - A place that the map does not know yet needs one line in `src/data/geo.ts`: its latitude and longitude.
