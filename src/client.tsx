@@ -10,6 +10,7 @@ import './rajasthan.css';
 import './rajasthan-hotels.css';
 import { HOTEL_RATES, indiaDay, isHotelQuoteValid } from './data/hotel-rates';
 import { UP_RATES, validUpRate } from './data/up-rates';
+import { COAST_RATES, coastRateValid } from './data/coastal-rates';
 import './trips.css';
 import type { Now } from './data/season';
 
@@ -94,6 +95,34 @@ if(document.querySelector('[data-up-rate]')){
  setInterval(refreshUpRates,30_000);
 }
  
+// Time-limited coast and island tour tariffs. Static HTML never discloses an expired rate.
+function refreshCoastRates(){
+ const date=document.querySelector<HTMLInputElement>('[data-coast-start]')?.value||'';
+ const day=indiaDay();
+ $$<HTMLElement>('[data-coast-rate]').forEach(el=>{
+  const n=COAST_RATES[el.dataset.coastRate||''];
+  const valid=coastRateValid(el.dataset.coastRegion||'',day,Number(el.dataset.coastDays),date);
+  el.textContent=valid&&typeof n==='number'?(el.dataset.coastFrom?'From ':'')+'₹'+n.toLocaleString('en-IN')+(el.dataset.coastFrom?(el.dataset.coastCouple?' / couple':' / adult'):''):'Price on request';
+ });
+ const note=document.querySelector<HTMLElement>('[data-coast-note]'), row=document.querySelector<HTMLElement>('[data-coast-rate]');
+ if(note&&row){
+  const r=row.dataset.coastRegion||'',ok=coastRateValid(r,day,Number(row.dataset.coastDays),date);
+  note.textContent=ok?(r==='goa'?'Regular tariff: 6 Jan–31 May and 1 Oct–19 Dec 2027. Peak dates, 11–14 Feb, monsoon and year-end on request; weekend surcharges may apply.':'Valid for complete trips 16 Jan–30 Apr 2027, subject to ferry and hotel availability.'):'Selected dates are outside the current tariff period, or rates have expired. Ask for a fresh quotation.';
+ }
+}
+if(document.querySelector('[data-coast-rate]')){
+ refreshCoastRates();
+ document.addEventListener('change',e=>{
+  const el=e.target as HTMLInputElement;
+  if(el.matches('[data-coast-start],[data-coast-enquiry-date]')){
+   const a=document.querySelector<HTMLInputElement>('[data-coast-start]'),b=document.querySelector<HTMLInputElement>('[data-coast-enquiry-date]');
+   if(a&&b){if(el===a)b.value=a.value;else a.value=b.value;}
+   refreshCoastRates();
+  }
+ });
+ document.addEventListener('visibilitychange',refreshCoastRates);
+ setInterval(refreshCoastRates,30_000);
+}
 // Simple enquiry forms: every labelled field becomes one line of the WhatsApp message
 const today = new Date(); const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 $$<HTMLInputElement>('form[data-wa] input[type=date]').forEach(i => { i.min = iso(today); });

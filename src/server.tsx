@@ -8,9 +8,10 @@ import { TRIP_PAGES, TRIPS, type Trip } from './trips';
 import { HOME_SLIDES } from './home-hero';
 import { RAJ_META, rajTripSchema } from './rajasthan';
 import { UP_META, upTripSchema } from './uttar-pradesh';
+import { COAST_META, coastSchema } from './coastal';
 import { RAJ_HOTEL_META, rajHotelSchema } from './rajasthan-hotels';
 import { PARTNER_HOTEL_META, partnerHotelSchema } from './partner-hotels';
-Object.assign(META, UP_META, RAJ_META, RAJ_HOTEL_META, PARTNER_HOTEL_META);
+Object.assign(META, COAST_META, UP_META, RAJ_META, RAJ_HOTEL_META, PARTNER_HOTEL_META);
 import { HOW_TO, PAGES as SITE_PAGES } from './pages';
 import { ActionBar, Footer, Nav, phoneSizes, setImages, Sheet, shown, srcset } from './ui';
 
@@ -38,6 +39,7 @@ const tripList = (name: string) => ({ '@type': 'ItemList', name, numberOfItems: 
 function extra(route: string, url: string): object[] {
   const partnerStay = partnerHotelSchema(route, SITE); if (partnerStay.length) return partnerStay;
   const stay = rajHotelSchema(route, SITE); if (stay.length) return stay;
+  const coast = coastSchema(route, SITE); if (coast.length) return coast;
   const up = upTripSchema(route, SITE); if (up.length) return up;
   const rajasthan = rajTripSchema(route, SITE); if (rajasthan.length) return rajasthan;
   const post = POSTS.find(p => p.url === route), editor = { '@type': 'Organization', '@id': `${SITE}/#travelagency`, name: 'Safar Sathi, Shimla', url: `${SITE}/about/#editorial` };
