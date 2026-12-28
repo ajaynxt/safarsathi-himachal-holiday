@@ -27,3 +27,9 @@ for(const p of ['/','/himachal-tour-packages/','/shimla-manali-tour/','/honeymoo
  const html=readFileSync('dist'+p+'index.html','utf8');assert(!/₹(?:32,500|9,500|12,000)/.test(html),'Old package rate on '+p);
 }
 console.log('Customized package pricing and separate Shimla group rate validated');
+
+// Customer-facing copy must not expose internal sales language or legacy mixed-language labels.
+const aboutCopy=readFileSync('dist/about/index.html','utf8');
+assert(aboutCopy.includes('Vehicle Categories')&&aboutCopy.includes('Accommodation Options')&&aboutCopy.includes('Trip Duration'),'Professional About categories missing');
+for(const p of ['/','/about/','/himachal-tour-packages/','/shimla-manali-tour/','/honeymoon-packages/']){const html=readFileSync('dist'+p+'index.html','utf8');assert(!/Koi lead khona nahi hai|Gaadi category|Kam budget:|Rate date ke hisab se confirm hoga|Kya milega \(included\)|Kya nahi milega \(not included\)/i.test(html),'Legacy customer-facing copy on '+p);}
+console.log('Professional customer-facing wording validated');

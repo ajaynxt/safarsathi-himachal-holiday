@@ -65,7 +65,7 @@ export function Footer({ about }: { about: string }) {
       <div className="foot-act"><WA msg={`Hello Safar Sathi, I would like to enquire about: ${about}.`}>WhatsApp</WA><Call className="btn btn-main">Call now</Call><a className="btn btn-glass" href={BUSINESS.directions} target="_blank" rel="noopener noreferrer"><Brand n="maps" />Get directions</a><a className="btn btn-glass" href={BUSINESS.maps} target="_blank" rel="noopener noreferrer"><Brand n="google" />Read Google reviews</a><a className="btn btn-glass" href={BUSINESS.writeReview} target="_blank" rel="noopener noreferrer"><Brand n="google" />Write a review</a></div></div>
     <div className="foot-top">
       <div><a className="foot-logo" href="/"><img src="/images/logo.png" srcSet={srcset('/images/logo.png') || undefined} sizes="150px" alt="Safar Sathi" width="150" height="75" loading="lazy" /></a>
-        <p>Safar Sathi, Shimla (safarsathi.in) is a travel agency run by Ajay. Budget Me Premium: hotel, gaadi, tour aur time, sab customized.</p>
+        <p>Safar Sathi, Shimla (safarsathi.in) is a travel agency run by Ajay. Budget Me Premium: customized accommodation, transport, itineraries and dates.</p>
         <p className="foot-addr"><Icon n="pin" />{BUSINESS.address}</p></div>
       {NAV.map(([t, items]) => <nav key={t} aria-label={`${t} pages`}><h2>{t}</h2><ul>{items.map(([h, n]) => <li key={h}><a href={h}>{n}</a></li>)}</ul></nav>)}
       <nav aria-label="More pages"><h2>More</h2><ul>{MORE.map(([h, n]) => <li key={h}><a href={h}>{n}</a></li>)}</ul></nav>
@@ -96,7 +96,7 @@ export function Cta({ title, text, msg, image, label = 'Get a travel quote', pla
 }
 
 // The date sits under every price. Change it in data/seo.ts whenever rates are checked again.
-export const RateNote = ({ className = 'fine' }: { className?: string }) => <p className={`rate-note ${className}`}>Advertised starting rates are indicative. Your final rate is confirmed for your dates and requirements. <b>Budget kam hai to bhi baat karo, plan budget me ban jayega.</b></p>;
+export const RateNote = ({ className = 'fine' }: { className?: string }) => <p className={`rate-note ${className}`}>Advertised starting rates are indicative. Your final rate is confirmed for your dates and requirements. <b>Share your budget for a personalized quotation.</b></p>;
 // A tappable outline of the route, drawn from real coordinates. Google Maps opens the live road map.
 export function RouteMap({ stops, title }: { stops: [string, number, number, string][]; title: string }) {
   const la = stops.map(x => x[1]), lo = stops.map(x => x[2]), k = Math.cos((Math.max(...la) + Math.min(...la)) / 2 * Math.PI / 180);
