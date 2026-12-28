@@ -6,6 +6,7 @@ import './motion.css';
 import './season.css';
 import './seo.css';
 import './blog.css';
+import './rajasthan.css';
 import type { Now } from './data/season';
 
 const $$ = <T extends Element>(s: string, r: ParentNode = document) => Array.from(r.querySelectorAll<T>(s));
