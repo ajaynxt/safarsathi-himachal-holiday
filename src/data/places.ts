@@ -11,11 +11,18 @@ export const PLACES: Record<string, string[]> = {
   'Sirmaur district': ['Nahan', 'Renuka Ji', 'Paonta Sahib', 'Haripurdhar', 'Churdhar', 'Rajgarh'],
   'Bilaspur, Hamirpur and Una': ['Bilaspur', 'Naina Devi', 'Sujanpur Tira', 'Nadaun', 'Deotsidh', 'Chintpurni'],
   'Jammu, Kashmir and Ladakh': ['Srinagar', 'Gulmarg', 'Pahalgam', 'Sonamarg', 'Leh', 'Nubra Valley', 'Pangong Lake', 'Kargil'],
-  'Punjab, Chandigarh and Delhi': ['Amritsar', 'Chandigarh', 'Delhi'],
+  'Punjab, Chandigarh and Delhi NCR': ['Amritsar', 'Ludhiana', 'Jalandhar', 'Patiala', 'Bathinda', 'Chandigarh', 'Delhi', 'Gurugram', 'Noida', 'Ghaziabad', 'Faridabad', 'Ambala'],
   'Uttarakhand': ['Mussoorie', 'Rishikesh', 'Haridwar', 'Nainital', 'Auli', 'Dehradun'],
-  'Rajasthan': ['Jaipur', 'Udaipur', 'Jodhpur', 'Jaisalmer', 'Pushkar', 'Ajmer'],
-  'Kerala and Goa': ['Kochi', 'Munnar', 'Thekkady', 'Alleppey', 'North Goa', 'South Goa'],
+  'Rajasthan': ['Jaipur', 'Udaipur', 'Jodhpur', 'Jaisalmer', 'Bikaner', 'Chittorgarh', 'Pushkar', 'Ajmer', 'Mount Abu', 'Abu Road', 'Kumbhalgarh', 'Ranthambore', 'Sam Sand Dunes'],
+  'Kerala': ['Kochi', 'Munnar', 'Thekkady', 'Alleppey', 'Thiruvananthapuram'],
+  'Goa': ['Goa', 'North Goa', 'South Goa', 'Panaji', 'Calangute', 'Candolim', 'Baga', 'Anjuna', 'Vagator', 'Old Goa', 'Dudhsagar', 'Grand Island', 'Dabolim', 'Mopa', 'Madgaon', 'Thivim'],
+  'Uttar Pradesh': ['Varanasi', 'Sarnath', 'Ayodhya', 'Prayagraj', 'Agra', 'Kushinagar', 'Lucknow', 'Kanpur', 'Mathura', 'Vrindavan', 'Gorakhpur'],
+  'Bihar': ['Bodhgaya', 'Patna', 'Rajgir', 'Nalanda'],
+  'Andaman & Nicobar Islands': ['Port Blair (Sri Vijaya Puram)', 'Havelock (Swaraj Dweep)', 'Neil Island (Shaheed Dweep)', 'Ross Island (Netaji Subhas Chandra Bose Dweep)', 'North Bay'],
+  'Odisha': ['Bhubaneswar', 'Puri', 'Konark', 'Chilika Lake (Satapada)', 'Gopalpur'],
+  'Other major Indian cities': ['Mumbai', 'Pune', 'Ahmedabad', 'Surat', 'Vadodara', 'Rajkot', 'Bengaluru', 'Mysuru', 'Hyderabad', 'Chennai', 'Coimbatore', 'Madurai', 'Kolkata', 'Guwahati', 'Siliguri', 'Indore', 'Bhopal', 'Nagpur', 'Nashik', 'Raipur', 'Ranchi', 'Visakhapatnam'],
 };
+export const DESTINATION_NAMES = [...new Set(Object.values(PLACES).flat())].sort((a, b) => a.localeCompare(b));
 export const REGION_OF: Record<string, string> = Object.fromEntries(Object.entries(PLACES).flatMap(([r, l]) => l.map(p => [p, r])));
 
 export const COMBOS: { id: string; name: string; length: 'Short' | 'Medium' | 'Long'; stops: [string, number][]; seasonal?: boolean }[] = [

@@ -3,7 +3,7 @@ import tours from './content/tours.json';
 import guides from './content/destinations.json';
 import { FAQS } from './data/faqs';
 import { plans } from './data/plans';
-import { COMBOS } from './data/places';
+import { COMBOS, DESTINATION_NAMES } from './data/places';
 import { BUSINESS, HOTELS, HotelKey, inr, Offer, OFFERS, TAXI, wa } from './data/site';
 import { FareFinder } from './islands/FareFinder';
 import { Planner } from './islands/Planner';
@@ -83,7 +83,7 @@ function Choice({ label, name, options, other, hint }: { label: string; name: st
   return <div className="f choice"><label htmlFor={`h-${name}`}>{label}</label><select id={`h-${name}`} name={name} required defaultValue="" data-other><option value="" disabled>{hint}</option>{options.map(o => <option key={o}>{o}</option>)}<option value="other">{other}</option></select><input name={name} aria-label={`${label} Type your own`} placeholder={other} maxLength={60} hidden disabled /></div>;
 }
 // Three questions only. Everything else is asked on WhatsApp.
-const HeroForm = () => <form className="hero-form glass" id="enquiry" data-wa="Hello Safar Sathi, I would like to plan a tour." data-to="917807456070" aria-label="Tour enquiry"><label className="f">Your name<input name="Name" required autoComplete="name" maxLength={60} placeholder="Your name" /></label><Choice label="Where do you want to travel?" name="Destination" options={HERO_PLACES} other="Another place" hint="Choose a place" /><Choice label="Your budget" name="Budget" options={HERO_BUDGETS} other="My own amount" hint="Choose a budget" /><button className="btn btn-main" type="submit"><Brand n="whatsapp" />Send Enquiry on WhatsApp</button><p className="hint" data-status role="status">Share your budget for a personalized itinerary.</p></form>;
+const HeroForm = () => <form className="hero-form glass" id="enquiry" data-wa="Hello Safar Sathi, I would like to plan a tour." data-to="917807456070" aria-label="Tour enquiry"><label className="f">Your name<input name="Name" required autoComplete="name" maxLength={60} placeholder="Your name" /></label><label className="f">Where do you want to travel?<input name="Destination" required list="hero-destinations" placeholder="Search any city or state" autoComplete="off" maxLength={60} /><datalist id="hero-destinations">{[...new Set([...HERO_PLACES, ...DESTINATION_NAMES])].map(o => <option key={o} value={o} />)}</datalist></label><Choice label="Your budget" name="Budget" options={HERO_BUDGETS} other="My own amount" hint="Choose a budget" /><button className="btn btn-main" type="submit"><Brand n="whatsapp" />Send Enquiry on WhatsApp</button><p className="hint" data-status role="status">Share your budget for a personalized itinerary.</p></form>;
 
 function Home() {
   return <>

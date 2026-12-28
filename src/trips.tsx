@@ -1,6 +1,7 @@
 import { marked } from 'marked';
 import rajasthan from './content/rajasthan.json';
 import { GEO, HOMES, roadKm } from './data/geo';
+import { EXTRA_MAP_TRIPS, type MapTrip } from './data/map-catalog';
 import { META, type Meta } from './data/seo';
 import { BUSINESS, inr, wa } from './data/site';
 import { Brand, Call, Crumbs, Cta, Days, Faqs, Icon, Img, StateLinks, WA } from './ui';
@@ -75,21 +76,31 @@ export const MoodTrips = () => <section className="sec mood" id="mood"><div clas
   <div className="mood-list" role="group" aria-label="Choose a mood">{MOODS.map(([k, n], i) => <button type="button" key={k} data-mood={k} aria-pressed={i === 0} aria-controls={`mood-${k.toLowerCase()}`}>{n}</button>)}</div>
   <div className="mood-out">{MOODS.map(([k, n, text, img, alt], i) => <div key={k} id={`mood-${k.toLowerCase()}`} data-mood-panel={k} hidden={i > 0}><div className="mood-pic"><Img src={img} alt={alt} sizes="(max-width:900px) 100vw, 640px" /></div><p>{text}</p><ul aria-label={`Trips for: ${n}`}>{TRIPS.filter(t => t.moods.includes(k)).sort((a, b) => a.moods.indexOf(k) - b.moods.indexOf(k)).slice(0, 3).map(t => <li key={t.slug}><a href={t.url}><b>{t.title}</b><span>{long(t)}</span></a></li>)}</ul></div>)}</div></div></div></section>;
 
-const mapData = (list: Trip[]) => ({ homes: HOMES.map(n => [n, GEO[n][0], GEO[n][1]]), trips: list.map(t => ({ id: t.slug, title: t.title, url: t.url, state: t.state, len: long(t), km: t.km, stops: t.stops.map(s => [s.name, GEO[s.name][0], GEO[s.name][1], s.nights, s.km]) })) });
-const Legs = ({ t }: { t: Trip }) => <ol className="m-legs" data-legs>{t.stops.map((s, i) => <li key={i}><button type="button" data-leg={i}><b>{s.name}</b><span>{[i ? `${s.km} km` : 'Start', s.nights ? `${s.nights} ${s.nights > 1 ? 'nights' : 'night'}` : i && i < t.stops.length - 1 ? 'visit' : i ? 'trip ends' : ''].filter(Boolean).join(', ')}</span></button></li>)}</ol>;
-/** The map. It works like any other map: drag, zoom, tap a place, and change between flat (2D) and mountains (3D). */
-export const TripMap = ({ list, page }: { list: Trip[]; page?: boolean }) => <div className="tmap" data-trip-map>
-  <div className="m-side"><div className="m-pick">{!page && <label className="f">Trip<select data-map-trip>{states.map(s => <optgroup key={s} label={s}>{list.filter(t => t.state === s).map(t => <option key={t.slug} value={t.slug}>{t.title}</option>)}</optgroup>)}</select></label>}
-    <label className="f">Coming from<select data-map-home defaultValue=""><option value="">Choose your city</option>{HOMES.map(n => <option key={n}>{n}</option>)}</select></label></div>
-    <p className="m-sum" data-map-sum aria-live="polite"><b>{long(list[0])}</b>, about {list[0].km.toLocaleString('en-IN')} km by road</p><p className="m-home" data-map-from hidden /><Legs t={list[0]} />
+// Reuse existing road-distance routes; add every newly published itinerary to the same 2D/3D map.
+const MAP_TRIPS: MapTrip[] = [...TRIPS, ...EXTRA_MAP_TRIPS.filter(t => !TRIPS.some(x => x.slug === t.slug))];
+const mapLength = (t: MapTrip) => t.label ?? (t.days ? (t.nights ? `${t.nights} nights, ${t.days} days` : `${t.days} days`) : 'Custom duration');
+const mapData = (list: MapTrip[]) => ({ homes: HOMES.map(n => [n, GEO[n][0], GEO[n][1]]), trips: list.map(t => ({ id: t.slug, title: t.title, url: t.url, state: t.state, len: mapLength(t), km: t.km, keywords: t.keywords, note: t.note, stops: t.stops.map(s => [s.name, GEO[s.name][0], GEO[s.name][1], s.nights, s.km, s.transfer ?? null]) })) });
+const Legs = ({ t }: { t: MapTrip }) => <ol className="m-legs" data-legs>{t.stops.map((s, i) => <li key={i}><button type="button" data-leg={i}><b>{s.name}</b><span>{[i ? (s.transfer ?? (s.km !== null ? `${s.km} km` : '')) : 'Start', s.nights ? `${s.nights} ${s.nights > 1 ? 'nights' : 'night'}` : s.nights === null ? 'Stay to confirm' : i && i < t.stops.length - 1 ? 'visit' : i ? 'trip ends' : ''].filter(Boolean).join(', ')}</span></button></li>)}</ol>;
+export const TripMap = ({ list, page }: { list: MapTrip[]; page?: boolean }) => <div className="tmap" data-trip-map>
+  <div className="m-side"><div className="m-pick">{!page && <label className="f">Search a city or trip<input type="search" data-map-search list="map-search-cities" placeholder="Jaipur, Goa, Port Blair…" autoComplete="off" /><datalist id="map-search-cities">{[...new Set([...list.map(t => t.state), ...HOMES])].sort((a,b)=>a.localeCompare(b)).map(n=><option key={n} value={n}/>)}</datalist><span className="m-search-count" data-map-count role="status">{list.length} routes</span></label>}{!page && <label className="f">Trip<select data-map-trip>{[...new Set(list.map(t => t.state))].map(s => <optgroup key={s} label={s}>{list.filter(t => t.state === s).map(t => <option key={t.slug} value={t.slug}>{t.title}</option>)}</optgroup>)}</select></label>}
+    <label className="f">Coming from<input data-map-home list="map-origin-cities" placeholder="Search your city" autoComplete="off" /><datalist id="map-origin-cities">{HOMES.map(n => <option key={n} value={n}/>)}</datalist></label></div>
+    <p className="m-sum" data-map-sum aria-live="polite"><b>{mapLength(list[0])}</b>{list[0].km !== null ? `, about ${list[0].km.toLocaleString('en-IN')} km by road` : ' · exact distance on request'}</p><p className="m-home" data-map-note hidden={!list[0].note}>{list[0].note}</p><p className="m-home" data-map-from hidden /><Legs t={list[0]} />
     {!page && <a className="btn btn-green" data-map-open href={list[0].url}>Open this trip</a>}</div>
   <div className="m-stage" data-stage><p className="m-wait" data-map-wait>The map opens here.</p>
     <div className="m-tools" hidden data-map-tools><div className="m-mode" role="group" aria-label="Map view"><button type="button" data-view="2" aria-pressed="false">2D</button><button type="button" data-view="3" aria-pressed="true">3D</button></div>
       <div className="m-zoom" role="group" aria-label="Move the map">{[['in', 'Zoom in', 'M10 4v12M4 10h12'], ['out', 'Zoom out', 'M4 10h12'], ['turn', 'Turn the map', 'M15.500 10a5.500 5.500 0 1 1-2-4.200M13.800 2.500v3.600h-3.600'], ['fit', 'Show the whole route', 'M4 8V4h4M12 4h4v4M16 12v4h-4M8 16H4v-4'], ['full', 'Full screen', 'M8 12l-4 4M4 12v4h4M12 8l4-4M12 4h4v4']].map(([k, n, d]) => <button type="button" key={k} data-do={k} aria-label={n} title={n}><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg></button>)}</div></div>
     <div className="m-card" data-map-card hidden /><p className="m-hint" data-map-hint aria-hidden="true" /></div>
   <script type="application/json" dangerouslySetInnerHTML={{ __html: JSON.stringify(mapData(list)).replace(/</g, '\\u003c') }} /></div>;
-export const HomeMap = () => <section className="sec pine" id="map"><div className="wrap"><div className="head"><h2>See the whole route before you go</h2><p>Choose a trip and your city. Drag and zoom like any map, tap a stop to go there, and switch between 2D and 3D.</p></div><TripMap list={TRIPS} /><p className="fine">Drawn by us to show the order of stops. Distances are approximate road kilometres and the line is not the exact road.</p></div></section>;
+export const HomeMap = () => <section className="sec pine" id="map"><div className="wrap"><div className="head"><h2>See the whole route before you go</h2><p>Choose a trip and your city. Drag and zoom like any map, tap a stop to go there, and switch between 2D and 3D.</p></div><TripMap list={MAP_TRIPS} /><p className="fine">Drawn by us to show the order of stops. Road distances are approximate where available. Island lines show transfers by ferry or boat, not roads. All lines are illustrative.</p></div></section>;
 
+export function RegionMap({ state }: { state: string }) {
+  const routes = MAP_TRIPS.filter(t => t.state === state);
+  return routes.length ? <section className="sec pine" id="route-map"><div className="wrap"><div className="head"><h2>Explore {state} in 2D or 3D</h2><p>Search a city or select a route to see the stops and transfer ideas.</p></div><TripMap list={routes} /></div></section> : null;
+}
+export function PackageMap({ slug }: { slug: string }) {
+  const t = MAP_TRIPS.find(x => x.slug === slug);
+  return t ? <section className="sec pine" id="route-map"><div className="wrap"><div className="head"><h2>Explore this route in 2D or 3D</h2><p>Tap a stop to explore the location. This is an illustrative route, not live navigation.</p></div><TripMap list={[t]} page /></div></section> : null;
+}
 const CHAT: [0 | 1, string, number][] = [[1, 'Hi, 4 of us from Pune, 12 to 17 March. Shimla and Manali, with my parents.', 0], [0, 'Namaste! What budget are you comfortable with? And do your parents have trouble with stairs?', 0], [1, 'Mid range. Yes, ground floor if possible.', 0], [0, 'Here is your 6-day plan with photos of both hotels, and the full rate in writing.', 1], [1, 'Lovely. Can we stay one more night in Manali instead of Shimla?', 2], [0, 'Changed. The new plan and rate are below. Take your time.', 2]];
 /** Home page: how planning works, next to a sample chat. The chat is marked as a sample. */
 export const ChatPlan = () => <section className="sec chat-sec" id="how"><div className="wrap chat-in"><div><h2>A person in Shimla plans it with you, on WhatsApp</h2><p className="lead">No account and no bot. Change the plan as many times as you like before you pay.</p>
@@ -100,7 +111,7 @@ export const ChatPlan = () => <section className="sec chat-sec" id="how"><div cl
 export const TripsHub = () => { const moods = MOODS.map(m => m[0]); return <><section className="hero-blog"><div className="wrap"><Crumbs items={[['All trips']]} /><h1>Trip Packages in India, by State and Mood</h1><p className="lead">{TRIPS.length} routes with a day plan, a map and honest distances. Every one can be changed: more nights, another hotel, a different start. New to these places? <a href="/destinations/">Read the notes on each region</a>.</p></div></section>
   <StateLinks />
   <section className="sec ivory t-hub"><div className="wrap"><div className="filter" data-filter="trips" role="group" aria-label="Show trips by state or mood">{['All', ...states, ...moods].map((x, i) => <button type="button" key={x} data-value={x} aria-pressed={i === 0}>{x}</button>)}</div><div className="t-grid">{TRIPS.map(t => <Card key={t.slug} t={t} group H="h2" />)}</div></div></section>
-  <section className="sec pine"><div className="wrap"><div className="head"><h2>All trips on one map</h2><p>Choose a trip to see its stops in order.</p></div><TripMap list={TRIPS} /></div></section>
+  <section className="sec pine"><div className="wrap"><div className="head"><h2>All trips on one map</h2><p>Choose a trip to see its stops in order.</p></div><TripMap list={MAP_TRIPS} /></div></section>
   <Cta title="Your place is not here?" text="We also plan routes that are not listed. Tell us the place, dates and budget." msg="Hello Safar Sathi, I would like a trip that is not on your website. Please help me plan it." /></>; };
 
 export function TripPage({ t }: { t: Trip }) {

@@ -59,7 +59,7 @@ export function Planner() {
   const people = p.adults + p.children;
   const found = useMemo(() => {
     const q = query.trim().toLowerCase(); if (q.length < 2) return [];
-    return Object.entries(PLACES).flatMap(([r, l]) => l.filter(x => x.toLowerCase().includes(q) || r.toLowerCase().includes(q)).map(x => [x, r])).filter(([x]) => !p.stops.some(s => s.place === x)).slice(0, 7);
+    return Object.entries(PLACES).flatMap(([r, l]) => l.filter(x => x.toLowerCase().includes(q) || r.toLowerCase().includes(q)).map(x => [x, r])).filter(([x]) => !p.stops.some(s => s.place === x)).sort(([a], [b]) => Number(b.toLowerCase().startsWith(q)) - Number(a.toLowerCase().startsWith(q)) || Number(b.toLowerCase().includes(q)) - Number(a.toLowerCase().includes(q))).slice(0, 12);
   }, [query, p.stops]);
   const add = (place: string) => { const v = place.trim().slice(0, 60); if (v && !p.stops.some(s => s.place.toLowerCase() === v.toLowerCase())) set({ stops: [...p.stops, { place: v, nights: 1, stay: '' }] }); setQuery(''); };
   const move = (i: number, d: number) => { const a = [...p.stops]; const [x] = a.splice(i, 1); a.splice(i + d, 0, x); set({ stops: a }); };
@@ -95,7 +95,7 @@ export function Planner() {
         <div className="route-pick">
           <div className="combo">
             <label className="f" htmlFor="place-search">Search a place or district
-              <input id="place-search" value={query} autoComplete="off" placeholder="Try Jibhi, Kalpa or Chamba" onChange={e => setQuery(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); if (query.trim()) add(found[0]?.[0] ?? query); } }} /></label>
+              <input id="place-search" value={query} autoComplete="off" placeholder="Try Jaipur, Ayodhya, Goa or Port Blair" onChange={e => setQuery(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); if (query.trim()) add(found[0]?.[0] ?? query); } }} /></label>
             {query.trim().length > 1 && <ul className="found">
               {found.map(([x, r]) => <li key={x}><button type="button" onClick={() => add(x)}><b>{x}</b><small>{r}</small></button></li>)}
               {!found.some(([x]) => x.toLowerCase() === query.trim().toLowerCase()) && <li><button type="button" onClick={() => add(query)}><b>Add “{query.trim()}”</b><small>Your own place</small></button></li>}

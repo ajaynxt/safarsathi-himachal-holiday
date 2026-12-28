@@ -1,8 +1,8 @@
 // The trip map: a flat map (2D) and the same land with mountains (3D). Written for this site, without a map library or outside servers.
 // Land: public/images/map, drawn by scripts/draw-relief.py. Loaded only when a map comes near the screen.
 import { GEO } from './data/geo';
-type Stop = [string, number, number, number, number];
-interface Trip { id: string; title: string; url: string; state: string; len: string; km: number; stops: Stop[] }
+type Stop = [string, number, number, number | null, number | null, (string | null)?];
+interface Trip { id: string; title: string; url: string; state: string; len: string; km: number | null; keywords?: string; note?: string; stops: Stop[] }
 interface Data { homes: [string, number, number][]; trips: Trip[] }
 type P = [number, number];
 const R = Math.PI / 180, mer = (lat: number) => Math.log(Math.tan(Math.PI / 4 + lat * R / 2)) / R, unmer = (y: number) => (2 * Math.atan(Math.exp(y * R)) - Math.PI / 2) / R;
@@ -34,16 +34,44 @@ export async function tripMap(root: HTMLElement) {
   let land = document.createElement('canvas'); const ink = document.createElement('canvas'), gl = land.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'low-power' });
   let trip = data.trips[0], home: Data['homes'][number] | undefined, on = -1;
   const list = () => {
-    const ol = $('[data-legs]'); $('[data-map-sum]').innerHTML = ''; const b = document.createElement('b'); b.textContent = trip.len; $('[data-map-sum]').append(b, `, about ${trip.km.toLocaleString('en-IN')} km by road`);
-    ol.replaceChildren(...trip.stops.map((s, i) => { const li = document.createElement('li'), bt = document.createElement('button'), n = document.createElement('b'), t = document.createElement('span'); bt.type = 'button'; bt.dataset.leg = String(i); n.textContent = s[0]; t.textContent = [i ? `${s[4]} km` : 'Start', s[3] ? `${s[3]} ${s[3] > 1 ? 'nights' : 'night'}` : i && i < trip.stops.length - 1 ? 'visit' : i ? 'trip ends' : ''].filter(Boolean).join(', '); bt.append(n, t); li.append(bt); return li; }));
+    const ol = $('[data-legs]'); $('[data-map-sum]').innerHTML = ''; const b = document.createElement('b'); b.textContent = trip.len; $('[data-map-sum]').append(b, trip.km !== null ? `, about ${trip.km.toLocaleString('en-IN')} km by road` : ' · exact distance on request'); const note = $('[data-map-note]'); note.textContent = trip.note ?? ''; note.hidden = !trip.note;
+    ol.replaceChildren(...trip.stops.map((s, i) => { const li = document.createElement('li'), bt = document.createElement('button'), n = document.createElement('b'), t = document.createElement('span'); bt.type = 'button'; bt.dataset.leg = String(i); n.textContent = s[0]; t.textContent = [i ? (s[5] ?? (s[4] !== null ? `${s[4]} km` : '')) : 'Start', s[3] ? `${s[3]} ${s[3] > 1 ? 'nights' : 'night'}` : s[3] === null ? 'Stay to confirm' : i && i < trip.stops.length - 1 ? 'visit' : i ? 'trip ends' : ''].filter(Boolean).join(', '); bt.append(n, t); li.append(bt); return li; }));
     const a = root.querySelector<HTMLAnchorElement>('[data-map-open]'); if (a) a.href = trip.url;
     const f = $('[data-map-from]'); f.hidden = !home; if (home) { const [, la, lo] = home, s = trip.stops[0], h = Math.sin((s[1] - la) * R / 2) ** 2 + Math.cos(la * R) * Math.cos(s[1] * R) * Math.sin((s[2] - lo) * R / 2) ** 2, km = 12742 * Math.asin(Math.sqrt(h)); f.textContent = `${home[0]} to ${s[0]} is about ${(Math.round(km / 10) * 10).toLocaleString('en-IN')} km in a straight line. The flight, train or road part is planned with you.`; }
   };
-  const pick = $<HTMLSelectElement>('[data-map-trip]'), from = $<HTMLSelectElement>('[data-map-home]');
+  const pick = $<HTMLSelectElement>('[data-map-trip]'), from = $<HTMLInputElement>('[data-map-home]');
   if (pick) { pick.value = trip.id; }
-  let refit = () => {}, goTo: (i: number) => void = () => {};
-  const choose = () => { trip = data.trips.find(t => t.id === pick?.value) ?? data.trips[0]; home = data.homes.find(h => h[0] === from.value); on = -1; list(); refit(); };
+  let refit = () => {}, goTo: (i: number) => void = () => {}, goCity: (name: string, latitude: number, longitude: number) => void = () => {};
+  const choose = () => { trip = data.trips.find(t => t.id === pick?.value) ?? data.trips[0]; home = data.homes.find(h => h[0].toLowerCase() === from.value.trim().toLowerCase()); on = -1; list(); refit(); };
   pick?.addEventListener('change', choose); from.addEventListener('change', choose); if (pick || from.value) choose();
+  const search = root.querySelector<HTMLInputElement>('[data-map-search]');
+  if (search && pick) {
+    const aliases: Record<string, string> = { varanasi: 'Kashi Banaras Benares', prayagraj: 'Allahabad', panaji: 'Panjim', bodhgaya: 'Bodh Gaya', alleppey: 'Alappuzha', 'chilika lake (satapada)': 'Satpada', 'port blair (sri vijaya puram)': 'Port Blair Sri Vijaya Puram', 'neil island (shaheed dweep)': 'Neil Shaheed Dweep', 'havelock (swaraj dweep)': 'Havelock Swaraj Dweep' };
+    const normalize = (x: string) => x.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    const text = (t: Trip) => normalize([t.title, t.state, t.state === 'Himachal' ? 'Himachal Pradesh' : t.state === 'Kashmir' ? 'Jammu and Kashmir' : '', t.keywords ?? '', ...t.stops.flatMap(s => [s[0], aliases[s[0].toLowerCase()] ?? ''])].join(' '));
+    const filter = () => {
+      const q = normalize(search.value).split(' ').filter(Boolean);
+      const matches = data.trips.filter(t => q.every(w => text(t).includes(w)));
+      const count = $('[data-map-count]'); count.textContent = matches.length ? `${matches.length} route${matches.length === 1 ? '' : 's'} found` : 'No listed route matches. Try another city or use the custom trip planner.';
+      if (!matches.length) {
+        pick.disabled = true;
+        const city = data.homes.find(h => normalize(h[0]) === normalize(search.value));
+        if (city) { count.textContent = city[0] + ' found on the map. No listed package matches; previous route remains selected.'; goCity(...city); }
+        return;
+      }
+      const wasDisabled = pick.disabled; pick.disabled = false;
+      const current = pick.value;
+      pick.replaceChildren(...[...new Set(matches.map(t => t.state))].map(state => {
+        const g = document.createElement('optgroup'); g.label = state;
+        for (const t of matches.filter(t => t.state === state)) { const o = document.createElement('option'); o.value = t.id; o.textContent = t.title; g.append(o); }
+        return g;
+      }));
+      pick.value = matches.some(t => t.id === current) ? current : matches[0].id;
+      if (pick.value !== current || wasDisabled) choose();
+    };
+    search.addEventListener('input', filter);
+    search.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); filter(); pick.focus(); } });
+  }
   $('[data-legs]').addEventListener('click', e => { const b = (e.target as Element).closest<HTMLElement>('[data-leg]'); if (b) goTo(Number(b.dataset.leg)); });
 
   wait.textContent = 'Opening the map…';
@@ -123,8 +151,16 @@ export async function tripMap(root: HTMLElement) {
   const size = () => { W = stage.clientWidth; H = stage.clientHeight; D = Math.min(devicePixelRatio || 1, W < 700 ? 2 : 1.6); const g = Math.min(D, 1.6); land.width = W * g; land.height = H * g; ink.width = W * D; ink.height = H * D; pins.childNodes.forEach(n => { delete (n as HTMLElement).dataset.w; }); wake(); };
 
   const move = (to: Partial<typeof cam>, ms = 1100) => { const a = { ...cam }, b = { ...cam, ...to }, t0 = performance.now(), far = Math.hypot(b.x - a.x, b.y - a.y), hop = far > Math.max(a.span, b.span) ? far * .7 : 0; if (calm || !live) { Object.assign(cam, b); limit(); wake(); return; } fly = now => { const t = clamp((now - t0) / ms, 0, 1), k = ease(t); cam.x = mix(a.x, b.x, k); cam.y = mix(a.y, b.y, k); cam.tilt = mix(a.tilt, b.tilt, k); cam.turn = mix(a.turn, b.turn, k); cam.span = Math.exp(mix(Math.log(a.span), Math.log(b.span), k)) + Math.sin(k * Math.PI) * hop; return t < 1; }; wake(); };
-  const show = (i: number) => { on = i; root.querySelectorAll<HTMLElement>('[data-leg]').forEach(b => { const y = b.dataset.leg === String(i); b.classList.toggle('on', y); if (b.closest('[data-legs]')) b.setAttribute('aria-pressed', String(y)); }); card.hidden = i < 0; if (i < 0) return; const s = trip.stops[i], h = document.createElement('b'), p = document.createElement('span'), a = document.createElement('a'), x = document.createElement('button'); h.textContent = s[0]; p.textContent = [i ? `${s[4]} km from ${trip.stops[i - 1][0]}` : 'The trip starts here', s[3] ? `${s[3]} ${s[3] > 1 ? 'nights' : 'night'} here` : i && i < trip.stops.length - 1 ? 'a stop on the way' : ''].filter(Boolean).join(', '); a.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s[0] + ', India')}`; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = 'Open in Google Maps'; x.type = 'button'; x.setAttribute('aria-label', 'Close'); x.textContent = '×'; x.onclick = () => { show(-1); wake(); }; card.replaceChildren(h, p, a, x); };
+  const show = (i: number) => { on = i; root.querySelectorAll<HTMLElement>('[data-leg]').forEach(b => { const y = b.dataset.leg === String(i); b.classList.toggle('on', y); if (b.closest('[data-legs]')) b.setAttribute('aria-pressed', String(y)); }); card.hidden = i < 0; if (i < 0) return; const s = trip.stops[i], h = document.createElement('b'), p = document.createElement('span'), a = document.createElement('a'), x = document.createElement('button'); h.textContent = s[0]; p.textContent = [i ? (s[5] ?? (s[4] !== null ? `${s[4]} km from ${trip.stops[i - 1][0]}` : 'Transfer to confirm')) : 'The trip starts here', s[3] ? `${s[3]} ${s[3] > 1 ? 'nights' : 'night'} here` : i && i < trip.stops.length - 1 ? 'a stop on the way' : ''].filter(Boolean).join(', '); a.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s[0] + ', India')}`; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = 'Open in Google Maps'; x.type = 'button'; x.setAttribute('aria-label', 'Close'); x.textContent = '×'; x.onclick = () => { show(-1); wake(); }; card.replaceChildren(h, p, a, x); };
   goTo = i => { const s = trip.stops[i], q = at(s[1], s[2]); show(i); move({ x: q[0], y: q[1], span: Math.min(cam.span, 1.9) }); };
+  goCity = (name, latitude, longitude) => {
+    show(-1);
+    const q = at(latitude, longitude), h = document.createElement('b'), p = document.createElement('span'), a = document.createElement('a'), x = document.createElement('button');
+    h.textContent = name; p.textContent = 'City location · request a custom itinerary';
+    a.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name + ', India')}`; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = 'Open in Google Maps';
+    x.type = 'button'; x.setAttribute('aria-label', 'Close'); x.textContent = '×'; x.onclick = () => { card.hidden = true; wake(); };
+    card.replaceChildren(h, p, a, x); card.hidden = false; move({ x: q[0], y: q[1], span: 1.5, turn: 0 });
+  };
   const whole = () => { const q = [...trip.stops.map(s => at(s[1], s[2])), ...(home ? [at(home[1], home[2])] : [])], xs = q.map(a => a[0]), ys = q.map(a => a[1]), w = Math.max(...xs) - Math.min(...xs), h = Math.max(...ys) - Math.min(...ys), short = Math.min(W, H), pad = 1.42; return { x: (Math.max(...xs) + Math.min(...xs)) / 2, y: (Math.max(...ys) + Math.min(...ys)) / 2 - (cam.tilt > .5 ? h * .04 : 0), span: clamp(Math.max(w * short / W, h * short / H, .55) * pad + .25, 1.3, 30), turn: 0 }; };
   refit = () => { build(); show(-1); drawnAt = performance.now() + (calm ? 0 : 700); move(whole(), 1500); };
   const view = (v: string) => { root.querySelectorAll<HTMLElement>('[data-view]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === v))); const turn = $<HTMLButtonElement>('[data-do=turn]'); turn.disabled = v === '2'; move({ tilt: v === '3' ? 1 : 0, turn: 0 }, 900); };
