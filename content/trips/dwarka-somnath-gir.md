@@ -41,3 +41,7 @@ Yes, about 85 km. One extra night adds the beaches and the old fort.
 No. It depends on a permit for your date. Sighting is likely in winter, but no one can promise it.
 ### Is this trip suitable for elders?
 Yes. The roads are good and flat, and both temples have help for wheelchairs. We keep driving under six hours a day.
+### How many days are enough for Dwarka and Somnath?
+Four nights and five days from Rajkot, if you also want Gir. Without the lions, three nights are enough: two in Dwarka and one in Somnath.
+### What decides the cost of this trip?
+The number of people sharing the car, because the loop is about 670 km, and the hotel in Gir. The safari permit is booked in your name and paid separately.

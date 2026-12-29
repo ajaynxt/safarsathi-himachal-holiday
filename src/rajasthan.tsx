@@ -36,6 +36,8 @@ const dateText = (p: Tour) => p.days ? duration(p) : `${p.nights} nights; confir
 function RajCard({ p }: { p: Tour }) {
   return <article className="raj-card"><a href={url(p)} className="raj-pic"><Img src={p.photo} alt={p.title + ' destination scenery'} sizes="(max-width:700px) 100vw, 33vw" /></a><div className="raj-body"><p className="raj-kicker">{p.honeymoon ? 'Honeymoon' : 'Private & group tours'} · {duration(p)}</p><h3><a href={url(p)}>{p.title}</a></h3><p>{via(p)}</p><p className="raj-price">{priceText(p)}</p><p className="fine">Pickup {p.pickup} · Drop {p.drop}</p><div className="actions"><a className="btn btn-green" href={url(p)}>View package</a><WA msg={enquire(p)} className="btn btn-line">Enquire</WA></div></div></article>;
 }
+/** The same package cards, for a mixed row on another page. */
+export const RajPick = ({ ids }: { ids: string[] }) => <>{select(ids).map(p => <RajCard key={p.id} p={p} />)}</>;
 function CardGrid({ list }: { list: Tour[] }) { return <div className="raj-grid">{list.map(p => <RajCard key={p.id} p={p} />)}</div>; }
 export function RajasthanFeature({ honeymoon = false }: { honeymoon?: boolean }) {
   const list=select(honeymoon ? ['HM-02','HM-01','HM-03','HM-04'] : ['SH-01','SH-02','SH-06','SH-08','SH-14','HM-02']);

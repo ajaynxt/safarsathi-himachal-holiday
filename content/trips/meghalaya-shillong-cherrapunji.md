@@ -41,3 +41,7 @@ Yes. It is about 200 km from Guwahati and open from November to April. Add two n
 The waterfalls are at their fullest from June to September, but steps are slippery, and landslides delay traffic. Choose it only with spare days.
 ### Is the water at Dawki always clear?
 No. It is clearest in the dry months and turns brown after rain.
+### How many days are enough for Meghalaya?
+Four nights and five days from Guwahati cover Shillong, Cherrapunji and Dawki. Add a night in Cherrapunji if you want to walk to the double-decker bridge without hurry.
+### What decides the cost of a Meghalaya trip?
+The car, because it stays with you from Guwahati and back. Flights to Guwahati, boat rides at Dawki and a guide for Nongriat are paid separately.

@@ -42,3 +42,7 @@ No. The nearest big station is Mysuru Junction, about 120 km from Madikeri.
 Yes. Either adds two nights, and Ooty is reached through Mysore and the Bandipur forest, which closes to traffic at night.
 ### Is Coorg good for older parents?
 Yes, if the hotel has few steps and the car can reach the door. Skip the long trails and keep one outing a day.
+### What decides the cost of a Coorg trip?
+The stay, more than anything else. An estate resort on a weekend can cost several times a weekday homestay. The car from Bengaluru and entry tickets are the smaller part.
+### Is Coorg better than Ooty?
+Choose Coorg for coffee estates, waterfalls and staying put. Choose Ooty for cooler air, the toy train and more to see in town.

@@ -39,3 +39,7 @@ Mondays, Shravan in July and August, Mahashivratri and Nag Panchami. The next Si
 Yes, the main temple stands on an island in the Narmada. You cross by footbridge or by boat, and there are steps on both sides.
 ### Can elders do this trip?
 Yes. Ask us for a hotel near the temple gate in Ujjain, and use the boat at Omkareshwar.
+### How many days are enough for Ujjain and Omkareshwar?
+Two nights and three days from Indore: one night in each town. Add a night in Ujjain if you want to try for the Bhasma Aarti.
+### Is there a dress code for darshan?
+For the Bhasma Aarti, yes: men wear a dhoti and women a sari. For ordinary darshan, simple clothes that cover the knees and shoulders are fine.

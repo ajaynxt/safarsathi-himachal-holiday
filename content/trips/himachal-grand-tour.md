@@ -15,7 +15,7 @@ best: March to June and September to November
 image: /images/places/khajjiar.webp
 alt: Khajjiar meadow and lake near Dalhousie
 published: 2026-12-28
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 The complete Himachal tour is 8 nights 9 days and joins Shimla, Manali, Dharamshala and Dalhousie, two nights in each. The loop from Chandigarh is about 1,055 km by private cab. It is for people who want one long holiday instead of two short ones.
 
@@ -45,3 +45,7 @@ Shimla first, for most people. The heights rise gently and the longest drives ar
 No. Spiti needs 7 to 8 nights of its own because of the height.
 ### Can it start from Amritsar or Pathankot?
 Yes. Then we run it the other way round, with Dalhousie first and the drop at Chandigarh.
+### Which car is best for a 9-day Himachal tour?
+An Innova Crysta for five or six people, because the bags stay with you for more than 1,000 km. Up to three people are comfortable in a Dzire or Etios.
+### What decides the cost of a long Himachal tour?
+The kilometres, the car and the class of hotel over eight nights. Travelling in September, October or March usually costs less than May, June or the last week of December.

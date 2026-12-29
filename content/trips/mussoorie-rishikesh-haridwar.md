@@ -15,7 +15,7 @@ best: March to June and September to November
 image: /images/places/rishikesh.webp
 alt: Ram Jhula and the Ganga at Rishikesh
 published: 2026-12-28
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 A Mussoorie, Rishikesh and Haridwar tour takes 5 nights 6 days from Dehradun. You spend two nights in the hills, two by the Ganga at Rishikesh and one in Haridwar for the evening aarti. The drives are short, 3 hours at most, so it suits three generations travelling together.
 
@@ -44,3 +44,7 @@ It needs a separate plan of 9 to 12 days between May and October, with registrat
 At Dehradun airport or railway station. Haridwar station also works.
 ### Is rafting included in the price?
 No. It is chosen and paid for separately, with a licensed operator.
+### How many days are enough for Mussoorie and Rishikesh?
+Five nights with Haridwar, or three nights if you leave Haridwar for the evening aarti only.
+### When is Mussoorie least crowded?
+On weekdays in September, October and early March. In May, June and on long weekends the road up from Dehradun can stand still for hours.

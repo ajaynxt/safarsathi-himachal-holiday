@@ -39,3 +39,7 @@ Yes, through the year. December to February is cold and can bring snow at the Bh
 The Shrine Board has rooms and dormitories. They are booked on its own website, and fill early.
 ### How fit do we need to be?
 You should be comfortable walking for several hours. Go slowly, wear used shoes and carry medicines.
+### What decides the cost of a Vaishno Devi yatra?
+The hotel in Katra and the car from Jammu. The yatra card is free. Helicopter, battery car, pony and ropeway tickets are paid separately at the Shrine Board’s rates.
+### Can we go to Vaishno Devi directly by train?
+Yes. Katra has its own railway station, called Shri Mata Vaishno Devi Katra, with direct trains from Delhi and other cities. Then the cab from Jammu is not needed.

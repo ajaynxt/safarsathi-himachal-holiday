@@ -15,7 +15,7 @@ best: April to June and September to November
 image: /images/places/tirthan.webp
 alt: Tirthan river in the Tirthan Valley
 published: 2026-12-28
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 This Jibhi and Tirthan Valley tour runs 4 nights 5 days from Shimla: one night each in Shimla, Narkanda, Jibhi and Tirthan. It crosses Jalori Pass at about 3,120 metres and comes out through Aut towards Chandigarh. It is the quiet side of Himachal, with homestays instead of big hotels.
 
@@ -43,3 +43,7 @@ A good driver can take a small car over in dry weather. With four adults and bag
 Yes, if you like quiet. There are cottages with forest views, but few restaurants and no nightlife.
 ### Do we need a permit for Tirthan Valley?
 No permit is needed for the villages. Walking into the national park itself needs one, with a guide.
+### What decides the cost of a Jibhi trip?
+The kind of stay. A simple homestay costs much less than a riverside cottage or a tree house. The car is the other large part, because the valley has little public transport.
+### How do we reach Jibhi from Delhi?
+By road through Chandigarh, Mandi and Aut, about 500 km. Most people take an overnight bus to Aut and a cab from there, or break the drive at Chandigarh.

@@ -15,7 +15,7 @@ best: October to April. Navratri is special but very crowded.
 image: /images/places/jwala-ji.webp
 alt: Courtyard of Jwala Devi Temple at Jwala Ji
 published: 2026-12-28
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 The Himachal Devi darshan tour visits Naina Devi, Chintpurni, Jwala Ji, Kangra Devi and Chamunda Devi in 4 nights 5 days from Chandigarh. The full circle is about 565 km. Days are short on purpose, so there is time for a proper darshan and for rest.
 
@@ -43,3 +43,7 @@ It can be done in 2 nights 3 days with long drives and quick darshan. For older 
 Yes. Katra is about 200 km from Chamunda. Keep at least two more nights, with your yatra registration done before you travel.
 ### Do you arrange VIP darshan?
 No. Entry is managed by each temple trust. We tell you the quieter hours and plan the drive around them.
+### How many days are needed for the Devi temples of Himachal?
+Four nights and five days from Chandigarh cover the five main temples without driving at night. A shorter trip means leaving out one or two of them.
+### Can elderly parents do this yatra?
+Yes. Cars reach close to most temples, and Naina Devi has a ropeway. Chintpurni and Jwala Ji have steps and queues, so go early on a weekday.

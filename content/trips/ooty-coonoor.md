@@ -42,3 +42,7 @@ Nights fall to around 5 degrees in December and January, sometimes lower. Most h
 Yes. Mysore is about 125 km away through Mudumalai and Bandipur, where night traffic is not allowed.
 ### Is Kodaikanal better?
 It is smaller and quieter, but far from Coimbatore. With four days, choose one of the two.
+### How many days are enough for Ooty?
+Three nights and four days, with one day kept for Coonoor and one for Pykara.
+### How do we book the Nilgiri toy train?
+Only through the Indian Railways booking site or counter. Seats for the Mettupalayam to Ooty train go early in holidays. The shorter Ooty to Coonoor ride is easier to get.

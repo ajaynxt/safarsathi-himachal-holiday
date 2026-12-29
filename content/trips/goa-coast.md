@@ -15,7 +15,7 @@ best: November to February
 image: /images/scenery/goa-camera.jpg
 alt: Sunset over the sea at Colva Beach in Goa
 published: 2026-12-28
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 A Goa tour package of 3 nights 4 days works best as two nights in the north and one in the south. You see Fort Aguada and the markets, walk the old streets of Panaji and end on a quiet beach. Distances are short, so one car is enough for everything.
 
@@ -42,3 +42,7 @@ June to September, but expect rain. The weeks around Christmas and New Year cost
 Not always. A car on arrival, on the day you move south and on departure is enough for most people.
 ### Can Safar Sathi plan Goa from Shimla?
 Yes. Our team plans the hotel, car and days by phone and WhatsApp, and you get a written quotation.
+### What decides the cost of a Goa trip?
+The dates, then the distance of the hotel from the beach. Weekends from November to February cost more than weekdays. Flights, water sports and club entries are separate.
+### Which is better for couples, North or South Goa?
+South Goa for quiet beaches such as Palolem and Benaulim. North Goa if you want cafes, markets and music in the evening.

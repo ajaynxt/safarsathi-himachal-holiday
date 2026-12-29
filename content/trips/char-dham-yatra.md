@@ -48,3 +48,7 @@ Yes, for children who walk well and are used to cold. Very small children are be
 Late May, June, September and early October. July and August bring landslides, and roads can close for hours.
 ### Can we start from Delhi?
 Yes. Add one day in each direction, or take a morning train to Haridwar and start there.
+### What decides the cost of a Char Dham Yatra?
+The vehicle, the class of hotel and the month. May and June cost the most. Ponies, palkis and helicopter tickets are paid separately, at the rate on the day or on the official site.
+### How much walking is there in all?
+About 5 to 6 km each way at Yamunotri and 16 to 18 km each way at Kedarnath. Gangotri and Badrinath are reached by car, with a short walk to the temple.

@@ -15,7 +15,7 @@ best: March to June and September to December
 image: /images/places/dharamshala.webp
 alt: Snowy Dhauladhar range above McLeod Ganj
 published: 2026-12-28
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 A Dharamshala and Dalhousie tour needs 4 nights 5 days from Chandigarh, two nights in each town. You see McLeod Ganj and the Tibetan monastery, the Kangra valley, and the meadow at Khajjiar. The longest drives are on the first and last day, 6 to 8 hours each.
 
@@ -43,3 +43,7 @@ Yes, Kangra airport at Gaggal is about 13 km away. Flights are few and often cha
 It can be added as an extra day. The walk is about 7 km each way from Dharamkot and needs a clear day.
 ### Which town is better for older parents?
 Dalhousie. It is flatter around Gandhi Chowk and quieter at night.
+### How many days are enough for Dharamshala and Dalhousie?
+Five days from Chandigarh, with two nights in each town. The drive between them takes about 4 hours, so fewer nights leave little time to see either.
+### What is the best time to see snow in Dalhousie?
+January and February give the best chance, mostly at Khajjiar, Kalatop and Dainkund. The road to Khajjiar can close for a day or more after a heavy fall.
