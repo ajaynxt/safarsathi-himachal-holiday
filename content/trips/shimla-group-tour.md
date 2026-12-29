@@ -17,7 +17,7 @@ best: All year. December to February is coldest.
 image: /images/scenery/shimla-ridge.jpg
 alt: Evening on the Ridge in Shimla
 published: 2026-12-28
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 The Shimla group tour is 2 nights 3 days and starts from ₹6,000 per person when three people share one room. It covers Shimla only. The hotel, transport and meals are written in your quotation, and the final rate depends on your dates.
 
@@ -43,3 +43,7 @@ Yes. We work out rooms for your number. A room with two people instead of three 
 No. For both towns, look at the Shimla and Manali trip, which needs 5 nights 6 days.
 ### When will we see snow?
 Snow is most likely from late December to February, but no date is certain. Kufri gets it more often than the Ridge because it is higher.
+### Which hotel area is best for a group in Shimla?
+Near Mall Road if you want to walk out in the evening. Below the town if you come by tempo traveller, because large vehicles cannot stop in the centre.
+### What is the age limit for the group tour?
+There is none. The trip is private to your group, so the plan can be slow for parents or busy for students.

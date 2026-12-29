@@ -42,3 +42,7 @@ Yes, for Darjeeling and Gangtok. Tsomgo is at about 3,750 metres, so keep the vi
 Yes, with at least two more nights for Lachung or Lachen. Road conditions decide it, so we confirm close to the date.
 ### What should we pack?
 Woollens all year, a rain jacket from June to September and used shoes for walking on slopes.
+### What decides the cost of a Darjeeling and Gangtok trip?
+The season, the hotel’s view and the vehicle. Sikkim has its own taxi rules, so the car usually changes on the way, and the permit cars for Tsomgo and Nathula are charged separately.
+### How many days are enough for Darjeeling and Gangtok?
+Six days: two nights in Darjeeling and three in Gangtok. With four days, choose one of the two towns.

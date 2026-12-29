@@ -39,3 +39,7 @@ One day covers Banke Bihari, Prem Mandir and ISKCON. Mathura and Govardhan need 
 Yes, but rooms are booked months ahead and the crowd is intense. Ask early, and avoid the main lanes with children.
 ### Do you book special darshan?
 No. Darshan is managed by each temple. We plan around the quieter hours.
+### How many days are enough for Mathura and Vrindavan?
+Two nights and three days. That gives two mornings and two evenings for darshan, and time for Govardhan.
+### Is the Banke Bihari temple open all day?
+No. It closes in the afternoon, and the timings change between summer and winter. Weekends and festivals are very crowded, so go on a weekday morning with elders.

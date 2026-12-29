@@ -15,7 +15,7 @@ best: April to June and September to October
 image: /images/scenery/sangla-snow.jpg
 alt: Snow on the mountains above Sangla in Kinnaur
 published: 2026-12-28
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 A Kinnaur tour takes 5 nights 6 days from Shimla: Sarahan, two nights in Sangla, a day at Chitkul and a night at Kalpa. The road follows the Sutlej river and is cut into the rock in places. It suits people who enjoy the drive as much as the stop.
 
@@ -44,3 +44,7 @@ Not for Sangla, Chitkul or Kalpa. Foreign visitors need a Protected Area Permit 
 An Ertiga or Innova Crysta. Ground clearance and a driver who knows the road matter more than anything else here.
 ### Is there petrol on the way?
 Yes, at Rampur and Reckong Peo. We fill up before entering the Sangla valley.
+### How many days are enough for Kinnaur?
+Five nights and six days from Shimla. The road is slow and narrow in places, so fewer days would be spent mostly in the car.
+### Is Kinnaur open in winter?
+Only partly. Chitkul usually closes from about December to March, and many hotels in Sangla shut too. Kalpa stays open for most of the winter.

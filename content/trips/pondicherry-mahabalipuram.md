@@ -41,3 +41,7 @@ Yes, it is about 310 km by road, 6 to 7 hours. Add a night, and Tiruvannamalai c
 Not in White Town. You need one for Auroville, the beaches and Mahabalipuram.
 ### Is it expensive?
 Weekends and the last week of December are. Sunday to Thursday, the same rooms cost noticeably less.
+### How many days are enough for Pondicherry?
+Two nights and three days for White Town, Auroville and one beach. A third night suits people who want to cycle, eat well and do little.
+### Is the Matrimandir open to visitors?
+The viewpoint outside is open without a booking. Going inside needs a booking in advance with Auroville, and is not possible every day.

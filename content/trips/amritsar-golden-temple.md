@@ -39,3 +39,7 @@ Yes. Dharamshala is about 200 km away and Dalhousie about 190 km, so both combin
 It is possible, but you will miss either the dawn at the temple or the border ceremony.
 ### Is Amritsar cold in winter?
 Mornings are cold and foggy from late December to January, and trains can run late. Carry warm layers.
+### What decides the cost of an Amritsar trip?
+The distance of the hotel from the Golden Temple, the number of rooms and whether you want a car for all three days. The temple and its langar are free. Long weekends, Baisakhi and Gurpurab push hotel rates up, so book those early.
+### Do we need to cover our head at the Golden Temple?
+Yes, everyone does, including children. Scarves are available at the entrance. Leave shoes at the free counter, wash your feet, and carry nothing made of tobacco.

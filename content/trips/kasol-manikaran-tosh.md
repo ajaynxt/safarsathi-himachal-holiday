@@ -15,7 +15,7 @@ best: March to June and October to November
 image: /images/places/kasol.webp
 alt: Parvati river and snow peaks at Kasol
 published: 2026-12-28
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 A Kasol tour package works in 2 nights 3 days from Chandigarh, staying both nights in Kasol. You walk along the Parvati river, visit the hot springs at Manikaran and spend half a day in Tosh. The drive from Chandigarh is about 270 km and takes 7 to 8 hours.
 
@@ -41,3 +41,7 @@ Yes. Kasol to Manali is about 75 km and takes around 3 hours, so two nights in e
 About 520 km by road, 11 to 12 hours. Most people travel overnight or stop near Chandigarh.
 ### Do phones work in Kasol and Tosh?
 Usually in Kasol. In Tosh and on the trail the signal is weak, so download your maps first.
+### What decides the cost of a Kasol trip?
+The car from Chandigarh is the largest part for a small group. Riverside camps and hostels cost less than hotels. Long weekends fill quickly, and rates rise with them.
+### Can we see snow in Kasol?
+Kasol itself gets little snow, usually in January. Tosh, which is higher, holds snow from about December to March.

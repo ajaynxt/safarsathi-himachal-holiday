@@ -15,7 +15,7 @@ best: March to June and September to November
 image: /images/scenery/shimla-hills.jpg
 alt: Shimla town on forested hills
 published: 2026-12-28
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 A Shimla, Kufri and Chail tour takes 2 nights 3 days from Chandigarh, with one night in Shimla and one in Chail. The whole loop is about 265 km, so no day has more than four hours of driving. It suits a long weekend with parents or children.
 
@@ -41,3 +41,7 @@ A Dzire or Etios for up to four people. With grandparents or more bags, an Ertig
 Yes. The drives are short, there is open space to walk, and it is quieter than Shimla.
 ### Can the trip start in Delhi?
 Yes. Delhi to Shimla is about 345 km, 7 to 8 hours, so keep one more day.
+### What decides the cost of a Shimla and Chail trip?
+The hotel and the date. Christmas, New Year, May and June cost the most. The car covers only about 265 km, so it is the smaller part for a family.
+### Is Kufri worth visiting?
+Yes for the view and in snow. In dry months it is mostly pony rides and small parks, so an hour or two is enough. Fagu and Chail are quieter.

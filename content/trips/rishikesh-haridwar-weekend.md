@@ -41,3 +41,7 @@ Yes, many trains run from Delhi to Haridwar, including Vande Bharat and Shatabdi
 Not in the main town areas of Rishikesh and Haridwar. Some resorts outside the town limits have their own rules, so ask before booking.
 ### When should we avoid going?
 Long weekends in May and June, and the Kanwar yatra in July or August, when roads around Haridwar are restricted.
+### Is this trip possible in one weekend from Delhi?
+Yes. Leave on Friday night or early on Saturday, and return on Sunday night. A three-day weekend is more comfortable.
+### What decides the cost of a Rishikesh weekend?
+The stay and the car. A riverside camp or resort costs more than a town hotel, and rafting is paid to the operator by distance.

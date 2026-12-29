@@ -42,3 +42,7 @@ Yes, families do. Carry warm layers for winter mornings, because the jeep is ope
 Yes. Mukteshwar adds one night, and Kausani with Ranikhet adds two.
 ### Is the safari included in the rate?
 It is quoted separately, because the permit, jeep and guide fees depend on the zone and the date.
+### How many days are enough for Nainital and Jim Corbett?
+Three nights and four days: two nights by the lake and one near the forest. Add a night in Corbett if you want both a morning and an evening safari.
+### How do we reach Nainital from Delhi?
+By train to Kathgodam and 35 km by car, or about 300 km by road, which takes 7 to 8 hours.
