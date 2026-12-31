@@ -286,3 +286,74 @@ if (photoStage && photoToggle && !calm && !savePhotos) {
   new IntersectionObserver(entries => { inView = entries.some(e => e.isIntersecting); schedule(); }).observe(photoStage);
   document.addEventListener('visibilitychange', schedule); sync();
 }
+
+// Winter Volvo campaign. Allow enquiries before the first travel date.
+function winterVolvoOffer() {
+  const end = Date.parse('2027-04-01T00:00:00+05:30');
+  if (location.pathname !== '/' || location.hash || Date.now() >= end || document.querySelector('dialog[open]') || typeof HTMLDialogElement === 'undefined') return;
+  const key = 'ss-manali-volvo-2027';
+  const today = new Date(Date.now() + 19800000).toISOString().slice(0, 10);
+  try { if (localStorage.getItem(key) === today) return; } catch { /* Private browsing */ }
+  const card = document.createElement('dialog');
+  card.id = 'ss-volvo';
+  card.setAttribute('aria-labelledby', 'ss-volvo-title');
+  card.innerHTML = `
+<style>
+#ss-volvo{position:fixed;inset:0;margin:auto;padding:0;border:0;border-radius:24px;background:#fffaf0;color:#113e35;width:min(410px,94vw);max-width:94vw;max-height:92dvh;overflow:auto;text-align:center;font:500 14px/1.5 'Manrope Variable',sans-serif;box-shadow:0 22px 90px #00191366;overscroll-behavior:contain}
+#ss-volvo::backdrop{background:#031d21a8;backdrop-filter:blur(5px)}
+#ss-volvo .vista{position:relative;overflow:hidden;isolation:isolate;background:#123e41;color:white;padding:34px 10px 39px}
+#ss-volvo .vista:before,#ss-volvo .vista:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#05262e77,#04282ca8),url('/images/travel-hero/snow-trekking-mobile.webp') center 45%/cover}
+#ss-volvo .vista:after{background:radial-gradient(circle,#fffe 1px,transparent 2px) 0 0/79px 69px,radial-gradient(circle,#fffa .8px,transparent 1.6px) 0 0/47px 57px}
+#ss-volvo button{position:absolute;right:9px;top:9px;z-index:2;border:0;border-radius:50%;width:40px;height:40px;background:#062c32c9;color:white;font:24px/1 sans-serif;padding:0;cursor:pointer}
+#ss-volvo small{font:bold 10px sans-serif;letter-spacing:2px;color:#ffe3a3}
+#ss-volvo h2{font:600 clamp(32px,12vw,54px)/1.08 'Cormorant Garamond',Georgia,serif;color:white;margin:5px 0;letter-spacing:-2px}
+#ss-volvo .fare{position:relative;display:inline-flex;align-items:center;gap:9px;margin:-25px auto 10px;background:linear-gradient(110deg,#f5c268,#ffe8ae);border:1px solid #ffefbf;color:#33250f;border-radius:40px;padding:6px 21px;box-shadow:0 5px 14px #734b161c;font-size:13px}
+#ss-volvo strong{font:bold 30px/1.35 sans-serif;letter-spacing:-1px}
+#ss-volvo .body{padding:0 6% 20px}
+#ss-volvo .perks{margin:12px 0;padding:12px 0;border-block:1px solid #e7dfcd;display:flex;justify-content:space-around;font-size:12px;font-weight:bold}
+#ss-volvo summary{cursor:pointer;font-weight:bold;padding:10px}
+#ss-volvo p{margin:0 0 10px;text-align:left;font:500 14px/1.55 sans-serif;color:#314c46}
+#ss-volvo a{display:block;background:#075e42;color:white;font:bold 15px/1.4 sans-serif;text-decoration:none;border-radius:14px;padding:15px 4px;margin-top:6px}
+html:has(#ss-volvo[open]){overflow:hidden}
+@keyframes ssRise{from{transform:translateY(15px) scale(.94);opacity:0}}
+@keyframes ssSnow{to{background-position:14px 69px,-10px 114px}}
+@keyframes ssZoom{from{transform:scale(1.14)}}
+@media(prefers-reduced-motion:no-preference){
+#ss-volvo[open]{animation:ssRise .32s ease-out}
+#ss-volvo .vista:before{animation:ssZoom 4s ease-out}
+#ss-volvo .vista:after{animation:ssSnow 4s linear forwards}
+#ss-volvo .fare,#ss-volvo .perks span,#ss-volvo a{animation:ssRise .4s .22s backwards}
+#ss-volvo .perks span{animation-delay:.42s}
+#ss-volvo .perks span:nth-child(2){animation-delay:.55s}
+#ss-volvo .perks span:last-child{animation-delay:.68s}
+#ss-volvo a{animation-delay:.78s}}
+</style>
+<button aria-label="Close offer" autofocus>×</button>
+<div class="vista"><small>WINTER VOLVO SPECIAL</small>
+<h2 id="ss-volvo-title">Manali for two</h2>
+<b>Delhi → Manali → Delhi</b></div>
+<div class="fare"><strong>₹13,499</strong> per couple</div>
+<div class="body"><b>3 nights · 4 days · Deluxe room</b>
+<div class="perks"><span>Volvo for 2</span><span>3 breakfasts</span><span>3 dinners</span></div>
+Valid 5 January – 31 March 2027
+<details><summary>See itinerary &amp; extra costs</summary>
+<p>Two return Volvo seats and 3 nights in a deluxe room. An Alto picks you up at the Manali Volvo stand and drops you back.</p>
+<p>Sightseeing by Alto includes a full day in Manali, Solang Valley and the Kullu to Manikaran route.</p>
+<p>Room heater costs ₹500 per day, payable at the hotel. Rohtang Pass fees and personal expenses are extra.</p></details>
+<a target="_blank" rel="noopener">Check availability on WhatsApp →</a></div>`;
+  const link = card.querySelector('a')!;
+  link.href = 'https://wa.me/917807456070?text=' + encodeURIComponent('Hi Safar Sathi! Is the ₹13,499 Delhi–Manali–Delhi Winter Volvo package for two available? 3 nights, 4 days. My preferred travel date is ');
+  card.querySelector('button')!.onclick = () => card.close();
+  card.onclick = e => {
+    if (e.target !== card) return;
+    const r = card.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) card.close();
+  };
+  card.querySelector('details')!.ontoggle = () => { if (card.open) card.scrollTop = card.querySelector("details")!.open ? card.scrollHeight : 0; };
+  document.body.append(card);
+  card.showModal();
+  try { localStorage.setItem(key, today); } catch { /* Storage unavailable */ }
+  const expiry = window.setInterval(() => { if (Date.now() >= end) card.close(); }, 30000);
+  card.onclose = () => { clearInterval(expiry); card.remove(); };
+}
+winterVolvoOffer();
