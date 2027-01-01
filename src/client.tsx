@@ -293,54 +293,65 @@ function winterVolvoOffer() {
   if (location.pathname !== '/' || location.hash || Date.now() >= end || document.querySelector('dialog[open]') || typeof HTMLDialogElement === 'undefined') return;
   const key = 'ss-manali-volvo-2027';
   const today = new Date(Date.now() + 19800000).toISOString().slice(0, 10);
-  try { if (localStorage.getItem(key) === today) return; } catch { /* Private browsing */ }
+  try { if (new URLSearchParams(location.search).get('offer') !== 'manali' && localStorage.getItem(key) === today) return; } catch { /* Private browsing */ }
   const card = document.createElement('dialog');
   card.id = 'ss-volvo';
   card.setAttribute('aria-labelledby', 'ss-volvo-title');
-  card.innerHTML = `
-<style>
-#ss-volvo{position:fixed;inset:0;margin:auto;padding:0;border:0;border-radius:24px;background:#fffaf0;color:#113e35;width:min(410px,94vw);max-width:94vw;max-height:92dvh;overflow:auto;text-align:center;font:500 14px/1.5 'Manrope Variable',sans-serif;box-shadow:0 22px 90px #00191366;overscroll-behavior:contain}
-#ss-volvo::backdrop{background:#031d21a8;backdrop-filter:blur(5px)}
-#ss-volvo .vista{position:relative;overflow:hidden;isolation:isolate;background:#123e41;color:white;padding:34px 10px 39px}
-#ss-volvo .vista:before,#ss-volvo .vista:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#05262e77,#04282ca8),url('/images/travel-hero/snow-trekking-mobile.webp') center 45%/cover}
-#ss-volvo .vista:after{background:radial-gradient(circle,#fffe 1px,transparent 2px) 0 0/79px 69px,radial-gradient(circle,#fffa .8px,transparent 1.6px) 0 0/47px 57px}
-#ss-volvo button{position:absolute;right:9px;top:9px;z-index:2;border:0;border-radius:50%;width:40px;height:40px;background:#062c32c9;color:white;font:24px/1 sans-serif;padding:0;cursor:pointer}
-#ss-volvo small{font:bold 10px sans-serif;letter-spacing:2px;color:#ffe3a3}
-#ss-volvo h2{font:600 clamp(32px,12vw,54px)/1.08 'Cormorant Garamond',Georgia,serif;color:white;margin:5px 0;letter-spacing:-2px}
-#ss-volvo .fare{position:relative;display:inline-flex;align-items:center;gap:9px;margin:-25px auto 10px;background:linear-gradient(110deg,#f5c268,#ffe8ae);border:1px solid #ffefbf;color:#33250f;border-radius:40px;padding:6px 21px;box-shadow:0 5px 14px #734b161c;font-size:13px}
-#ss-volvo strong{font:bold 30px/1.35 sans-serif;letter-spacing:-1px}
-#ss-volvo .body{padding:0 6% 20px}
-#ss-volvo .perks{margin:12px 0;padding:12px 0;border-block:1px solid #e7dfcd;display:flex;justify-content:space-around;font-size:12px;font-weight:bold}
-#ss-volvo summary{cursor:pointer;font-weight:bold;padding:10px}
-#ss-volvo p{margin:0 0 10px;text-align:left;font:500 14px/1.55 sans-serif;color:#314c46}
-#ss-volvo a{display:block;background:#075e42;color:white;font:bold 15px/1.4 sans-serif;text-decoration:none;border-radius:14px;padding:15px 4px;margin-top:6px}
+  card.innerHTML = `<style>
+#ss-volvo{position:fixed;inset:0;margin:auto;padding:0;border:none;border-radius:24px;width:min(414px,92vw);max-width:none;max-height:92vh;max-height:92dvh;background:#fffcf5;color:#123e34;font:500 14px/1.45 var(--sans,sans-serif);box-shadow:0 24px 90px #001b2580;overflow:auto;overscroll-behavior:contain;text-align:left;scrollbar-width:thin}
+#ss-volvo::backdrop{background:#001811aa;backdrop-filter:blur(6px)}
 html:has(#ss-volvo[open]){overflow:hidden}
-@keyframes ssRise{from{transform:translateY(15px) scale(.94);opacity:0}}
-@keyframes ssSnow{to{background-position:14px 69px,-10px 114px}}
-@keyframes ssZoom{from{transform:scale(1.14)}}
+#ss-volvo header{position:relative;isolation:isolate;overflow:hidden;background:#073f36;color:white;padding:18px 6% 20px;display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(210px,34dvh,286px)}
+#ss-volvo header:before,#ss-volvo header:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#001d2c59,transparent 28%,#002b29b0 63%,#00382f 100%),url('/images/scenery/solang-camera.jpg') center 46%/cover}
+#ss-volvo header:after{bottom:25%;background:radial-gradient(circle,#fffe 1px,transparent 1.6px) 0 0/81px 59px,radial-gradient(circle,#fffa .7px,transparent 1.4px) 0 0/47px 69px;mask-image:linear-gradient(black,transparent)}
+#ss-volvo button{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;background:#062a2ecc;color:white;border:1px solid #ffffff69;cursor:pointer;font:24px/1 sans-serif;padding:0}
+#ss-volvo small{align-self:flex-start;margin-bottom:auto;padding:7px 12px;background:#073d35eb;border-radius:30px;font:700 10px/1.4 var(--sans,sans-serif);letter-spacing:1.6px;color:#ffedc5}
+#ss-volvo h2{font:600 clamp(52px,16vw,74px)/1 var(--serif,Georgia);color:white;letter-spacing:-.04em;margin:20px 0 4px;text-shadow:0 2px 12px #002623aa}
+#ss-volvo .ss-route{font-weight:650;letter-spacing:.02em;text-shadow:0 1px 6px #001b16}
+#ss-volvo .ss-price{display:flex;align-items:baseline;gap:9px;margin-top:12px;font-size:14px}
+#ss-volvo strong{font:800 clamp(34px,10vw,42px)/1.12 var(--sans,sans-serif);letter-spacing:-.045em;color:#ffdc92;font-variant-numeric:lining-nums}
+#ss-volvo section{padding:17px 5% 18px;background:none;margin:0}
+#ss-volvo .ss-dates{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;font-size:clamp(11px,3.1vw,13px);font-weight:700}
+#ss-volvo .ss-benefits{display:grid;grid-template-columns:repeat(3,1fr);margin:16px 0 4px;padding:15px 0;border-block:1px solid #123e3426;text-align:center}
+#ss-volvo .ss-benefits span{display:grid;justify-items:center;gap:5px;font-size:clamp(11px,3vw,13px);font-weight:700}
+#ss-volvo .ss-benefits span+span{border-left:1px solid #123e3426}
+#ss-volvo svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#ss-volvo summary{padding:11px 0 15px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:13px}
+#ss-volvo summary:after{content:'+';font:21px/1 sans-serif}
+#ss-volvo details[open] summary:after{content:'−'}
+#ss-volvo p{margin:0 0 12px;font:500 14px/1.55 var(--sans,sans-serif);color:#34534d}
+#ss-volvo a{display:flex;align-items:center;justify-content:center;gap:9px;background:#075e42;color:white;font-weight:750;text-decoration:none;border-radius:14px;padding:15px 2px;font-size:clamp(13px,3.6vw,15px)}
+#ss-volvo a:hover{background:#024933}
+@keyframes ssRise{from{opacity:0;transform:translateY(12px)}}
+@keyframes ssSnow{to{background-position:12px 118px,-8px 138px}}
+@keyframes ssZoom{from{transform:scale(1.12)}}
 @media(prefers-reduced-motion:no-preference){
 #ss-volvo[open]{animation:ssRise .32s ease-out}
-#ss-volvo .vista:before{animation:ssZoom 4s ease-out}
-#ss-volvo .vista:after{animation:ssSnow 4s linear forwards}
-#ss-volvo .fare,#ss-volvo .perks span,#ss-volvo a{animation:ssRise .4s .22s backwards}
-#ss-volvo .perks span{animation-delay:.42s}
-#ss-volvo .perks span:nth-child(2){animation-delay:.55s}
-#ss-volvo .perks span:last-child{animation-delay:.68s}
-#ss-volvo a{animation-delay:.78s}}
+#ss-volvo header:before{animation:ssZoom 4.5s ease-out}
+#ss-volvo header:after{animation:ssSnow 4.5s linear forwards}
+#ss-volvo .ss-price,#ss-volvo .ss-benefits span{animation:ssRise .38s .18s backwards}
+#ss-volvo .ss-benefits span{animation-delay:.32s}
+#ss-volvo .ss-benefits span:nth-child(2){animation-delay:.43s}
+#ss-volvo .ss-benefits span:last-child{animation-delay:.54s}}
+@media(max-height:660px){#ss-volvo header{min-height:0;padding-block:12px}#ss-volvo h2{font-size:48px;margin-top:12px}#ss-volvo .ss-benefits{padding:9px 0;margin-top:10px}}
 </style>
-<button aria-label="Close offer" autofocus>×</button>
-<div class="vista"><small>WINTER VOLVO SPECIAL</small>
-<h2 id="ss-volvo-title">Manali for two</h2>
-<b>Delhi → Manali → Delhi</b></div>
-<div class="fare"><strong>₹13,499</strong> per couple</div>
-<div class="body"><b>3 nights · 4 days · Deluxe room</b>
-<div class="perks"><span>Volvo for 2</span><span>3 breakfasts</span><span>3 dinners</span></div>
-Valid 5 January – 31 March 2027
-<details><summary>See itinerary &amp; extra costs</summary>
-<p>Two return Volvo seats and 3 nights in a deluxe room. An Alto picks you up at the Manali Volvo stand and drops you back.</p>
-<p>Sightseeing by Alto includes a full day in Manali, Solang Valley and the Kullu to Manikaran route.</p>
-<p>Room heater costs ₹500 per day, payable at the hotel. Rohtang Pass fees and personal expenses are extra.</p></details>
-<a target="_blank" rel="noopener">Check availability on WhatsApp →</a></div>`;
+<header><button aria-label="Close offer" autofocus>×</button>
+<small>WINTER SPECIAL</small>
+<h2 id="ss-volvo-title">Manali</h2>
+<div class="ss-route">Delhi → Manali → Delhi</div>
+<div class="ss-price"><strong>₹13,499</strong> per couple</div></header>
+<section>
+<div class="ss-dates"><b>3 nights · 4 days</b><span>5 Jan – 31 Mar 2027</span></div>
+<div class="ss-benefits">
+<span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="16" rx="4"/><path d="M4 12h16M4 7h16M7 19v2m10-2v2M8 15h1m6 0h1"/></svg>Volvo for 2</span>
+<span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19V6m0 9h20v4m0-4v-4a3 3 0 0 0-3-3h-7v7"/><circle cx="7" cy="10.5" r="2.5"/></svg>Deluxe room</span>
+<span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18h20M4 15a8 8 0 0 1 16 0ZM12 7V4m-1 0h2"/></svg>6 meals</span>
+</div>
+<details><summary>Trip details &amp; extra costs</summary>
+<p>Two return Volvo seats from Delhi, 3 nights in a deluxe room, 3 breakfasts and 3 dinners.</p>
+<p>An Alto picks you up at the Manali Volvo stand and drops you back. Sightseeing by Alto includes a full day in Manali, Solang Valley and the Kullu–Manikaran route.</p>
+<p>Room heater ₹500 per day, payable at the hotel. Rohtang Pass fees and personal expenses are extra.</p></details>
+<a target="_blank" rel="noopener">Check dates on WhatsApp <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></section>`;
   const link = card.querySelector('a')!;
   link.href = 'https://wa.me/917807456070?text=' + encodeURIComponent('Hi Safar Sathi! Is the ₹13,499 Delhi–Manali–Delhi Winter Volvo package for two available? 3 nights, 4 days. My preferred travel date is ');
   card.querySelector('button')!.onclick = () => card.close();
@@ -349,7 +360,10 @@ Valid 5 January – 31 March 2027
     const r = card.getBoundingClientRect();
     if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) card.close();
   };
-  card.querySelector('details')!.ontoggle = () => { if (card.open) card.scrollTop = card.querySelector("details")!.open ? card.scrollHeight : 0; };
+  const itinerary = card.querySelector('details')!;
+  itinerary.ontoggle = () => {
+    if (card.open) card.scrollTop = itinerary.open ? Math.min(itinerary.offsetTop, card.scrollHeight - card.clientHeight) : 0;
+  };
   document.body.append(card);
   card.showModal();
   try { localStorage.setItem(key, today); } catch { /* Storage unavailable */ }
